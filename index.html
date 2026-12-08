@@ -1,0 +1,2596 @@
+<!doctype html>
+<html lang="ta">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0a2351" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="SHALOM AG CHURCH — டிஜிட்டல் ஊழியப் போர்ட்டல்: காணிக்கை, தமிழ் பரிசுத்த வேதாகமம், வேதாகம வினாடி வினா, சபையின் தரிசனம், உங்கள் கருத்துகள்." />
+    <link rel="icon" href="data:," />
+    <title>SHALOM AG CHURCH — Digital Ministry Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --navy:#0a2351;
+        --navy-2:#0e2f6b;
+        --blue:#1e50c8;
+        --blue-dark:#17409f;
+        --sky:#e9f1fd;
+        --sky-2:#d8e6fb;
+        --ink:#16233c;
+        --muted:#5b6b84;
+        --faint:#8494ad;
+        --line:#e2e8f2;
+        --bg:#f6f8fc;
+        --card:#ffffff;
+        --green:#177245;
+        --green-bg:#e7f5ee;
+        --amber:#9a6a00;
+        --amber-bg:#fdf3dd;
+        --red:#b3261e;
+        --red-bg:#fdecea;
+        --gold:#b8912f;
+        --radius:16px;
+        --shadow:0 1px 2px rgba(10,35,81,.05),0 10px 30px rgba(10,35,81,.06);
+        --shadow-sm:0 1px 2px rgba(10,35,81,.06),0 4px 14px rgba(10,35,81,.05);
+        --verse-size:1.06rem;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif;
+        -webkit-font-smoothing:antialiased;line-height:1.55;
+      }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea,a.btn{min-height:2.75rem}
+      button{font-family:inherit;cursor:pointer}
+      input,select,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
+      a{color:var(--blue)}
+      h1,h2,h3{color:var(--navy);line-height:1.3;margin:0}
+      .serif{font-family:"Noto Serif Tamil","Noto Sans Tamil",serif}
+
+      /* ---------- App frame ---------- */
+      .app{max-width:1120px;margin:0 auto;padding:0 16px 132px}
+      @media(min-width:760px){.app{padding:0 24px 72px}}
+
+      header.topbar{
+        position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+        backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+      }
+      .topbar-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+      @media(min-width:760px){.topbar-in{padding:12px 24px}}
+      .brand{display:flex;align-items:center;gap:12px;min-width:0}
+      .brand-mark{
+        width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:var(--navy);
+        display:flex;align-items:center;justify-content:center;color:#fff;
+      }
+      .brand-name{font-weight:800;letter-spacing:.4px;color:var(--navy);font-size:1.02rem;line-height:1.15;white-space:nowrap}
+      .brand-sub{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .topbar-date{margin-left:auto;text-align:right;font-size:.8rem;color:var(--muted);line-height:1.35;display:none}
+      @media(min-width:560px){.topbar-date{display:block}}
+      .topbar-date strong{color:var(--navy);display:block;font-size:.86rem}
+
+      /* ---------- Views ---------- */
+      .view{display:none;animation:fadeIn .22s ease}
+      .view.active{display:block}
+      @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion: reduce){.view{animation:none}html{scroll-behavior:auto}}
+
+      .view-head{display:flex;align-items:center;gap:12px;margin:22px 0 16px}
+      .back-btn{
+        display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy);
+        border-radius:999px;padding:8px 16px 8px 12px;font-weight:600;font-size:.92rem;box-shadow:var(--shadow-sm);
+      }
+      .back-btn:active{transform:scale(.98)}
+      .view-title{font-size:1.35rem;font-weight:800}
+      .view-sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+
+      /* ---------- Hero ---------- */
+      .hero{
+        margin-top:20px;background:var(--navy);border-radius:20px;color:#fff;
+        padding:30px 22px 28px;position:relative;overflow:hidden;text-align:center;
+      }
+      .hero::after{
+        content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+        border:44px solid rgba(255,255,255,.05);
+      }
+      .hero::before{
+        content:"";position:absolute;right:60px;bottom:-110px;width:190px;height:190px;border-radius:50%;
+        border:36px solid rgba(120,170,255,.08);
+      }
+      .hero-kicker{font-size:.92rem;font-weight:600;letter-spacing:.6px;color:#a9c6ff;position:relative;z-index:1}
+      .hero-rule{width:44px;height:3px;border-radius:99px;background:var(--gold);margin:14px auto 0;position:relative;z-index:1}
+      .hero h1{color:#fff;font-size:1.55rem;font-weight:700;margin:14px 0 8px;position:relative;z-index:1;line-height:1.45}
+      .hero p{margin:0 auto;color:#d7e4fb;max-width:44ch;position:relative;z-index:1;font-size:.96rem;line-height:1.7}
+
+      /* ---------- Feature cards ---------- */
+      .section-label{margin:26px 2px 12px;font-size:.82rem;font-weight:700;letter-spacing:1.2px;color:var(--faint);text-transform:uppercase}
+      .feature-grid{display:grid;grid-template-columns:1fr;gap:14px}
+      @media(min-width:640px){.feature-grid{grid-template-columns:1fr 1fr}}
+      @media(min-width:980px){.feature-grid{grid-template-columns:1fr 1fr 1fr}}
+      .feature-card{
+        background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+        padding:18px;text-align:left;width:100%;display:flex;gap:15px;align-items:center;color:var(--ink);
+        transition:box-shadow .18s ease,border-color .18s ease;
+      }
+      .feature-card:hover{box-shadow:var(--shadow);border-color:var(--sky-2)}
+      .feature-card:active{transform:scale(.995)}
+      .f-icon{
+        width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--sky);color:var(--blue);
+        display:flex;align-items:center;justify-content:center;
+      }
+      .f-body{flex:1;min-width:0}
+      .f-title{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45}
+      .f-en{font-size:.72rem;font-weight:600;letter-spacing:1.1px;color:var(--faint);text-transform:uppercase;margin-bottom:3px}
+      .f-desc{color:var(--muted);font-size:.92rem;margin-top:3px;line-height:1.6}
+      .f-arrow{color:var(--faint);align-self:center;flex:0 0 auto}
+      .f-badge{display:inline-block;margin-top:8px;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber)}
+      .f-badge.ok{background:var(--green-bg);color:var(--green)}
+      .f-badge.info{background:var(--sky);color:var(--blue-dark)}
+
+      /* ---------- Generic cards / panels ---------- */
+      .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px;margin-bottom:16px}
+      .card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+      .card p{margin:0 0 10px;color:var(--ink)}
+      .card p:last-child{margin-bottom:0}
+      .muted{color:var(--muted)}
+      .small{font-size:.86rem}
+      .center{text-align:center}
+      .divider{height:1px;background:var(--line);margin:16px 0}
+      .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:700}
+      .pill.blue{background:var(--sky);color:var(--blue-dark)}
+      .pill.green{background:var(--green-bg);color:var(--green)}
+      .pill.amber{background:var(--amber-bg);color:var(--amber)}
+      .pill.red{background:var(--red-bg);color:var(--red)}
+      .pill.grey{background:#eef1f6;color:var(--muted)}
+
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid transparent;
+        padding:11px 20px;font-weight:700;font-size:.96rem;text-decoration:none;transition:background .15s ease,transform .1s ease;
+      }
+      .btn:active{transform:scale(.98)}
+      .btn.primary{background:var(--blue);color:#fff}
+      .btn.primary:hover{background:var(--blue-dark)}
+      .btn.navy{background:var(--navy);color:#fff}
+      .btn.ghost{background:#fff;border-color:var(--line);color:var(--navy)}
+      .btn.ghost:hover{border-color:var(--sky-2);background:var(--sky)}
+      .btn.block{width:100%}
+      .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+      .btn-row{display:flex;flex-wrap:wrap;gap:10px}
+      .btn-row .btn{flex:1 1 auto}
+
+      .notice{border-radius:12px;padding:13px 15px;font-size:.92rem;display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+      .notice svg{flex:0 0 auto;margin-top:1px}
+      .notice.amber{background:var(--amber-bg);color:#6d4e00}
+      .notice.blue{background:var(--sky);color:var(--navy-2)}
+      .notice.green{background:var(--green-bg);color:#0d4d2a}
+      .notice.red{background:var(--red-bg);color:#7a1a14}
+
+      /* ---------- Forms ---------- */
+      label.field{display:block;margin-bottom:14px}
+      label.field .flabel{display:block;font-weight:600;font-size:.92rem;color:var(--navy);margin-bottom:6px}
+      label.field .fhint{font-weight:400;color:var(--muted);font-size:.8rem}
+      .input,select.input,textarea.input{
+        width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;min-height:3rem;
+      }
+      textarea.input{min-height:7rem;resize:vertical}
+      .input:focus{outline:2px solid var(--sky-2);border-color:var(--blue)}
+      .input.err{border-color:var(--red);outline-color:var(--red-bg)}
+      .ferr{display:none;color:var(--red);font-size:.82rem;margin-top:5px;font-weight:600}
+      .ferr.show{display:block}
+      .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+      /* ---------- Offering ---------- */
+      .qr-placeholder{
+        width:230px;height:230px;margin:6px auto;border:2.5px dashed #b9cbe9;border-radius:18px;background:#fbfcfe;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--faint);text-align:center;padding:16px;
+      }
+      .qr-placeholder .qp-title{font-weight:800;color:var(--navy);font-size:.95rem}
+      .qr-placeholder .qp-sub{font-size:.78rem;line-height:1.45}
+      .app-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+      .app-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:.86rem;color:var(--navy)}
+      .info-list{display:grid;gap:0}
+      .info-row{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+      .info-row:last-child{border-bottom:none}
+      .info-row .k{flex:0 0 118px;color:var(--muted);font-size:.88rem;font-weight:600}
+      .info-row .v{font-weight:600;color:var(--ink);word-break:break-word}
+      .info-row .v a{font-weight:700}
+
+      /* ---------- Bible ---------- */
+      .seg{display:flex;background:#eef2f9;border-radius:12px;padding:4px;gap:4px}
+      .seg button{flex:1;border:none;background:transparent;border-radius:9px;font-weight:700;color:var(--muted);padding:9px 6px;font-size:.92rem}
+      .seg button.on{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+      .search-box{position:relative;margin:14px 0}
+      .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint)}
+      .search-box .input{padding-left:42px}
+      .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+      @media(min-width:700px){.book-grid{grid-template-columns:1fr 1fr 1fr}}
+      .book-btn{
+        background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;text-align:left;color:var(--ink);
+        display:flex;flex-direction:column;gap:1px;box-shadow:var(--shadow-sm);min-height:4.2rem;justify-content:center;
+      }
+      .book-btn:hover{border-color:var(--sky-2)}
+      .book-btn .bt{font-weight:700;color:var(--navy);font-size:.98rem}
+      .book-btn .be{font-size:.74rem;color:var(--faint);font-weight:600;letter-spacing:.3px}
+      .book-btn .bc{font-size:.76rem;color:var(--muted)}
+      .book-btn.has-content{border-color:#bcd3f7;background:#fbfdff}
+      .chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+      .chapter-btn{
+        border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 0;font-weight:700;color:var(--navy);
+        box-shadow:var(--shadow-sm);font-size:.95rem;
+      }
+      .chapter-btn:hover{border-color:var(--sky-2);background:var(--sky)}
+      .chapter-btn.imported{background:var(--sky);border-color:var(--sky-2);color:var(--blue-dark)}
+      .timer-card{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px;margin-bottom:16px}
+      .timer-card h3{color:#fff}
+      .timer-display{font-size:2.6rem;font-weight:800;letter-spacing:2px;text-align:center;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+      .timer-status{text-align:center;color:#a9c6ff;font-size:.88rem;min-height:1.3em}
+      .dur-chips{display:flex;gap:8px;justify-content:center;margin:12px 0 14px;flex-wrap:wrap}
+      .dur-chip{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;min-height:2.75rem}
+      .dur-chip.on{background:#fff;color:var(--navy);border-color:#fff}
+      .timer-btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+      .timer-btns .btn{min-width:104px}
+      .btn.light{background:#fff;color:var(--navy)}
+      .btn.outline-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+      .reader-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+      .tool-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-weight:700;color:var(--navy);box-shadow:var(--shadow-sm);font-size:.9rem}
+      .verse-list{display:flex;flex-direction:column}
+      .verse-row{display:flex;gap:12px;padding:11px 8px;border-radius:10px;align-items:flex-start}
+      .verse-row:hover{background:#f8fafd}
+      .verse-row + .verse-row{border-top:1px solid #eef2f8}
+      .verse-num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--sky);color:var(--blue-dark);font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+      .verse-text{flex:1;font-size:var(--verse-size);line-height:1.85;color:var(--ink)}
+      .verse-bm{flex:0 0 auto;border:none;background:transparent;color:#c3cfe0;padding:6px;border-radius:8px;min-height:2.4rem;min-width:2.4rem}
+      .verse-bm.on{color:var(--blue)}
+      .reader-nav{display:flex;gap:10px;margin-top:18px}
+      .reader-nav .btn{flex:1}
+      .empty-state{text-align:center;padding:30px 18px;color:var(--muted)}
+      .empty-state .es-icon{width:60px;height:60px;margin:0 auto 12px;border-radius:18px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center}
+      .empty-state h3{margin-bottom:6px}
+      code.inline{background:#eef2f9;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.85em}
+      pre.codeblock{background:#0d1f42;color:#d7e4fb;border-radius:12px;padding:15px;overflow-x:auto;font-size:.8rem;line-height:1.6;margin:10px 0}
+      details.faq{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px}
+      details.faq summary{padding:13px 16px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+      details.faq summary::-webkit-details-marker{display:none}
+      details.faq .faq-body{padding:0 16px 15px;color:var(--muted);font-size:.92rem}
+
+      /* ---------- Quiz ---------- */
+      .quiz-progress{height:9px;background:#e8eef7;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+      .quiz-progress > div{height:100%;background:var(--blue);border-radius:99px;transition:width .25s ease}
+      .quiz-q{font-size:1.14rem;font-weight:700;color:var(--navy);line-height:1.6;margin:10px 0 16px}
+      .opt-btn{
+        display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+        border-radius:13px;padding:14px 15px;margin-bottom:10px;font-size:1rem;color:var(--ink);line-height:1.5;
+      }
+      .opt-btn .opt-letter{flex:0 0 30px;height:30px;border-radius:9px;background:var(--sky);color:var(--blue-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.88rem}
+      .opt-btn.sel{border-color:var(--blue);background:#f4f8ff}
+      .opt-btn.sel .opt-letter{background:var(--blue);color:#fff}
+      .opt-btn.correct{border-color:var(--green);background:var(--green-bg)}
+      .opt-btn.correct .opt-letter{background:var(--green);color:#fff}
+      .opt-btn.wrong{border-color:var(--red);background:var(--red-bg)}
+      .opt-btn.wrong .opt-letter{background:var(--red);color:#fff}
+      .score-ring{text-align:center;padding:8px 0 4px}
+      .score-big{font-size:3rem;font-weight:800;color:var(--navy);line-height:1}
+      .review-item{border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:11px;background:#fff}
+      .review-item .rq{font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.55}
+      .review-item .ra{font-size:.92rem;margin:3px 0}
+      .review-item .expl{margin-top:9px;background:var(--sky);border-radius:9px;padding:9px 12px;font-size:.88rem;color:var(--navy-2)}
+
+      /* ---------- Vision ---------- */
+      .vision-sec{margin-bottom:14px}
+      .vision-sec .vs-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+      .vision-sec .vs-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center}
+      .vision-sec h3{font-size:1.08rem}
+      .placeholder-note{border:1.5px dashed #c3d3ee;background:#fbfcfe;border-radius:12px;padding:14px 15px;color:var(--muted);font-size:.93rem}
+
+      /* ---------- Admin ---------- */
+      .admin-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
+      .admin-tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;color:var(--muted);box-shadow:var(--shadow-sm)}
+      .admin-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+      .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
+      @media(min-width:700px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+      .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;box-shadow:var(--shadow-sm)}
+      .stat .sv{font-size:1.55rem;font-weight:800;color:var(--navy);line-height:1.1}
+      .stat .sl{font-size:.8rem;color:var(--muted);font-weight:600;margin-top:2px}
+      .list-item{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;background:#fff}
+      .list-item .li-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+      .mini-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;font-weight:700;font-size:.82rem;color:var(--navy);min-height:2.3rem}
+      .mini-btn.danger{color:var(--red);border-color:#f2c7c3}
+      .mini-btn.on{background:var(--green-bg);color:var(--green);border-color:#bfe6cf}
+      table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+      table.tbl th{text-align:left;color:var(--muted);font-size:.78rem;letter-spacing:.4px;padding:8px 10px;border-bottom:2px solid var(--line)}
+      table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+      .tbl-wrap{overflow-x:auto}
+
+      /* ---------- Report ---------- */
+      .tree{background:#0d1f42;color:#cfe0ff;border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.65;overflow-x:auto;white-space:pre}
+      .status-table td:first-child{font-weight:600;color:var(--navy)}
+
+      /* ---------- Bottom nav ---------- */
+      nav.tabbar{
+        position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+        padding-bottom:env(safe-area-inset-bottom);
+      }
+      .tabbar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+      .tab{
+        border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;
+        padding:9px 2px 8px;color:var(--faint);font-size:.68rem;font-weight:700;min-height:3.6rem;justify-content:center;
+      }
+      .tab.on{color:var(--blue)}
+      @media(min-width:760px){nav.tabbar{display:none}}
+
+      footer.site{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.85rem}
+      footer.site .frow{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+      .text-links a{font-weight:600;text-decoration:none}
+      .text-links a:hover{text-decoration:underline}
+
+      /* ---------- Toast ---------- */
+      #toast{
+        position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:100;
+        background:var(--navy);color:#fff;border-radius:12px;padding:13px 18px;font-weight:600;font-size:.93rem;
+        box-shadow:0 12px 34px rgba(10,35,81,.35);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+        max-width:min(92vw,480px);text-align:center;
+      }
+      @media(min-width:760px){#toast{bottom:34px}}
+      #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M7 7h10"/><path d="M5 22c2-1.5 4.5-2 7-2s5 .5 7 2"/><path d="M5 22V10c2-1.2 4.5-1.7 7-1.2 2.5-.5 5 0 7 1.2v12"/></svg>
+          </div>
+          <div style="min-width:0">
+            <div class="brand-name">SHALOM AG CHURCH</div>
+            <div class="brand-sub">டிஜிட்டல் ஊழியப் போர்ட்டல்</div>
+          </div>
+        </div>
+        <div class="topbar-date"><strong id="hdr-date-ta">—</strong><span id="hdr-date-en">—</span></div>
+      </div>
+    </header>
+
+    <div class="app">
+      <!-- ================= HOME ================= -->
+      <main class="view active" id="view-home">
+        <section class="hero">
+          <div class="hero-kicker">டிஜிட்டல் ஊழியப் போர்ட்டல்</div>
+          <div class="hero-rule" aria-hidden="true"></div>
+          <h1>அன்புடன் வரவேற்கிறோம்</h1>
+          <p>ஜெபம், ஆராதனை மற்றும் ஐக்கியத்தில் இணைவோம்.</p>
+        </section>
+
+        <div class="section-label">சேவைகள்</div>
+        <div class="feature-grid">
+          <button class="feature-card" data-nav="offering">
+            <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
+            <span class="f-body">
+              <span class="f-title" style="display:block">காணிக்கை</span>
+              <span class="f-desc" style="display:block">உங்கள் காணிக்கையைச் செலுத்துங்கள்.</span>
+            </span>
+            <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+
+          <button class="feature-card" data-nav="bible">
+            <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v7"/><path d="M9.5 8.5h5"/></svg></span>
+            <span class="f-body">
+              <span class="f-title" style="display:block">தமிழ் பரிசுத்த வேதாகமம்</span>
+              <span class="f-desc" style="display:block">தினமும் வேதவசனம் வாசிப்போம்.</span>
+            </span>
+            <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+
+          <button class="feature-card" data-nav="quiz">
+            <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+            <span class="f-body">
+              <span class="f-title" style="display:block">வேதாகம வினாடி வினா</span>
+              <span class="f-desc" style="display:block">வேத அறிவை வளர்ப்போம்.</span>
+            </span>
+            <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+
+          <button class="feature-card" data-nav="vision">
+            <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span class="f-body">
+              <span class="f-title" style="display:block">சபையின் தரிசனம்</span>
+              <span class="f-desc" style="display:block">எங்கள் நோக்கம் மற்றும் ஊழியம்.</span>
+            </span>
+            <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+
+          <button class="feature-card" data-nav="feedback">
+            <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg></span>
+            <span class="f-body">
+              <span class="f-title" style="display:block">உங்கள் கருத்துகள்</span>
+              <span class="f-desc" style="display:block">உங்கள் கருத்துகளைப் பகிருங்கள்.</span>
+            </span>
+            <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+
+        </div>
+
+        <div class="card" style="margin-top:22px">
+          <h3>சபைத் தகவல் • Church Information</h3>
+          <div class="info-list">
+            <div class="info-row"><span class="k">சபை</span><span class="v">SHALOM AG CHURCH</span></div>
+            <div class="info-row"><span class="k">முகவரி</span><span class="v">Packiyanathan Vilai, Church Street,<br />Thoothukudi – 628002</span></div>
+            <div class="info-row"><span class="k">பாஸ்டர்</span><span class="v">Rev. L. Rajaram</span></div>
+            <div class="info-row"><span class="k">தொடர்பு</span><span class="v"><a href="tel:+919486471092">+91 9486471092</a></span></div>
+            <div class="info-row"><span class="k">மின்னஞ்சல்</span><span class="v"><a href="mailto:Revrajaramag@email.com">Revrajaramag@email.com</a></span></div>
+            <div class="info-row"><span class="k">YouTube</span><span class="v"><a href="https://youtube.com/@shalomagchurch5814" target="_blank" rel="noopener">@shalomagchurch5814</a></span></div>
+          </div>
+        </div>
+
+        <footer class="site">
+          <div class="frow" style="justify-content:center;gap:8px 22px">
+            <span>SHALOM AG CHURCH</span>
+            <span class="text-links"><a href="#" data-nav="admin">நிர்வாக உள்நுழைவு</a></span>
+          </div>
+        </footer>
+      </main>
+
+      <!-- ================= OFFERING ================= -->
+      <section class="view" id="view-offering">
+        <div class="view-head">
+          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <div><h2 class="view-title">காணிக்கை</h2></div>
+        </div>
+
+        <div class="card">
+          <p>உங்கள் காணிக்கை சபையின் ஊழியங்களுக்கு உதவுகிறது. தாராள மனதுடன் கொடுக்கும் ஒவ்வொருவருக்கும் மனமார்ந்த நன்றி.</p>
+        </div>
+
+        <div class="card center">
+          <h3>UPI மூலம் காணிக்கை செலுத்துங்கள்</h3>
+          <div id="offering-qr-zone">
+            <div class="qr-placeholder" role="img" aria-label="UPI QR code placeholder">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M21 14v.01"/><path d="M14 21v.01"/><path d="M18 18h3v3h-3z"/></svg>
+              <span class="qp-title">UPI QR</span>
+              <span class="qp-sub">UPI விவரங்கள் விரைவில் இங்கே தோன்றும்</span>
+            </div>
+          </div>
+          <div id="offering-upi-line" style="margin-top:10px"></div>
+          <div style="max-width:340px;margin:14px auto 0">
+            <button class="btn primary block" id="btn-scanpay" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+              Scan &amp; Pay
+            </button>
+          </div>
+          <p class="muted small" id="offering-pay-note" style="margin-top:12px">UPI விவரங்கள் கிடைத்தவுடன் இங்கிருந்து செலுத்தலாம்.</p>
+          <div class="divider"></div>
+          <div class="app-chips" aria-label="Supported UPI apps">
+            <span class="app-chip">Google Pay</span>
+            <span class="app-chip">PhonePe</span>
+            <span class="app-chip">Paytm</span>
+            <span class="app-chip">BHIM UPI</span>
+            <span class="app-chip">Amazon Pay</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= BIBLE ================= -->
+      <section class="view" id="view-bible">
+        <div class="view-head">
+          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <div><h2 class="view-title">தமிழ் பரிசுத்த வேதாகமம்</h2><div class="view-sub">66 புத்தகங்கள்</div></div>
+        </div>
+
+        <!-- Reading timer -->
+        <div class="timer-card" id="timer-card">
+          <h3 style="display:flex;align-items:center;gap:9px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+            வாசிப்பு டைமர்
+          </h3>
+          <div class="dur-chips" role="group" aria-label="வாசிப்பு நேரம் தேர்வு">
+            <button class="dur-chip" data-dur="10">10 நிமிடம்</button>
+            <button class="dur-chip" data-dur="20">20 நிமிடம்</button>
+            <button class="dur-chip" data-dur="30">30 நிமிடம்</button>
+          </div>
+          <div class="timer-display" id="timer-display">10:00</div>
+          <div class="timer-status" id="timer-status">நேரத்தைத் தேர்ந்தெடுத்து "தொடங்கு" அழுத்தவும்</div>
+          <div class="timer-btns" style="margin-top:14px">
+            <button class="btn light" id="timer-start">தொடங்கு</button>
+            <button class="btn outline-w" id="timer-pause" disabled>இடைநிறுத்து</button>
+            <button class="btn outline-w" id="timer-reset" disabled>மீட்டமை</button>
+          </div>
+          <p style="text-align:center;color:#8fb0ec;font-size:.78rem;margin:13px 0 0">5 நிமிடங்கள் செயல்பாடு இல்லையெனில் டைமர் தானாக மீட்டமைக்கப்படும்.</p>
+          <div id="timer-sessions" style="text-align:center;margin-top:8px"></div>
+        </div>
+
+        <div id="resume-zone"></div>
+
+        <!-- Bible internal panels -->
+        <div id="bible-panel-books">
+          <div class="seg" role="tablist" aria-label="ஏற்பாடு தேர்வு">
+            <button class="on" id="seg-ot">பழைய ஏற்பாடு (39)</button>
+            <button id="seg-nt">புதிய ஏற்பாடு (27)</button>
+          </div>
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="input" id="book-search" type="search" placeholder="புத்தகத்தைத் தேடுங்கள்… (எ.கா. சங்கீதம் / Psalms)" aria-label="புத்தகத் தேடல்" />
+          </div>
+          <div class="book-grid" id="book-grid"></div>
+          <p class="muted small center" id="book-count-line" style="margin-top:12px"></p>
+
+          <div class="card" style="margin-top:18px">
+            <h3>அடையாளக் குறிப்புகள்</h3>
+            <div id="bookmark-list"><p class="muted small">இன்னும் அடையாளக் குறிப்புகள் இல்லை. வாசிக்கும்போது வசனத்தின் அருகிலுள்ள குறிப்புப் பொத்தானை அழுத்தவும்.</p></div>
+          </div>
+        </div>
+
+        <div id="bible-panel-chapters" style="display:none">
+          <button class="back-btn" id="btn-back-books" style="margin-bottom:14px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> புத்தகங்கள்</button>
+          <h3 id="chapter-book-title" class="serif" style="font-size:1.4rem;margin-bottom:4px"></h3>
+          <p class="muted small" id="chapter-book-sub" style="margin:0 0 14px"></p>
+          <div class="chapter-grid" id="chapter-grid"></div>
+        </div>
+
+        <div id="bible-panel-reader" style="display:none">
+          <button class="back-btn" id="btn-back-chapters" style="margin-bottom:14px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> அதிகாரங்கள்</button>
+          <h3 id="reader-title" class="serif" style="font-size:1.45rem;margin-bottom:2px"></h3>
+          <p class="muted small" id="reader-sub" style="margin:0 0 12px"></p>
+          <div class="reader-toolbar">
+            <span class="pill blue">எழுத்து அளவு</span>
+            <button class="tool-btn" id="font-minus" aria-label="எழுத்தைச் சிறிதாக்கு">A−</button>
+            <button class="tool-btn" id="font-plus" aria-label="எழுத்தைப் பெரிதாக்கு">A+</button>
+            <span style="flex:1"></span>
+            <input class="input" id="verse-search" type="search" placeholder="வசனங்களில் தேடுக…" style="max-width:250px;min-height:2.6rem" aria-label="வசனத் தேடல்" />
+          </div>
+          <div id="verse-search-results"></div>
+          <div class="card" style="padding:14px 16px">
+            <div class="verse-list" id="verse-list"></div>
+          </div>
+          <div class="reader-nav">
+            <button class="btn ghost" id="btn-prev-chapter">← முந்தைய அதிகாரம்</button>
+            <button class="btn primary" id="btn-next-chapter">அடுத்த அதிகாரம் →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="view" id="view-quiz">
+        <div class="view-head">
+          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <div><h2 class="view-title">வேதாகம வினாடி வினா</h2><div class="view-sub"><span id="quiz-date-line">—</span></div></div>
+        </div>
+        <div id="quiz-zone"></div>
+      </section>
+
+      <!-- ================= VISION ================= -->
+      <section class="view" id="view-vision">
+        <div class="view-head">
+          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <div><h2 class="view-title">சபையின் தரிசனம்</h2></div>
+        </div>
+        <div id="vision-list"></div>
+        <div class="card center">
+          <h3>ஆராதனைகளைக் காணுங்கள்</h3>
+          <p class="muted small">சபையின் ஆராதனைகள் மற்றும் செய்திகளை YouTube இல் காணலாம்.</p>
+          <a class="btn navy" href="https://youtube.com/@shalomagchurch5814" target="_blank" rel="noopener" style="margin-top:6px">YouTube சேனல்</a>
+        </div>
+      </section>
+
+      <!-- ================= FEEDBACK ================= -->
+      <section class="view" id="view-feedback">
+        <div class="view-head">
+          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <div><h2 class="view-title">உங்கள் கருத்துகள்</h2></div>
+        </div>
+
+        <div id="feedback-success" style="display:none">
+          <div class="card center">
+            <div class="empty-state" style="padding:14px 8px">
+              <div class="es-icon" style="background:var(--green-bg);color:var(--green)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+              <h3>நன்றி! உங்கள் கருத்து பதிவு செய்யப்பட்டது</h3>
+              <p id="feedback-success-detail" class="muted"></p>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" id="feedback-again" type="button">மற்றொரு கருத்தை எழுதவும்</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="card" id="feedback-form" novalidate>
+          <h3>உங்கள் கருத்தை எழுதுங்கள்</h3>
+          <p class="muted small" style="margin-bottom:16px">உங்கள் ஜெப வேண்டுகோள்கள், சாட்சிகள் மற்றும் ஆலோசனைகள் பாஸ்டரின் கவனத்திற்குக் கொண்டு செல்லப்படும்.</p>
+          <label class="field">
+            <span class="flabel">உங்கள் பெயர் <span style="color:var(--red)">*</span></span>
+            <input class="input" id="fb-name" type="text" autocomplete="name" placeholder="பெயரை உள்ளிடவும்" maxlength="80" />
+            <span class="ferr" id="err-fb-name">பெயரை உள்ளிடவும் (குறைந்தது 2 எழுத்துகள்).</span>
+          </label>
+          <label class="field">
+            <span class="flabel">தொலைபேசி எண் <span class="fhint">(விருப்பம் — பதில் தேவைப்பட்டால்)</span></span>
+            <input class="input" id="fb-phone" type="tel" autocomplete="tel" placeholder="எ.கா. 98765 43210" maxlength="15" />
+            <span class="ferr" id="err-fb-phone">சரியான 10 இலக்க இந்திய தொலைபேசி எண்ணை உள்ளிடவும்.</span>
+          </label>
+          <label class="field">
+            <span class="flabel">கருத்து வகை <span style="color:var(--red)">*</span></span>
+            <select class="input" id="fb-category">
+              <option value="">— வகையைத் தேர்ந்தெடுக்கவும் —</option>
+              <option value="prayer">ஜெப வேண்டுகோள்</option>
+              <option value="suggestion">சபை ஆலோசனைகள்</option>
+              <option value="testimony">சாட்சி</option>
+              <option value="general">பொதுக் கருத்து</option>
+              <option value="other">மற்றவை</option>
+            </select>
+            <span class="ferr" id="err-fb-category">கருத்து வகையைத் தேர்ந்தெடுக்கவும்.</span>
+          </label>
+          <label class="field">
+            <span class="flabel">உங்கள் செய்தி <span style="color:var(--red)">*</span></span>
+            <textarea class="input" id="fb-message" placeholder="உங்கள் செய்தியை இங்கே எழுதவும்…" maxlength="2000"></textarea>
+            <span class="ferr" id="err-fb-message">செய்தியை உள்ளிடவும் (குறைந்தது 10 எழுத்துகள்).</span>
+          </label>
+          <input type="text" id="fb-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="ferr" id="err-fb-form" style="margin-bottom:10px"></div>
+          <button class="btn primary block" type="submit" id="fb-submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            கருத்தைச் சமர்ப்பிக்கவும்
+          </button>
+          <p class="muted small center" style="margin-top:11px">உங்கள் விவரங்கள் பாஸ்டர் மற்றும் சபை நிர்வாகத்திற்கு மட்டுமே. மூன்றாம் தரப்பினருடன் பகிரப்படாது.</p>
+        </form>
+      </section>
+
+      <!-- ================= ADMIN ================= -->
+      <section class="view" id="view-admin">
+        <div class="view-head">
+          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <div><h2 class="view-title">நிர்வாகப் பகுதி</h2></div>
+        </div>
+
+        <div id="admin-login">
+          <div class="card" style="max-width:440px;margin:0 auto">
+            <div class="center" style="margin-bottom:14px">
+              <div class="es-icon" style="width:56px;height:56px;margin:0 auto 10px;border-radius:16px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <h3>நிர்வாகி உள்நுழைவு</h3>
+              <p class="muted small">அங்கீகரிக்கப்பட்ட நிர்வாகிகளுக்கு மட்டும்.</p>
+            </div>
+            <label class="field">
+              <span class="flabel">நிர்வாகி மின்னஞ்சல்</span>
+              <input class="input" id="admin-email" type="email" placeholder="admin@shalomagchurch" autocomplete="username" />
+            </label>
+            <label class="field">
+              <span class="flabel">கடவுச்சொல்</span>
+              <input class="input" id="admin-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+              <span class="ferr" id="err-admin-auth">உள்நுழைய முடியவில்லை.</span>
+            </label>
+            <button class="btn navy block" id="btn-admin-login" type="button">உள்நுழையவும்</button>
+          </div>
+        </div>
+
+        <div id="admin-panel" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+            <span class="pill green">உள்நுழைந்துள்ளீர்கள்</span>
+            <button class="mini-btn" id="btn-admin-logout" type="button">வெளியேறு</button>
+          </div>
+          <div class="admin-tabs" role="tablist">
+            <button class="on" data-atab="overview">மேலோட்டம்</button>
+            <button data-atab="quiz">வினாடி வினா</button>
+            <button data-atab="vision">தரிசன உள்ளடக்கம்</button>
+            <button data-atab="feedback">கருத்துகள்</button>
+            <button data-atab="offering">காணிக்கை</button>
+            <button data-atab="bible">வேதாகமம்</button>
+            <button data-atab="activity">செயல்பாடு</button>
+          </div>
+
+          <div class="atab" id="atab-overview">
+            <div class="stat-grid">
+              <div class="stat"><div class="sv" id="stat-questions">0</div><div class="sl">மொத்த வினாக்கள்</div></div>
+              <div class="stat"><div class="sv" id="stat-feedback">0</div><div class="sl">பெறப்பட்ட கருத்துகள்</div></div>
+              <div class="stat"><div class="sv" id="stat-chapters">0</div><div class="sl">வேதாகம அதிகாரங்கள்</div></div>
+              <div class="stat"><div class="sv" id="stat-sessions">0</div><div class="sl">நிறைவு செய்த வாசிப்பு அமர்வுகள்</div></div>
+            </div>
+            <div class="card">
+              <h3>இன்றைய வினாடி வினா நிலை</h3>
+              <p id="admin-quiz-today" class="muted"></p>
+              <div class="divider"></div>
+              <div class="info-list">
+                <div class="info-row"><span class="k">UPI ID</span><span class="v" id="cfg-upi">அமைக்கப்படவில்லை</span></div>
+                <div class="info-row"><span class="k">வேதாகமம்</span><span class="v" id="cfg-bible">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="atab" id="atab-quiz" style="display:none">
+            <div class="card">
+              <h3>புதிய கேள்வியைச் சேர்க்கவும்</h3>
+              <label class="field"><span class="flabel">தேதி</span><input class="input" id="aq-date" type="date" /></label>
+              <label class="field"><span class="flabel">கேள்வி</span><textarea class="input" id="aq-q" style="min-height:4.2rem" placeholder="கேள்வியைத் தமிழில் எழுதவும்" maxlength="500"></textarea></label>
+              <label class="field"><span class="flabel">விடை 1 (A)</span><input class="input" id="aq-o1" type="text" maxlength="200" /></label>
+              <label class="field"><span class="flabel">விடை 2 (B)</span><input class="input" id="aq-o2" type="text" maxlength="200" /></label>
+              <label class="field"><span class="flabel">விடை 3 (C)</span><input class="input" id="aq-o3" type="text" maxlength="200" /></label>
+              <label class="field"><span class="flabel">விடை 4 (D)</span><input class="input" id="aq-o4" type="text" maxlength="200" /></label>
+              <label class="field"><span class="flabel">சரியான விடை</span>
+                <select class="input" id="aq-correct">
+                  <option value="0">A — விடை 1</option><option value="1">B — விடை 2</option>
+                  <option value="2">C — விடை 3</option><option value="3">D — விடை 4</option>
+                </select>
+              </label>
+              <label class="field"><span class="flabel">விளக்கம் <span class="fhint">(விருப்பம்)</span></span><textarea class="input" id="aq-expl" style="min-height:3.6rem" placeholder="சுருக்கமான விளக்கம் / வசனக் குறிப்பு" maxlength="500"></textarea></label>
+              <div class="ferr" id="err-aq" style="margin-bottom:10px"></div>
+              <button class="btn primary block" id="btn-aq-add" type="button">கேள்வியைச் சேமிக்கவும்</button>
+              <p class="muted small" style="margin-top:10px">ஒரு நாளைக்கு 10 கேள்விகள் (திங்கள்–சனி).</p>
+            </div>
+            <div class="card">
+              <h3>CSV மூலம் சேர்க்கவும்</h3>
+              <p class="small muted">நெடுவரிசைகள்: <code class="inline">date, question, option1, option2, option3, option4, correct (1–4), explanation</code></p>
+              <div class="btn-row" style="margin:10px 0">
+                <label class="btn ghost" for="quiz-csv-file" style="cursor:pointer">CSV கோப்பைத் தேர்ந்தெடுக்கவும்</label>
+                <input type="file" id="quiz-csv-file" accept=".csv,text/csv" class="hp" aria-label="Quiz CSV file" />
+                <button class="btn ghost" id="btn-quiz-template" type="button">CSV மாதிரியைப் பதிவிறக்கவும்</button>
+              </div>
+              <label class="field"><span class="flabel">அல்லது CSV உரையை ஒட்டவும்</span><textarea class="input" id="quiz-csv-text" style="min-height:6rem" placeholder="date,question,option1,option2,option3,option4,correct,explanation"></textarea></label>
+              <button class="btn navy block" id="btn-quiz-import" type="button">சேர்க்கவும்</button>
+              <div id="quiz-import-result" style="margin-top:10px"></div>
+              <div class="divider"></div>
+              <label class="field" style="display:flex;align-items:center;gap:10px;margin:0">
+                <input type="checkbox" id="aq-retake" checked style="width:20px;height:20px;accent-color:var(--blue)" />
+                <span class="flabel" style="margin:0">முடிவுக்குப் பிறகு மறுமுயற்சியை அனுமதிக்கவும்</span>
+              </label>
+            </div>
+            <div class="card">
+              <h3>சேமிக்கப்பட்ட கேள்விகள்</h3>
+              <div id="admin-quiz-list"><p class="muted small">இன்னும் கேள்விகள் இல்லை.</p></div>
+            </div>
+          </div>
+
+          <div class="atab" id="atab-vision" style="display:none">
+            <div class="card">
+              <h3>தரிசன உள்ளடக்கத்தைத் திருத்தவும்</h3>
+              <p class="muted small" style="margin-bottom:14px">உள்ளடக்கத்தை இங்கே உள்ளிடவும். சேமித்தவுடன் "சபையின் தரிசனம்" பக்கத்தில் தோன்றும்.</p>
+              <div id="vision-editor"></div>
+              <button class="btn primary block" id="btn-vision-save" type="button">உள்ளடக்கத்தைச் சேமிக்கவும்</button>
+            </div>
+          </div>
+
+          <div class="atab" id="atab-feedback" style="display:none">
+            <div class="card">
+              <h3>பெறப்பட்ட கருத்துகள்</h3>
+              <div id="admin-feedback-list"><p class="muted small">இன்னும் கருத்துகள் இல்லை.</p></div>
+            </div>
+          </div>
+
+          <div class="atab" id="atab-offering" style="display:none">
+            <div class="card">
+              <h3>காணிக்கை அமைப்புகள்</h3>
+              <p class="muted small" style="margin-bottom:14px">சபையின் UPI ID ஐ உள்ளிடவும். சேமித்தவுடன் காணிக்கைப் பக்கத்தில் தோன்றும்.</p>
+              <label class="field"><span class="flabel">UPI ID (VPA)</span><input class="input" id="ao-upi" type="text" placeholder="எ.கா. churchname@okbank" autocomplete="off" /></label>
+              <label class="field"><span class="flabel">பெறுநர் பெயர் (Payee Name)</span><input class="input" id="ao-payee" type="text" value="SHALOM AG CHURCH" maxlength="60" /></label>
+              <div class="btn-row">
+                <button class="btn primary" id="btn-offering-save" type="button">சேமிக்கவும்</button>
+                <button class="btn ghost" id="btn-offering-clear" type="button">நீக்கவும்</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="atab" id="atab-bible" style="display:none">
+            <div class="card">
+              <h3>வேதாகம உள்ளடக்க நிலை</h3>
+              <div id="admin-bible-status"></div>
+              <div class="divider"></div>
+              <button class="btn ghost" data-nav="bible" type="button">வேதாகமப் பக்கத்திற்குச் செல்லவும்</button>
+            </div>
+          </div>
+
+          <div class="atab" id="atab-activity" style="display:none">
+            <div class="card">
+              <h3>செயல்பாடு</h3>
+              <div id="admin-activity-list"><p class="muted small">இன்னும் செயல்பாடுகள் இல்லை.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom tab bar (mobile) -->
+    <nav class="tabbar" aria-label="முதன்மை வழிசெலுத்தல்">
+      <div class="tabbar-in">
+        <button class="tab on" data-nav="home"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>முகப்பு</button>
+        <button class="tab" data-nav="bible"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>வேதாகமம்</button>
+        <button class="tab" data-nav="quiz"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>வினாடி வினா</button>
+        <button class="tab" data-nav="offering"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>காணிக்கை</button>
+        <button class="tab" data-nav="feedback"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>கருத்து</button>
+      </div>
+    </nav>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+    "use strict";
+    /* =====================================================================
+       SHALOM AG CHURCH — Digital Ministry Portal (Stage 2 LIVE)
+       All data access goes through the `Store` object below, backed by
+       the live Supabase adapter (SUPABASE_URL / publishable key below):
+       reading progress, sessions, quiz, feedback, church content and
+       portal settings map to the 14 Supabase tables in the Stage 2
+       report. Admin login uses real Supabase Auth (demo code removed).
+       ===================================================================== */
+
+    /* ---------- Stage 2 LIVE: Supabase configuration ----------
+       Project: shalom-ag-church-portal (ref kklgppooylcvkhbtfjfp,
+       region ap-south-1 Mumbai). Only the publishable (public) key is
+       embedded here — it is frontend-safe by design and all access is
+       governed by Row Level Security. The service-role / secret key
+       must NEVER appear in frontend code. */
+    var SUPABASE_URL = "https://kklgppooylcvkhbtfjfp.supabase.co";
+    var SUPABASE_ANON_KEY = "sb_publishable_icx2N19m1RMONZVTTKp2uQ_WQqSW_DA";
+    var SUPABASE_CONFIGURED = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+
+
+    /* ---------- Bible structure: 66 books (names + chapter counts only.
+       No verse text is bundled — verse content arrives via licensed import.) */
+    var BOOKS = [
+      /* Old Testament — 39 */
+      ["ஆதியாகமம்","Genesis",50],["யாத்திராகமம்","Exodus",40],["லேவியராகமம்","Leviticus",27],
+      ["எண்ணாகமம்","Numbers",36],["உபாகமம்","Deuteronomy",34],["யோசுவா","Joshua",24],
+      ["நியாயாதிபதிகள்","Judges",21],["ரூத்","Ruth",4],["1 சாமுவேல்","1 Samuel",31],
+      ["2 சாமுவேல்","2 Samuel",24],["1 இராஜாக்கள்","1 Kings",22],["2 இராஜாக்கள்","2 Kings",25],
+      ["1 நாளாகமம்","1 Chronicles",29],["2 நாளாகமம்","2 Chronicles",36],["எஸ்றா","Ezra",10],
+      ["நெகேமியா","Nehemiah",13],["எஸ்தர்","Esther",10],["யோபு","Job",42],
+      ["சங்கீதம்","Psalms",150],["நீதிமொழிகள்","Proverbs",31],["பிரசங்கி","Ecclesiastes",12],
+      ["உன்னத பாட்டு","Song of Songs",8],["ஏசாயா","Isaiah",66],["எரேமியா","Jeremiah",52],
+      ["புலம்பல்","Lamentations",5],["எசேக்கியேல்","Ezekiel",48],["தானியேல்","Daniel",12],
+      ["ஓசியா","Hosea",14],["யோவேல்","Joel",3],["ஆமோஸ்","Amos",9],
+      ["ஒபதியா","Obadiah",1],["யோனா","Jonah",4],["மீகா","Micah",7],
+      ["நாகூம்","Nahum",3],["ஆபகூக்","Habakkuk",3],["செப்பனியா","Zephaniah",3],
+      ["ஆகாய்","Haggai",2],["சகரியா","Zechariah",14],["மல்கியா","Malachi",4],
+      /* New Testament — 27 */
+      ["மத்தேயு","Matthew",28],["மாற்கு","Mark",16],["லூக்கா","Luke",24],
+      ["யோவான்","John",21],["அப்போஸ்தலருடைய நடபடிகள்","Acts",28],["ரோமர்","Romans",16],
+      ["1 கொரிந்தியர்","1 Corinthians",16],["2 கொரிந்தியர்","2 Corinthians",13],
+      ["கலாத்தியர்","Galatians",6],["எபேசியர்","Ephesians",6],["பிலிப்பியர்","Philippians",4],
+      ["கொலோசெயர்","Colossians",4],["1 தெசலோனிக்கேயர்","1 Thessalonians",5],
+      ["2 தெசலோனிக்கேயர்","2 Thessalonians",3],["1 தீமோத்தேயு","1 Timothy",6],
+      ["2 தீமோத்தேயு","2 Timothy",4],["தீத்து","Titus",3],["பிலேமோன்","Philemon",1],
+      ["எபிரெயர்","Hebrews",13],["யாக்கோபு","James",5],["1 பேதுரு","1 Peter",5],
+      ["2 பேதுரு","2 Peter",3],["1 யோவான்","1 John",5],["2 யோவான்","2 John",1],
+      ["3 யோவான்","3 John",1],["யூதா","Jude",1],["வெளிப்படுத்தின விசேஷம்","Revelation",22]
+    ].map(function(b, i){ return { idx:i, ta:b[0], en:b[1], chapters:b[2], testament: i < 39 ? "OT" : "NT" }; });
+
+    var VISION_SECTIONS = [
+      { key:"vision",   ta:"எங்கள் தரிசனம்",        en:"Our Church Vision" },
+      { key:"mission",  ta:"எங்கள் பணி",            en:"Our Mission" },
+      { key:"beliefs",  ta:"எங்கள் நம்பிக்கைகள்",   en:"Our Beliefs" },
+      { key:"ministry", ta:"எங்கள் ஊழியங்கள்",      en:"Our Ministry" },
+      { key:"pastor",   ta:"பாஸ்டரின் செய்தி",       en:"Pastor's Message" },
+      { key:"history",  ta:"சபையின் வரலாறு",        en:"Church History" }
+    ];
+
+    var CATEGORIES = {
+      prayer:"ஜெப வேண்டுகோள்", suggestion:"சபை ஆலோசனைகள்", testimony:"சாட்சி",
+      general:"பொதுக் கருத்து", other:"மற்றவை"
+    };
+
+    /* ---------- Store (Stage 2: Supabase adapter) ---------- */
+    var Store = {
+      bible: {},            /* "bookIdx:chapter" -> [{n, text}] */
+      bookmarks: [],        /* {book, chapter, n, text} */
+      progress: null,       /* {book, chapter} */
+      sessions: [],         /* {minutes, at} completed reading sessions */
+      quizQuestions: [],    /* {id, date, q, options[4], correct, explanation} */
+      quizSettings: { allowRetake: true },
+      quizAttempts: [],     /* {date, score, total, at} */
+      vision: {},           /* key -> text ("" = placeholder) */
+      feedback: [],         /* {id, name, phone, category, message, at, reviewed} */
+      offering: { upiId:"", payee:"SHALOM AG CHURCH" },
+      activity: [],         /* {text, at} */
+      _qid: 1, _fid: 1
+    };
+    VISION_SECTIONS.forEach(function(s){ Store.vision[s.key] = ""; });
+
+    /* ---------- Stage 2 LIVE: Supabase REST / Auth adapter ----------
+       All member data now goes to the live project. Quiz questions are
+       read ONLY from quiz_questions + quiz_options_public (the public
+       view has no is_correct column); scoring happens server-side via
+       the submit_quiz_attempt RPC. Feedback inserts deliberately do NOT
+       request returned rows (insert-only RLS for members). */
+    var sbAccessToken = null; /* admin Auth token, memory only */
+    var sbAdminUser = null;
+    var BIBLE_LIVE = false; /* true once bible_books answers from Supabase (full text in DB) */
+    function getUserKey(){
+      try {
+        var k = localStorage.getItem("shalom_user_key");
+        if (!k){
+          k = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : "uk-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+          localStorage.setItem("shalom_user_key", k);
+        }
+        return k;
+      } catch(e){
+        if (!Store._memKey) Store._memKey = "uk-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+        return Store._memKey;
+      }
+    }
+    function sbHeaders(extra){
+      var h = { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+      h["Authorization"] = "Bearer " + (sbAccessToken || SUPABASE_ANON_KEY);
+      if (extra) Object.keys(extra).forEach(function(k){ h[k] = extra[k]; });
+      return h;
+    }
+    function sbGet(path){
+      return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: sbHeaders() })
+        .then(function(r){ if (!r.ok) throw new Error("GET " + path + " " + r.status); return r.json(); });
+    }
+    function sbInsert(table, body, opts){
+      opts = opts || {};
+      var h = sbHeaders({ "Prefer": opts.returnRows ? "return=representation" : "return=minimal" });
+      if (opts.upsert) h["Prefer"] = "resolution=merge-duplicates,return=minimal";
+      return fetch(SUPABASE_URL + "/rest/v1/" + table + (opts.query || ""), {
+        method: opts.method || "POST", headers: h, body: JSON.stringify(body)
+      }).then(function(r){ if (!r.ok) throw new Error(table + " " + r.status); return opts.returnRows ? r.json().catch(function(){ return null; }) : null; });
+    }
+    function sbSaveProgress(){
+      if (!SUPABASE_CONFIGURED || !Store.progress) return;
+      /* Live reading_progress columns: user_key, book_id, chapter, verse,
+         is_bookmark, updated_at. Live bible_books ids are 1..66, so the
+         portal's 0-based book index is stored as book_id = index + 1.
+         Progress rows carry is_bookmark=false; bookmark rows (one per
+         bookmarked verse, is_bookmark=true) are synced separately by
+         sbSyncBookmark() so the two never overwrite each other. */
+      var key = getUserKey();
+      var payload = { user_key: key, book_id: Store.progress.book + 1, chapter: Store.progress.chapter,
+        is_bookmark: false, updated_at: new Date().toISOString() };
+      /* The live table has no single-column unique key on user_key, so an
+         ON CONFLICT upsert is rejected (42P10). Read-then-write instead:
+         PATCH the existing progress row for this device, or INSERT it. */
+      sbGet("reading_progress?user_key=eq." + encodeURIComponent(key) + "&is_bookmark=eq.false&select=id").then(function(rows){
+        if (rows && rows.length){
+          return fetch(SUPABASE_URL + "/rest/v1/reading_progress?user_key=eq." + encodeURIComponent(key) + "&is_bookmark=eq.false", {
+            method: "PATCH", headers: sbHeaders({ "Prefer": "return=minimal" }),
+            body: JSON.stringify(payload)
+          });
+        }
+        return sbInsert("reading_progress", payload);
+      }).catch(function(){});
+    }
+    function sbSaveSession(minutes){
+      if (!SUPABASE_CONFIGURED) return;
+      /* Live reading_sessions columns: user_key, duration_minutes, started_at, completed. */
+      sbInsert("reading_sessions", { user_key: getUserKey(), duration_minutes: minutes,
+        started_at: new Date().toISOString(), completed: true }).catch(function(){});
+    }
+    function sbSaveFeedback(rec){
+      if (!SUPABASE_CONFIGURED) return Promise.resolve(false);
+      /* CRITICAL: no return=representation — members have insert-only access. */
+      return sbInsert("feedback", { name: rec.name, phone: rec.phone || null, category: rec.category, message: rec.message })
+        .then(function(){ return true; }).catch(function(){ return false; });
+    }
+    function sbLoadLive(){
+      if (!SUPABASE_CONFIGURED) return;
+      /* Portal settings (public read) -> Offering + retake policy */
+      sbGet("portal_settings?select=key,value").then(function(rows){
+        (rows||[]).forEach(function(r){
+          if (r.key === "upi_id") Store.offering.upiId = r.value || "";
+          if (r.key === "payee_name" && r.value) Store.offering.payee = r.value;
+          if (r.key === "quiz_allow_retake") Store.quizSettings.allowRetake = (r.value === "true");
+        });
+        renderOffering();
+      }).catch(function(){});
+      /* Church Vision content (public read) — live columns: section_key, body_ta */
+      sbGet("church_content?select=section_key,body_ta").then(function(rows){
+        (rows||[]).forEach(function(r){ if (r.section_key in Store.vision) Store.vision[r.section_key] = r.body_ta || ""; });
+        renderVision();
+      }).catch(function(){});
+      /* Reading progress + bookmarks (own device key) */
+      var key = encodeURIComponent(getUserKey());
+      sbGet("reading_progress?user_key=eq." + key + "&is_bookmark=eq.false&select=*&order=updated_at.desc").then(function(rows){
+        if (rows && rows[0]){
+          var row = rows[0];
+          /* Live book_id is 1..66; portal book index is 0..65. */
+          if (typeof row.book_id === "number" && row.book_id >= 1 && row.book_id <= 66 && typeof row.chapter === "number")
+            Store.progress = { book: row.book_id - 1, chapter: row.chapter };
+          renderResume();
+        }
+      }).catch(function(){});
+      /* Bookmarks (permanent): one reading_progress row per bookmarked
+         verse with is_bookmark=true. Merged with the on-device cache,
+         which supplies the verse text; missing texts are hydrated from
+         bible_verses by hydrateBookmarkTexts(). */
+      sbGet("reading_progress?user_key=eq." + key + "&is_bookmark=eq.true&select=book_id,chapter,verse&order=updated_at.asc").then(function(rows){
+        if (!rows) return;
+        var cacheByRef = {};
+        Store.bookmarks.forEach(function(b){ cacheByRef[b.book + ":" + b.chapter + ":" + b.n] = b; });
+        var merged = [];
+        rows.forEach(function(r){
+          if (typeof r.book_id !== "number" || r.book_id < 1 || r.book_id > 66 || typeof r.verse !== "number") return;
+          var c = cacheByRef[(r.book_id - 1) + ":" + r.chapter + ":" + r.verse];
+          merged.push({ book: r.book_id - 1, chapter: r.chapter, n: r.verse, text: c ? c.text : "" });
+        });
+        Store.bookmarks.forEach(function(b){
+          if (!merged.some(function(m){ return m.book === b.book && m.chapter === b.chapter && m.n === b.n; })) merged.push(b);
+        });
+        Store.bookmarks = merged;
+        if (typeof saveBookmarksCache === "function") saveBookmarksCache();
+        renderBookmarks();
+        if (typeof hydrateBookmarkTexts === "function") hydrateBookmarkTexts();
+      }).catch(function(){});
+      sbGet("reading_sessions?user_key=eq." + key + "&select=id,duration_minutes,started_at&order=started_at.desc&limit=100").then(function(rows){
+        if (rows && rows.length){ Store.sessions = rows.map(function(r){ return { minutes: r.duration_minutes, at: new Date(r.started_at) }; }); renderTimerSessions(); renderAdminStats(); }
+      }).catch(function(){});
+      /* Bible availability: the complete Tamil IRV text lives in Supabase
+         (verified: 66 books, 1,189 chapters, 31,102 verses). Chapters are
+         fetched on demand by sbLoadChapter() when a reader opens them. */
+      sbGet("bible_books?select=id&order=id.asc").then(function(rows){
+        if (rows && rows.length >= 66){
+          BIBLE_LIVE = true;
+          renderBooks(); renderDates(); renderAdminBibleStatus(); renderAdminStats();
+        }
+      }).catch(function(){});
+      /* Today's quiz from live tables (never quiz_options / is_correct).
+         Live columns: quiz_questions(question_ta, explanation, created_at),
+         quiz_options_public(option_text, sort_order). */
+      var today = dateKey(new Date());
+      if (new Date().getDay() !== 0){
+        sbGet("quiz_questions?quiz_date=eq." + today + "&select=id,quiz_date,question_ta,explanation,created_at&order=created_at.asc").then(function(qs){
+          if (!qs || !qs.length) return;
+          var ids = qs.map(function(q){ return q.id; }).join(",");
+          sbGet("quiz_options_public?question_id=in.(" + ids + ")&select=id,question_id,sort_order,option_text&order=sort_order.asc").then(function(opts){
+            var byQ = {};
+            (opts||[]).forEach(function(o){ (byQ[o.question_id] = byQ[o.question_id] || []).push(o); });
+            var mapped = qs.map(function(q){
+              var os = (byQ[q.id]||[]).slice().sort(function(a,b){ return a.sort_order-b.sort_order; });
+              return { id: Store._qid++, sbId: q.id, date: today, q: q.question_ta,
+                options: os.map(function(o){ return o.option_text; }),
+                optionIds: os.map(function(o){ return o.id; }),
+                optionSorts: os.map(function(o){ return o.sort_order; }),
+                correct: -1, explanation: q.explanation || "" };
+            }).filter(function(q){ return q.options.length === 4; });
+            if (mapped.length){
+              /* replace any local copies for today with the live set */
+              Store.quizQuestions = Store.quizQuestions.filter(function(q){ return !(q.date === today); });
+              mapped.forEach(function(m){ Store.quizQuestions.push(m); });
+              renderDates();
+              if (currentView === "quiz") renderQuizHome();
+            }
+          }).catch(function(){});
+        }).catch(function(){});
+      }
+    }
+    /* Admin-only live data, loaded after a successful Supabase Auth login:
+       the real feedback inbox from the database (members cannot read it). */
+    function sbLoadAdminData(){
+      if (!sbAccessToken) return;
+      sbGet("feedback?select=id,name,phone,category,message,status,created_at&order=created_at.desc&limit=200").then(function(rows){
+        if (!rows) return;
+        var localOnly = Store.feedback.filter(function(f){ return !f.sbId; });
+        Store.feedback = rows.map(function(r){
+          return { sbId: r.id, id: Store._fid++, name: r.name || "", phone: r.phone || "",
+            category: r.category || "general", message: r.message || "",
+            at: new Date(r.created_at), reviewed: (r.status ? r.status !== "new" : false) };
+        }).concat(localOnly);
+        renderAdminFeedback(); renderAdminStats();
+      }).catch(function(){});
+    }
+
+    function logActivity(text){
+      Store.activity.unshift({ text:text, at:new Date() });
+      renderActivity();
+    }
+
+    /* ---------- Small helpers ---------- */
+    function $(id){ return document.getElementById(id); }
+    function esc(s){
+      return String(s == null ? "" : s)
+        .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+    function pad2(n){ return (n < 10 ? "0" : "") + n; }
+    function dateKey(d){
+      return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate());
+    }
+    function fmtDateTA(d){
+      try { return new Intl.DateTimeFormat("ta-IN",{ weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(d); }
+      catch(e){ return fmtDateEN(d); }
+    }
+    function fmtDateEN(d){
+      try { return new Intl.DateTimeFormat("en-IN",{ weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(d); }
+      catch(e){ return d.toDateString(); }
+    }
+    function fmtTime(d){
+      try { return new Intl.DateTimeFormat("ta-IN",{ hour:"numeric", minute:"2-digit" }).format(d); }
+      catch(e){ return d.toLocaleTimeString(); }
+    }
+    var toastTimer = null;
+    function toast(msg){
+      var t = $("toast"); t.textContent = msg; t.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3400);
+    }
+    function downloadFile(name, content, type){
+      var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+    }
+
+    /* ---------- Router ---------- */
+    var VIEWS = ["home","offering","bible","quiz","vision","feedback","admin"];
+    var currentView = "home";
+    function showView(name){
+      if (VIEWS.indexOf(name) < 0) name = "home";
+      currentView = name;
+      VIEWS.forEach(function(v){
+        $("view-" + v).classList.toggle("active", v === name);
+      });
+      document.querySelectorAll(".tab").forEach(function(t){
+        t.classList.toggle("on", t.getAttribute("data-nav") === name);
+      });
+      window.scrollTo({ top:0, behavior:"auto" });
+      if (name === "quiz") renderQuizHome();
+      if (name === "vision") renderVision();
+      if (name === "admin") renderAdminStats();
+      if (name === "bible") renderResume();
+    }
+    document.addEventListener("click", function(e){
+      var el = e.target.closest ? e.target.closest("[data-nav]") : null;
+      if (el){ e.preventDefault(); showView(el.getAttribute("data-nav")); }
+    });
+
+    /* ---------- Header dates + home badges ---------- */
+    function renderDates(){
+      var now = new Date();
+      $("hdr-date-ta").textContent = fmtDateTA(now);
+      $("hdr-date-en").textContent = fmtDateEN(now);
+      $("quiz-date-line").textContent = fmtDateTA(now);
+    }
+    </script>
+
+    <script>
+    "use strict";
+    /* ================= BIBLE ================= */
+    var bibleState = { testament:"OT", book:null, chapter:null, fontScale:1 };
+    var ICON_BM = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+    var ICON_BM_FILL = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+
+    function biblePanel(which){
+      $("bible-panel-books").style.display = which === "books" ? "" : "none";
+      $("bible-panel-chapters").style.display = which === "chapters" ? "" : "none";
+      $("bible-panel-reader").style.display = which === "reader" ? "" : "none";
+    }
+    function bookHasContent(idx){
+      if (BIBLE_LIVE) return true; /* full text is in Supabase; chapters load on open */
+      return Object.keys(Store.bible).some(function(k){ return k.split(":")[0] === String(idx); });
+    }
+    /* ---------- Live chapter loading from Supabase ----------
+       Live schema: bible_books.id is 1..66 (portal index + 1);
+       bible_chapters(id uuid, book_id, chapter);
+       bible_verses(chapter_id uuid, verse, text_ta). Verses are fetched
+       per chapter on demand and cached in Store.bible. */
+    var bibleLoading = {};     /* "idx:ch" -> true while a fetch is in flight */
+    var bibleLoadFailed = {};  /* "idx:ch" -> true after a failed fetch */
+    function sbLoadChapter(bookIdx, chapter){
+      var key = bookIdx + ":" + chapter;
+      if (!SUPABASE_CONFIGURED || Store.bible[key] || bibleLoading[key]) return;
+      bibleLoading[key] = true;
+      sbGet("bible_chapters?book_id=eq." + (bookIdx + 1) + "&chapter=eq." + chapter + "&select=id").then(function(rows){
+        if (!rows || !rows[0]) throw new Error("chapter row missing");
+        return sbGet("bible_verses?chapter_id=eq." + encodeURIComponent(rows[0].id) + "&select=verse,text_ta&order=verse.asc");
+      }).then(function(vs){
+        var clean = (vs || []).map(function(v){ return { n: v.verse, text: v.text_ta }; })
+          .filter(function(v){ return v.n >= 1 && v.text; });
+        clean.sort(function(a, b){ return a.n - b.n; });
+        if (clean.length) Store.bible[key] = clean;
+        delete bibleLoading[key]; delete bibleLoadFailed[key];
+        if (typeof hydrateBookmarkTexts === "function") hydrateBookmarkTexts();
+        renderDates();
+        if (currentView === "bible" && bibleState.book === bookIdx && bibleState.chapter === chapter) openChapter(bookIdx, chapter);
+      }).catch(function(){
+        delete bibleLoading[key]; bibleLoadFailed[key] = true;
+        if (currentView === "bible" && bibleState.book === bookIdx && bibleState.chapter === chapter) openChapter(bookIdx, chapter);
+      });
+    }
+    function renderBooks(){
+      var q = ($("book-search").value || "").trim().toLowerCase();
+      var grid = $("book-grid"); grid.innerHTML = "";
+      var shown = 0;
+      BOOKS.forEach(function(b){
+        if (b.testament !== bibleState.testament) return;
+        if (q && b.ta.toLowerCase().indexOf(q) < 0 && b.en.toLowerCase().indexOf(q) < 0) return;
+        shown++;
+        var btn = document.createElement("button");
+        btn.className = "book-btn" + (bookHasContent(b.idx) ? " has-content" : "");
+        btn.innerHTML = '<span class="bt">' + esc(b.ta) + '</span>' +
+          '<span class="be">' + esc(b.en.toUpperCase()) + '</span>' +
+          '<span class="bc">' + b.chapters + ' அதிகாரங்கள்</span>';
+        btn.addEventListener("click", function(){ openBook(b.idx); });
+        grid.appendChild(btn);
+      });
+      $("book-count-line").textContent = shown === 0
+        ? "தேடலுக்குப் பொருந்தும் புத்தகம் இல்லை."
+        : (bibleState.testament === "OT" ? "பழைய ஏற்பாடு" : "புதிய ஏற்பாடு") + " — " + shown + " புத்தகங்கள்";
+    }
+    function openBook(idx){
+      bibleState.book = idx;
+      var b = BOOKS[idx];
+      $("chapter-book-title").textContent = b.ta;
+      $("chapter-book-sub").textContent = b.chapters + " அதிகாரங்கள்";
+      var grid = $("chapter-grid"); grid.innerHTML = "";
+      for (var c = 1; c <= b.chapters; c++){
+        (function(ch){
+          var btn = document.createElement("button");
+          btn.className = "chapter-btn" + ((BIBLE_LIVE || Store.bible[idx + ":" + ch]) ? " imported" : "");
+          btn.textContent = ch;
+          btn.setAttribute("aria-label", b.ta + " அதிகாரம் " + ch);
+          btn.addEventListener("click", function(){ openChapter(idx, ch); });
+          grid.appendChild(btn);
+        })(c);
+      }
+      biblePanel("chapters");
+      window.scrollTo({ top:0 });
+    }
+    function isBookmarked(book, chapter, n){
+      return Store.bookmarks.some(function(x){ return x.book === book && x.chapter === chapter && x.n === n; });
+    }
+    function openChapter(bookIdx, chapter){
+      bibleState.book = bookIdx; bibleState.chapter = chapter;
+      Store.progress = { book: bookIdx, chapter: chapter };
+      sbSaveProgress();
+      var b = BOOKS[bookIdx];
+      $("reader-title").textContent = b.ta + " " + chapter;
+      $("reader-sub").textContent = "அதிகாரம் " + chapter + " / " + b.chapters;
+      $("verse-search").value = ""; $("verse-search-results").innerHTML = "";
+      var verses = Store.bible[bookIdx + ":" + chapter];
+      var list = $("verse-list"); list.innerHTML = "";
+      if (!verses || verses.length === 0){
+        if (SUPABASE_CONFIGURED && !bibleLoadFailed[bookIdx + ":" + chapter]){
+          /* Full text is in Supabase — fetch this chapter now. */
+          list.innerHTML = '<div class="empty-state">' +
+            '<div class="es-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>' +
+            '<h3>வசனங்கள் ஏற்றப்படுகின்றன…</h3>' +
+            '<p>சில விநாடிகள் காத்திருக்கவும்.</p></div>';
+          sbLoadChapter(bookIdx, chapter);
+        } else if (SUPABASE_CONFIGURED){
+          list.innerHTML = '<div class="empty-state">' +
+            '<div class="es-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>' +
+            '<h3>வசனங்களை ஏற்ற முடியவில்லை</h3>' +
+            '<p>இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</p>' +
+            '<p style="margin-top:10px"><button class="btn primary" id="btn-chapter-retry" type="button">மீண்டும் முயற்சிக்கவும்</button></p></div>';
+          var retryBtn = $("btn-chapter-retry");
+          if (retryBtn) retryBtn.addEventListener("click", function(){
+            delete bibleLoadFailed[bookIdx + ":" + chapter];
+            openChapter(bookIdx, chapter);
+          });
+        } else {
+          list.innerHTML = '<div class="empty-state">' +
+            '<div class="es-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>' +
+            '<h3>இந்த அதிகாரம் விரைவில் கிடைக்கும்</h3></div>';
+        }
+      } else {
+        verses.forEach(function(v){
+          var row = document.createElement("div"); row.className = "verse-row";
+          var marked = isBookmarked(bookIdx, chapter, v.n);
+          row.innerHTML = '<span class="verse-num">' + v.n + '</span>' +
+            '<span class="verse-text">' + esc(v.text) + '</span>';
+          var bm = document.createElement("button");
+          bm.className = "verse-bm" + (marked ? " on" : "");
+          bm.innerHTML = marked ? ICON_BM_FILL : ICON_BM;
+          bm.setAttribute("aria-label", "வசனம் " + v.n + " அடையாளக் குறிப்பு");
+          bm.addEventListener("click", function(){ toggleBookmark(bookIdx, chapter, v); openChapter(bookIdx, chapter); });
+          row.appendChild(bm);
+          list.appendChild(row);
+        });
+      }
+      $("btn-prev-chapter").disabled = chapter <= 1;
+      $("btn-next-chapter").disabled = chapter >= b.chapters;
+      biblePanel("reader");
+      renderResume();
+      window.scrollTo({ top:0 });
+    }
+    function toggleBookmark(book, chapter, v){
+      var i = Store.bookmarks.findIndex(function(x){ return x.book === book && x.chapter === chapter && x.n === v.n; });
+      if (i >= 0){
+        var removedBm = Store.bookmarks[i];
+        Store.bookmarks.splice(i, 1);
+        if (typeof sbSyncBookmark === "function") sbSyncBookmark(removedBm, false);
+        toast("அடையாளக் குறிப்பு நீக்கப்பட்டது");
+      }
+      else {
+        var newBm = { book:book, chapter:chapter, n:v.n, text:v.text };
+        Store.bookmarks.push(newBm);
+        if (typeof sbSyncBookmark === "function") sbSyncBookmark(newBm, true);
+        toast("அடையாளக் குறிப்பு சேர்க்கப்பட்டது");
+        logActivity("அடையாளக் குறிப்பு: " + BOOKS[book].ta + " " + chapter + ":" + v.n);
+      }
+      renderBookmarks();
+    }
+    function renderBookmarks(){
+      var zone = $("bookmark-list");
+      if (Store.bookmarks.length === 0){
+        zone.innerHTML = '<p class="muted small">இன்னும் அடையாளக் குறிப்புகள் இல்லை. வாசிக்கும்போது வசனத்தின் அருகிலுள்ள குறிப்புப் பொத்தானை அழுத்தவும்.</p>';
+        return;
+      }
+      zone.innerHTML = "";
+      Store.bookmarks.forEach(function(bm, i){
+        var item = document.createElement("div"); item.className = "list-item";
+        item.innerHTML = '<div class="li-head"><div><strong style="color:var(--navy)">' + esc(BOOKS[bm.book].ta) + " " + bm.chapter + ":" + bm.n + '</strong>' +
+          '<div class="small muted" style="margin-top:3px">' + esc(bm.text) + '</div></div></div>';
+        var row = document.createElement("div"); row.className = "btn-row"; row.style.marginTop = "9px";
+        var go = document.createElement("button"); go.className = "mini-btn"; go.textContent = "வாசிக்கச் செல்லவும்";
+        go.addEventListener("click", function(){ openChapter(bm.book, bm.chapter); });
+        var del = document.createElement("button"); del.className = "mini-btn danger"; del.textContent = "நீக்கவும்";
+        del.addEventListener("click", function(){
+          var removedBm = Store.bookmarks[i];
+          Store.bookmarks.splice(i, 1);
+          if (removedBm && typeof sbSyncBookmark === "function") sbSyncBookmark(removedBm, false);
+          renderBookmarks(); toast("அடையாளக் குறிப்பு நீக்கப்பட்டது");
+        });
+        row.appendChild(go); row.appendChild(del); item.appendChild(row);
+        zone.appendChild(item);
+      });
+    }
+    function renderResume(){
+      var zone = $("resume-zone");
+      if (!Store.progress){ zone.innerHTML = ""; return; }
+      var b = BOOKS[Store.progress.book];
+      zone.innerHTML = "";
+      var card = document.createElement("div"); card.className = "card";
+      card.style.cssText = "display:flex;align-items:center;gap:13px;padding:15px 18px";
+      card.innerHTML = '<span class="f-icon" style="width:44px;height:44px;flex-basis:44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>' +
+        '<div style="flex:1;min-width:0"><div style="font-weight:700;color:var(--navy)">தொடர்ந்து வாசிக்கவும் • Resume</div>' +
+        '<div class="muted small">' + esc(b.ta) + " — அதிகாரம் " + Store.progress.chapter + '</div></div>';
+      var btn = document.createElement("button"); btn.className = "btn primary"; btn.textContent = "தொடரவும்";
+      btn.addEventListener("click", function(){ openChapter(Store.progress.book, Store.progress.chapter); });
+      card.appendChild(btn);
+      zone.appendChild(card);
+    }
+
+    function timerFmt(sec){
+      sec = Math.max(0, Math.ceil(sec));
+      return pad2(Math.floor(sec / 60)) + ":" + pad2(sec % 60);
+    }
+    function timerRender(){
+      $("timer-display").textContent = timerFmt(timer.remaining);
+    }
+    function timerSetStatus(msg){ $("timer-status").textContent = msg; }
+    function timerSelectDuration(min){
+      timer.durationMin = min; timer.remaining = min * 60;
+      document.querySelectorAll(".dur-chip").forEach(function(c){
+        c.classList.toggle("on", parseInt(c.getAttribute("data-dur"), 10) === min);
+      });
+      timerRender();
+      if (!timer.running) timerSetStatus(min + " நிமிட வாசிப்பு தயார் — \"தொடங்கு\" அழுத்தவும்");
+    }
+    function timerTick(){
+      var now = Date.now();
+      if (!timer.running) return;
+      /* Inactivity: 5 continuous minutes without genuine activity -> reset */
+      if (now - timer.lastActivity >= 5 * 60 * 1000){
+        timer.remaining = timer.durationMin * 60;
+        timer.endAt = now + timer.remaining * 1000;
+        timer.lastActivity = now;
+        timerRender();
+        timerSetStatus("செயல்பாடு இல்லாததால் டைமர் மீட்டமைக்கப்பட்டது — மீண்டும் தொடங்கியது");
+        toast("5 நிமிட செயலின்மை — வாசிப்பு டைமர் மீட்டமைக்கப்பட்டது");
+        logActivity("வாசிப்பு டைமர் செயலின்மையால் மீட்டமைக்கப்பட்டது");
+        return;
+      }
+      timer.remaining = (timer.endAt - now) / 1000;
+      if (timer.remaining <= 0){
+        timer.remaining = 0; timerRender(); timerStop(true);
+        return;
+      }
+      timerRender();
+    }
+    function timerStart(){
+      if (timer.remaining <= 0) timer.remaining = timer.durationMin * 60;
+      timer.running = true;
+      timer.endAt = Date.now() + timer.remaining * 1000;
+      timer.lastActivity = Date.now();
+      if (timer.tickId) clearInterval(timer.tickId);
+      timer.tickId = setInterval(timerTick, 500);
+      $("timer-start").disabled = true; $("timer-pause").disabled = false; $("timer-reset").disabled = false;
+      timerSetStatus("வாசிப்பு நடைபெறுகிறது… தேவனுடைய வார்த்தையில் கவனம் செலுத்துங்கள்");
+      timerRender();
+      /* Best-effort screen wake lock — never guaranteed on every device. */
+      if (navigator.wakeLock && navigator.wakeLock.request){
+        navigator.wakeLock.request("screen").then(function(wl){ timer.wakeLock = wl; }).catch(function(){ /* device refused — timer still runs by clock */ });
+      }
+    }
+    function timerStop(finished){
+      timer.running = false;
+      if (timer.tickId){ clearInterval(timer.tickId); timer.tickId = null; }
+      if (timer.wakeLock){ try { timer.wakeLock.release(); } catch(e){} timer.wakeLock = null; }
+      $("timer-start").disabled = false; $("timer-pause").disabled = true;
+      if (finished){
+        $("timer-start").textContent = "மீண்டும் தொடங்கு";
+        $("timer-reset").disabled = false;
+        timerSetStatus("வாழ்த்துகள்! " + timer.durationMin + " நிமிட வாசிப்பு அமர்வு நிறைவடைந்தது");
+        toast("வாசிப்பு அமர்வு நிறைவடைந்தது — நன்றி!");
+        Store.sessions.unshift({ minutes: timer.durationMin, at: new Date() });
+        sbSaveSession(timer.durationMin);
+        logActivity("வாசிப்பு அமர்வு நிறைவு: " + timer.durationMin + " நிமிடங்கள்");
+        renderTimerSessions(); renderAdminStats();
+      }
+    }
+    function timerPause(){
+      if (!timer.running) return;
+      timer.remaining = Math.max(0, (timer.endAt - Date.now()) / 1000);
+      timerStop(false);
+      $("timer-start").textContent = "தொடரவும்";
+      timerSetStatus("இடைநிறுத்தப்பட்டது — " + timerFmt(timer.remaining) + " மீதம்");
+      timerRender();
+    }
+    function timerReset(){
+      timerStop(false);
+      timer.remaining = timer.durationMin * 60;
+      $("timer-start").textContent = "தொடங்கு";
+      $("timer-reset").disabled = true;
+      timerSetStatus("டைமர் மீட்டமைக்கப்பட்டது");
+      timerRender();
+    }
+    function renderTimerSessions(){
+      var zone = $("timer-sessions");
+      if (Store.sessions.length === 0){ zone.innerHTML = ""; return; }
+      zone.innerHTML = '<span class="pill" style="background:rgba(255,255,255,.14);color:#fff">நிறைவு செய்த அமர்வுகள்: ' + Store.sessions.length + '</span>';
+    }
+    /* Genuine activity signals: touch, pointer, scroll, keys, navigation */
+    ["pointerdown","touchstart","keydown","wheel"].forEach(function(ev){
+      document.addEventListener(ev, function(){ timer.lastActivity = Date.now(); }, { passive:true });
+    });
+    document.addEventListener("scroll", function(){ timer.lastActivity = Date.now(); }, { passive:true });
+    document.addEventListener("visibilitychange", function(){
+      if (document.visibilityState === "visible"){
+        /* Clock-based timer stays accurate across backgrounding; on return,
+           if the reader was away 5+ min the inactivity rule applies. */
+        timerTick();
+      }
+    });
+    </script>
+
+    <script>
+    "use strict";
+    /* ================= BOOKMARK SYNC + ANNUAL QUIZ BANK =================
+       Bookmarks are PERMANENT: the live reading_progress table stores one
+       row per bookmarked verse {user_key, book_id 1..66, chapter, verse,
+       is_bookmark:true} — verified live (insert 201, read-back, delete
+       200). A small on-device cache keeps verse texts for instant display.
+
+       Annual quiz bank: the church approved a full-year daily quiz —
+       10 questions every Monday–Saturday, walking through the whole
+       Bible (Genesis → Revelation) and auto-updating day by day with no
+       admin action. Questions scheduled in Supabase by the admin always
+       take precedence; this built-in bank fills every other day. The
+       bank opens with the 10 Genesis 1–2 questions the church approved
+       on 2026-12-07, followed by authored questions for every part of
+       the Bible plus book-structure questions generated from the
+       verified 66-book canon table (chapter counts, order, testament,
+       category). Option order rotates deterministically per day. */
+
+    /* ---------- Bookmark persistence ---------- */
+    function saveBookmarksCache(){
+      try { localStorage.setItem("shalom_bookmarks", JSON.stringify(Store.bookmarks)); } catch(e){}
+    }
+    function loadBookmarksCache(){
+      try {
+        var raw = localStorage.getItem("shalom_bookmarks");
+        if (!raw) return;
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) Store.bookmarks = arr.filter(function(b){
+          return b && typeof b.book === "number" && typeof b.chapter === "number" && typeof b.n === "number";
+        });
+      } catch(e){}
+    }
+    loadBookmarksCache();
+    function sbSyncBookmark(bm, added){
+      saveBookmarksCache();
+      if (!SUPABASE_CONFIGURED) return;
+      if (added){
+        sbInsert("reading_progress", { user_key: getUserKey(), book_id: bm.book + 1,
+          chapter: bm.chapter, verse: bm.n, is_bookmark: true }).catch(function(){});
+      } else {
+        fetch(SUPABASE_URL + "/rest/v1/reading_progress?user_key=eq." + encodeURIComponent(getUserKey()) +
+          "&book_id=eq." + (bm.book + 1) + "&chapter=eq." + bm.chapter + "&verse=eq." + bm.n + "&is_bookmark=eq.true",
+          { method: "DELETE", headers: sbHeaders() }).catch(function(){});
+      }
+    }
+    function hydrateBookmarkTexts(){
+      var changed = false;
+      Store.bookmarks.forEach(function(bm){
+        if (bm.text) return;
+        var vs = Store.bible[bm.book + ":" + bm.chapter];
+        if (vs){
+          var hit = null;
+          for (var i = 0; i < vs.length; i++) if (vs[i].n === bm.n){ hit = vs[i]; break; }
+          if (hit){ bm.text = hit.text; changed = true; }
+        } else if (typeof sbLoadChapter === "function"){
+          sbLoadChapter(bm.book, bm.chapter);
+        }
+      });
+      if (changed){ saveBookmarksCache(); renderBookmarks(); }
+    }
+
+    /* ---------- Authored questions ----------
+       Format: [bookIndex, question, correctAnswer, [wrong1, wrong2, wrong3], explanation]
+       The first 10 are the church-approved Genesis 1–2 set (2026-12-07). */
+    var QUIZ_AUTHORED = [
+      [0,"ஆதியிலே தேவன் எவைகளைப் படைத்தார்?","வானத்தையும் பூமியையும்",["சூரியனையும் சந்திரனையும்","கடலையும் மலைகளையும்","மனிதனையும் மிருகங்களையும்"],"ஆதியாகமம் 1:1 — “ஆதியிலே தேவன் வானத்தையும் பூமியையும் படைத்தார்.”"],
+      [0,"முதலாம் நாளில் உண்டானது எது?","வெளிச்சம்",["வானம்","பூமியின் தாவரங்கள்","சுடர்கள்"],"ஆதியாகமம் 1:3–5 — முதலாம் நாளில் தேவன் வெளிச்சத்தை உண்டாக்கினார்."],
+      [0,"இரண்டாம் நாளில் ஆகாயவிரிவுக்கு தேவன் இட்ட பெயர் எது?","வானம்",["பகல்","சமுத்திரம்","ஏதேன்"],"ஆதியாகமம் 1:8 — தேவன் ஆகாயவிரிவுக்கு வானம் என்று பெயரிட்டார்."],
+      [0,"மூன்றாம் நாளில் வெட்டாந்தரைக்கு தேவன் இட்ட பெயர் எது?","பூமி",["சமுத்திரம்","வானம்","இரவு"],"ஆதியாகமம் 1:10 — வெட்டாந்தரைக்குப் பூமி என்றும், சேர்ந்த தண்ணீர்களுக்குச் சமுத்திரம் என்றும் பெயரிட்டார்."],
+      [0,"நான்காம் நாளில் உண்டாக்கப்பட்டவை எவை?","சுடர்கள் (பெரிய சுடர், சிறிய சுடர், நட்சத்திரங்கள்)",["பறவைகள்","மிருகங்கள்","மனிதன்"],"ஆதியாகமம் 1:14–19 — நான்காம் நாளில் சுடர்கள் உண்டாக்கப்பட்டன."],
+      [0,"ஐந்தாம் நாளில் உண்டாக்கப்பட்டவை எவை?","நீர்வாழ் உயிரினங்களும் பறவைகளும்",["நாட்டு மிருகங்கள்","மனிதன்","தாவரங்கள்"],"ஆதியாகமம் 1:20–23 — ஐந்தாம் நாளில் நீர்வாழ் உயிரினங்களும் பறவைகளும் உண்டாக்கப்பட்டன."],
+      [0,"மனிதன் உருவாக்கப்பட்டது எந்த நாளில், யாருடைய சாயலில்?","ஆறாம் நாள், தேவசாயலில்",["ஐந்தாம் நாள், தேவசாயலில்","ஏழாம் நாள், தேவசாயலில்","மூன்றாம் நாள், தேவதூதர் சாயலில்"],"ஆதியாகமம் 1:26–27 — ஆறாம் நாளில் மனிதன் தேவசாயலில் உருவாக்கப்பட்டான்."],
+      [0,"ஏழாம் நாளில் தேவன் என்ன செய்தார்?","ஓய்ந்திருந்தார்; அந்நாளை ஆசீர்வதித்துப் பரிசுத்தமாக்கினார்",["மனிதனை உண்டாக்கினார்","தோட்டத்தை உண்டாக்கினார்","நதிகளை உண்டாக்கினார்"],"ஆதியாகமம் 2:2–3 — ஏழாம் நாளில் தேவன் ஓய்ந்திருந்து அந்நாளை ஆசீர்வதித்தார்."],
+      [0,"மனிதன் எதனால் உருவாக்கப்பட்டான்?","பூமியின் மண்ணினால், உயிர் சுவாசம் ஊதப்பட்டு",["தண்ணீரினால்","விலா எலும்பினால்","ஒளியினால்"],"ஆதியாகமம் 2:7 — தேவன் மனிதனைப் பூமியின் மண்ணினால் உருவாக்கி உயிர் சுவாசத்தை ஊதினார்."],
+      [0,"சாப்பிடக்கூடாததாகக் கட்டளையிடப்பட்ட மரம் எது?","நன்மை தீமை அறியத்தக்க மரம்",["வாழ்வளிக்கும் மரம்","அத்தி மரம்","ஆலிவ் மரம்"],"ஆதியாகமம் 2:17 — நன்மை தீமை அறியத்தக்க மரத்தின் கனியைச் சாப்பிடக்கூடாது என்று கட்டளையிடப்பட்டது."],
+      [0,"நோவா பேழையை எந்த மரத்தால் செய்யக் கட்டளை பெற்றார்?","கொப்பேர் மரம்",["சீதிம் மரம்","கேதுரு மரம்","அத்தி மரம்"],"ஆதியாகமம் 6:14 — கொப்பேர் மரத்தால் பேழை செய்யக் கட்டளையிடப்பட்டது."],
+      [0,"வெள்ளப்பெருக்கில் பேழையில் இருந்தவர்கள் மொத்தம் எத்தனை பேர்?","8 பேர்",["6 பேர்","10 பேர்","12 பேர்"],"ஆதியாகமம் 7:13; 1 பேதுரு 3:20 — நோவா, அவர் மனைவி, மூன்று மகன்கள், மூன்று மருமகள்கள் — 8 பேர்."],
+      [0,"ஆபிரகாமின் மனைவியின் பெயர் என்ன?","சாராள்",["ரெபேக்காள்","லேயாள்","ராகேல்"],"ஆதியாகமம் 17:15 — சாராய், சாராள் என்று அழைக்கப்பட்டாள்."],
+      [0,"ஈசாக்கின் இரட்டை மகன்கள் யார்?","ஏசாவும் யாக்கோபும்",["யோசேப்பும் பென்யமீனும்","மனாசேயும் எப்பிராயீமும்","பாரேசும் சேராவும்"],"ஆதியாகமம் 25:24–26 — ரெபேக்காளுக்கு ஏசா, யாக்கோபு என்ற இரட்டையர்கள் பிறந்தனர்."],
+      [0,"யாக்கோபுக்கு எத்தனை மகன்கள் இருந்தனர்?","12 பேர்",["10 பேர்","7 பேர்","14 பேர்"],"ஆதியாகமம் 35:22–26 — யாக்கோபின் 12 மகன்களிலிருந்து இஸ்ரவேலின் 12 கோத்திரங்கள் உருவாயின."],
+      [0,"சகோதரர்களால் எகிப்தில் அடிமையாக விற்கப்பட்டவர் யார்?","யோசேப்பு",["பென்யமீன்","யூதா","ரூபன்"],"ஆதியாகமம் 37:28 — யோசேப்பு எகிப்துக்கு அடிமையாக விற்கப்பட்டார்."],
+      [0,"யோசேப்பின் கனவில் அவருக்கு வணக்கம் செலுத்திய நட்சத்திரங்கள் எத்தனை?","11",["7","12","10"],"ஆதியாகமம் 37:9 — சூரியன், சந்திரன், 11 நட்சத்திரங்கள் வணக்கம் செலுத்தின."],
+      [0,"பாபேல் கோபுர நிகழ்வில் தேவன் என்ன செய்தார்?","மக்களின் மொழிகளைக் குழப்பினார்",["கோபுரத்தை இடித்தார்","வெள்ளம் அனுப்பினார்","நெருப்பு அனுப்பினார்"],"ஆதியாகமம் 11:7–9 — தேவன் மொழிகளைக் குழப்பி மக்களைச் சிதறடித்தார்."],
+      [0,"சோதோமின் அழிவிலிருந்து தப்பியவர் யார்?","லோத்து",["ஆபிரகாம்","ஈசாக்கு","மெல்கிசேதேக்கு"],"ஆதியாகமம் 19 — லோத்தும் அவர் குடும்பமும் சோதோமிலிருந்து மீட்கப்பட்டனர்."],
+      [0,"ஆபிரகாம் ஈசாக்கைப் பலியிட அழைத்துச் சென்ற மலைப் பகுதி எது?","மோரியா",["சீனாய்","கர்மேல்","அரராத்"],"ஆதியாகமம் 22:2 — மோரியா தேசத்தில் ஈசாக்கைப் பலியிடக் கட்டளை வந்தது."],
+      [1,"மோசே பிறந்த நாடு எது?","எகிப்து",["கானான்","மீதியான்","பாபிலோன்"],"யாத்திராகமம் 2 — மோசே எகிப்தில் பிறந்தார்."],
+      [1,"குழந்தை மோசேயை வளர்த்தவர் யார்?","பார்வோனின் மகள்",["மிரியாம்","யோகெபேத்","சிப்போராள்"],"யாத்திராகமம் 2:10 — பார்வோனின் மகள் மோசேயைத் தன் மகனாக வளர்த்தாள்."],
+      [1,"எரியும் முட்புதரிலிருந்து தேவன் மோசேயை அழைத்த மலை எது?","ஓரேப் மலை",["அரராத் மலை","நேபோ மலை","தாபோர் மலை"],"யாத்திராகமம் 3:1 — ஓரேப் மலையில் எரியும் முட்புதர் தோன்றியது."],
+      [1,"எகிப்தின் மீது வந்த வாதைகள் எத்தனை?","10",["7","12","5"],"யாத்திராகமம் 7–12 — எகிப்தில் 10 வாதைகள் வந்தன."],
+      [1,"எகிப்தில் வந்த கடைசி (பத்தாவது) வாதை எது?","முதற்பேறானவர்களின் மரணம்",["வெட்டுக்கிளிகள்","இருள்","நீர் இரத்தமாக மாறியது"],"யாத்திராகமம் 11–12 — கடைசி வாதை முதற்பேறானவர்களின் மரணம்."],
+      [1,"இஸ்ரவேலர் அதிசயமாகக் கடந்த கடல் எது?","செங்கடல்",["மத்தியதரைக் கடல்","சாக்கடல்","கலிலேயக் கடல்"],"யாத்திராகமம் 14 — தேவன் செங்கடலைப் பிளந்தார்."],
+      [1,"பத்துக் கட்டளைகள் கொடுக்கப்பட்ட மலை எது?","சீனாய் மலை",["ஓரேப் மலை","கர்மேல் மலை","எபால் மலை"],"யாத்திராகமம் 19–20 — சீனாய் மலையில் பத்துக் கட்டளைகள் கொடுக்கப்பட்டன."],
+      [1,"பாலைவனத்தில் இஸ்ரவேலருக்குக் கொடுக்கப்பட்ட உணவு எது?","மன்னா",["காடை மட்டும்","அப்பமும் மீனும்","தேனும் பாலும்"],"யாத்திராகமம் 16 — வானத்திலிருந்து மன்னா கொடுக்கப்பட்டது."],
+      [1,"மோசேயின் சகோதரரும் முதல் பிரதான ஆசாரியருமானவர் யார்?","ஆரோன்",["காலேப்","ஊர்","யோசுவா"],"யாத்திராகமம் 28 — ஆரோன் பிரதான ஆசாரியராக அபிஷேகம் செய்யப்பட்டார்."],
+      [1,"உடன்படிக்கைப் பெட்டி எந்த மரத்தால் செய்யப்பட்டது?","சீதிம் மரம்",["கேதுரு மரம்","ஆலிவ் மரம்","அத்தி மரம்"],"யாத்திராகமம் 25:10 — உடன்படிக்கைப் பெட்டி சீதிம் மரத்தால் செய்யப்பட்டது."],
+      [2,"லேவியராகமம் முக்கியமாக எவற்றைப் பற்றிக் கூறுகிறது?","பலிகளும் ஆசாரிய ஊழியமும்",["ராஜாக்களின் வரலாறு","நற்செய்தி உவமைகள்","அப்போஸ்தலர் பயணங்கள்"],"லேவியராகமம் — பலிகள், பண்டிகைகள், ஆசாரிய விதிகள் ஆகியவற்றின் நூல்."],
+      [3,"கானான் தேசத்தை உளவு பார்க்க அனுப்பப்பட்டவர்கள் எத்தனை பேர்?","12 பேர்",["10 பேர்","70 பேர்","2 பேர்"],"எண்ணாகமம் 13 — 12 கோத்திரங்களிலிருந்து 12 உளவாளிகள் அனுப்பப்பட்டனர்."],
+      [3,"நம்பிக்கையுடன் நல்ல அறிக்கை கொண்டுவந்த இரண்டு உளவாளிகள் யார்?","யோசுவாவும் காலேபும்",["மோசேயும் ஆரோனும்","நாதாபும் அபியூவும்","கோராகும் தாத்தானும்"],"எண்ணாகமம் 14:6–9 — யோசுவாவும் காலேபும் மட்டும் நம்பிக்கை அறிக்கை தந்தனர்."],
+      [3,"பிலேயாமிடம் பேசிய விலங்கு எது?","கழுதை",["ஒட்டகம்","குதிரை","ஆடு"],"எண்ணாகமம் 22:28 — பிலேயாமின் கழுதை பேசியது."],
+      [4,"“இஸ்ரவேலே கேள்: நம்முடைய தேவனாகிய கர்த்தர் ஒருவரே கர்த்தர்” — இந்த வசனம் எந்த நூலில் உள்ளது?","உபாகமம்",["ஆதியாகமம்","சங்கீதம்","ஏசாயா"],"உபாகமம் 6:4 — இது ‘ஷெமா’ என்று அழைக்கப்படும் மைய வசனம்."],
+      [4,"வாக்குத்தத்த நாட்டைக் கண்டபின் மோசே மரித்த மலை எது?","நேபோ மலை",["சீனாய் மலை","கர்மேல் மலை","ஓரேப் மலை"],"உபாகமம் 34 — நேபோ மலையிலிருந்து நாட்டைக் கண்டு மோசே மரித்தார்."],
+      [4,"மோசேக்குப் பின் இஸ்ரவேலரை வழிநடத்தியவர் யார்?","யோசுவா",["ஆரோன்","காலேப்","சாமுவேல்"],"உபாகமம் 34:9; யோசுவா 1 — யோசுவா தலைமை ஏற்றார்."],
+      [5,"எரிகோவின் மதில்கள் விழுந்தது எப்படி?","நகரைச் சுற்றி எக்காளம் ஊதி மக்கள் ஆர்ப்பரித்தபோது",["போர் இயந்திரங்களால்","நிலநடுக்கத்தால்","வெள்ளத்தால்"],"யோசுவா 6 — ஏழாம் நாள் ஆர்ப்பரிப்பில் மதில்கள் விழுந்தன."],
+      [5,"யோசுவாவின் உளவாளிகளுக்கு உதவிய ராகாப் எந்த நகரத்தில் வாழ்ந்தாள்?","எரிகோ",["ஆயி","எபிரோன்","கிபியோன்"],"யோசுவா 2 — ராகாப் எரிகோவில் உளவாளிகளை மறைத்தாள்."],
+      [5,"சூரியன் நின்ற அதிசயம் யாருடைய காலத்தில் நடந்தது?","யோசுவா",["மோசே","கிதியோன்","சாமுவேல்"],"யோசுவா 10:12–14 — யோசுவாவின் ஜெபத்தில் சூரியன் நின்றது."],
+      [6,"நியாயாதிபதிகளில் இருந்த பெண் நியாயாதிபதி யார்?","தெபோராள்",["ரூத்","அன்னாள்","எஸ்தர்"],"நியாயாதிபதிகள் 4 — தெபோராள் நியாயாதிபதியும் தீர்க்கதரிசியுமாயிருந்தாள்."],
+      [6,"கிதியோனின் இறுதிப் படையில் இருந்தவர்கள் எத்தனை பேர்?","300 பேர்",["1000 பேர்","10000 பேர்","32 பேர்"],"நியாயாதிபதிகள் 7 — 300 பேருடன் கிதியோன் வெற்றி பெற்றார்."],
+      [6,"சிம்சோனின் மிகுந்த பலம் எதில் இருந்தது?","அவரது தலைமுடியில்",["அவரது வாளில்","அவரது கவசத்தில்","அவரது மோதிரத்தில்"],"நியாயாதிபதிகள் 16 — நசரேய விரதத்தின் அடையாளமான தலைமுடியில் அவர் பலம் இருந்தது."],
+      [7,"ரூத்தின் மாமியாரின் பெயர் என்ன?","நகோமி",["ஒர்பாள்","அன்னாள்","பெனின்னாள்"],"ரூத் 1 — நகோமி ரூத்தின் மாமியார்."],
+      [7,"ரூத் யாரைத் திருமணம் செய்தாள்?","போவாஸ்",["எலிமெலேக்கு","கிலியோன்","ஒபேத்"],"ரூத் 4 — போவாஸ் ரூத்தை மணந்தார்; ஒபேத் தாவீதின் பாட்டனார்."],
+      [8,"சிறுவன் சாமுவேலை இரவில் அழைத்தவர் யார்?","கர்த்தர்",["ஏலி","அன்னாள்","பெனின்னாள்"],"1 சாமுவேல் 3 — கர்த்தர் சாமுவேலை அழைத்தார்."],
+      [8,"இஸ்ரவேலின் முதல் ராஜா யார்?","சவுல்",["தாவீது","சாலொமோன்","ரெகொபெயாம்"],"1 சாமுவேல் 10 — சவுல் முதல் ராஜாவாக அபிஷேகம் செய்யப்பட்டார்."],
+      [8,"தாவீது தோற்கடித்த பெலிஸ்திய ராட்சதன் யார்?","கோலியாத்",["ஒக்","சீகோன்","அனாக்"],"1 சாமுவேல் 17 — தாவீது கோலியாத்தை வென்றார்."],
+      [9,"தாவீது தன் தலைநகராக்கிய நகரம் எது?","எருசலேம்",["எபிரோன்","பெத்லகேம்","சீலோ"],"2 சாமுவேல் 5 — தாவீது எருசலேமைக் கைப்பற்றி தலைநகராக்கினார்."],
+      [10,"ஞானத்திற்குப் பெயர் பெற்ற ராஜா யார்?","சாலொமோன்",["சவுல்","எசேக்கியா","யோசியா"],"1 இராஜாக்கள் 3 — சாலொமோன் தேவனிடம் ஞானம் கேட்டார்."],
+      [10,"சாலொமோன் எருசலேமில் கட்டியது எது?","தேவாலயம்",["பாபேல் கோபுரம்","அரண்மனை மட்டும்","பிரமிட்"],"1 இராஜாக்கள் 6 — சாலொமோன் கர்த்தரின் ஆலயத்தைக் கட்டினார்."],
+      [10,"சாலொமோனுக்குப் பின் ராஜ்யம் எத்தனை பகுதிகளாகப் பிரிந்தது?","2",["3","4","பிரியவில்லை"],"1 இராஜாக்கள் 12 — வடக்கு (இஸ்ரவேல்), தெற்கு (யூதா) எனப் பிரிந்தது."],
+      [10,"எலியா பாகாலின் தீர்க்கதரிசிகளை எதிர்கொண்ட மலை எது?","கர்மேல் மலை",["சீனாய் மலை","தாபோர் மலை","நேபோ மலை"],"1 இராஜாக்கள் 18 — கர்மேல் மலையில் வானத்திலிருந்து அக்கினி இறங்கியது."],
+      [11,"சிரியா படைத்தலைவன் நாமான் குணமான நதி எது?","யோர்தான் நதி",["ஐபிராத்து நதி","நைல் நதி","அபானா நதி"],"2 இராஜாக்கள் 5 — நாமான் யோர்தானில் ஏழு முறை முழுகி குணமானார்."],
+      [11,"எசேக்கியாவின் காலத்தில் எருசலேமை முற்றுகையிட்ட அசீரிய ராஜா யார்?","சனகெரிப்",["நேபுகாத்நேச்சார்","திக்லாத் பிலேசர்","சல்மனாசார்"],"2 இராஜாக்கள் 18–19 — சனகெரிப்பின் முற்றுகை அதிசயமாக முறிந்தது."],
+      [11,"யோசியா ராஜா தேவாலயத்தில் கண்டெடுத்தது எது?","நியாயப்பிரமாணப் புத்தகம்",["பொன் கன்று","உடன்படிக்கைப் பெட்டி","ஆரோனின் கோல்"],"2 இராஜாக்கள் 22 — நியாயப்பிரமாணப் புத்தகம் கண்டெடுக்கப்பட்டது."],
+      [14,"சிறையிருப்பிலிருந்து திரும்பியவர்களுக்கு வேதத்தை வாசித்து விளக்கிய வேதபாரகர் யார்?","எஸ்றா",["நெகேமியா","செருபாபேல்","ஆகாய்"],"எஸ்றா 7; நெகேமியா 8 — எஸ்றா வேதபாரகர்."],
+      [15,"எருசலேமின் மதிலை மீண்டும் கட்டியவர் யார்?","நெகேமியா",["எஸ்றா","செருபாபேல்","யோசுவா"],"நெகேமியா 6 — 52 நாட்களில் மதில் கட்டி முடிக்கப்பட்டது."],
+      [16,"எஸ்தர் எந்த ராஜாவின் ராணியானாள்?","அகாஸ்வேரு",["அர்தசஷ்டா","தரியு","கோரேஸ்"],"எஸ்தர் 2 — எஸ்தர் அகாஸ்வேரு ராஜாவின் ராணியானாள்."],
+      [16,"எஸ்தர் புத்தகத்தில் யூதர்களை அழிக்கச் சதி செய்தவர் யார்?","ஆமான்",["மொர்தெகாய்","பிக்தான்","சேரேஷ்"],"எஸ்தர் 3 — ஆமானின் சதி தோல்வியடைந்தது."],
+      [17,"யோபு எந்தத் தேசத்தைச் சேர்ந்தவர்?","ஊத்ஸ் தேசம்",["எகிப்து","மோவாப்","ஏதோம்"],"யோபு 1:1 — யோபு ஊத்ஸ் தேசத்தவர்."],
+      [23,"எரேமியா முன்னறிவித்தபடி பாபிலோன் சிறையிருப்பு எத்தனை ஆண்டுகள்?","70 ஆண்டுகள்",["40 ஆண்டுகள்","100 ஆண்டுகள்","7 ஆண்டுகள்"],"எரேமியா 25:11; 29:10 — சிறையிருப்பு 70 ஆண்டுகள்."],
+      [18,"“கர்த்தர் என் மேய்ப்பராயிருக்கிறார்” — இந்தச் சங்கீதம் எது?","சங்கீதம் 23",["சங்கீதம் 1","சங்கீதம் 91","சங்கீதம் 100"],"சங்கீதம் 23 — தாவீதின் புகழ்பெற்ற சங்கீதம்."],
+      [18,"வேதாகமத்தில் மிக நீளமான அதிகாரம் எது?","சங்கீதம் 119",["சங்கீதம் 78","ஏசாயா 40","ஆதியாகமம் 24"],"சங்கீதம் 119 — 176 வசனங்கள் கொண்ட மிக நீளமான அதிகாரம்."],
+      [18,"வேதாகமத்தில் மிகக் குறுகிய அதிகாரம் எது?","சங்கீதம் 117",["சங்கீதம் 23","ஒபதியா","யோனா 2"],"சங்கீதம் 117 — 2 வசனங்கள் மட்டுமே கொண்டது."],
+      [19,"நீதிமொழிகள் 1:7-இன் மையக் கருத்து எது?","கர்த்தருக்குப் பயப்படுதலே அறிவின் ஆரம்பம்",["செல்வமே ஞானம்","பலமே அறிவு","வயதே ஞானம்"],"நீதிமொழிகள் 1:7 — கர்த்தருக்குப் பயப்படுதலே அறிவின் ஆரம்பம்."],
+      [20,"“மாயை, மாயை, எல்லாம் மாயை” என்ற வார்த்தைகள் எந்த நூலில் உள்ளன?","பிரசங்கி",["யோபு","நீதிமொழிகள்","புலம்பல்"],"பிரசங்கி 1:2 — பிரசங்கியின் தொடக்க வார்த்தைகள்."],
+      [21,"உன்னத பாட்டு பாரம்பரியமாக யாருடைய பாடல் தொகுப்பாகக் கருதப்படுகிறது?","சாலொமோன்",["தாவீது","ஆசாப்","கோராக்"],"உன்னத பாட்டு 1:1 — சாலொமோனின் உன்னத பாட்டு."],
+      [22,"“கன்னிகை கர்ப்பவதியாகி ஒரு குமாரனைப் பெறுவாள்” — அவருக்கு இடப்படும் பெயர் என்ன?","இம்மானுவேல்",["மகேர் சாலால் காஷ் பாஸ்","பெலே யோயேத்ஸ்","சமாதான பிரபு"],"ஏசாயா 7:14 — இம்மானுவேல் = தேவன் நம்மோடு."],
+      [23,"எரேமியா தீர்க்கதரிசியாக அழைக்கப்பட்டபோது தன்னை எப்படி விவரித்தார்?","சிறுபிள்ளை",["முதியவர்","போர்வீரன்","ஆசாரியன்"],"எரேமியா 1:6 — “நான் சிறுபிள்ளை” என்றார் எரேமியா."],
+      [24,"எசேக்கியேல் கண்ட உலர்ந்த எலும்புகளின் பள்ளத்தாக்கு எதைக் குறிக்கிறது?","இஸ்ரவேலின் மறுமலர்ச்சியை",["எகிப்தின் அழிவை","பாபிலோனின் வீழ்ச்சியை","கோவிலின் கட்டுமானத்தை"],"எசேக்கியேல் 37 — உலர்ந்த எலும்புகள் உயிர்பெற்றது இஸ்ரவேலின் மறுமலர்ச்சியின் அடையாளம்."],
+      [25,"தானியேல் முதலில் எந்த ராஜாவின் கனவை விளக்கினார்?","நேபுகாத்நேச்சார்",["பெல்ஷாத்சார்","தரியு","கோரேஸ்"],"தானியேல் 2 — பெரிய சிலையின் கனவைத் தானியேல் விளக்கினார்."],
+      [25,"தானியேல் எதில் போடப்பட்டார்?","சிங்கக் குகையில்",["எரியும் சூளையில்","ஆழ்கிணற்றில்","சிறையில் மட்டும்"],"தானியேல் 6 — தேவதூதன் சிங்கங்களின் வாயை அடைத்தார்."],
+      [26,"ஓசியாவின் மனைவியின் பெயர் என்ன?","கோமேர்",["திப்லாயிம்","லோருகாமாள்","யேசபேல்"],"ஓசியா 1:3 — ஓசியா கோமேரை மணந்தார்."],
+      [31,"யோனாவை விழுங்கியது எது?","ஒரு பெரிய மீன்",["திமிங்கலம் என்று வசனம் கூறுகிறது","சுறா","கடல் பாம்பு"],"யோனா 1:17 — கர்த்தர் ஒரு பெரிய மீனை ஆயத்தப்படுத்தினார்."],
+      [31,"யோனா போக மறுத்து தப்பி ஓட முயன்ற நகரம் எது?","நினிவே",["தர்ஷீஸ்","யோப்பா","பெத்லகேம்"],"யோனா 1:2–3 — நினிவேக்குப் போக மறுத்து தர்ஷீஸுக்கு ஓடினார்."],
+      [33,"மீகாவின் தீர்க்கதரிசனப்படி மேசியா பிறக்க வேண்டிய ஊர் எது?","பெத்லகேம்",["நாசரேத்","எருசலேம்","எபிரோன்"],"மீகா 5:2 — பெத்லகேமிலிருந்து ஆளுநர் புறப்படுவார்."],
+      [38,"பழைய ஏற்பாட்டின் கடைசி நூல் எது?","மல்கியா",["சகரியா","ஆகாய்","நாகூம்"],"மல்கியா — பழைய ஏற்பாட்டின் இறுதி நூல்."],
+      [39,"இயேசு கிறிஸ்து பிறந்த ஊர் எது?","பெத்லகேம்",["நாசரேத்","எருசலேம்","கப்பர்நகூம்"],"மத்தேயு 2:1 — இயேசு யூதேயாவிலுள்ள பெத்லகேமில் பிறந்தார்."],
+      [39,"இயேசுவுக்கு ஞானஸ்நானம் கொடுத்தவர் யார்?","யோவான் ஸ்நானன்",["பேதுரு","அன்னா","காய்பா"],"மத்தேயு 3 — யோவான் ஸ்நானன் யோர்தானில் ஞானஸ்நானம் கொடுத்தார்."],
+      [39,"இயேசு ஞானஸ்நானம் பெற்ற நதி எது?","யோர்தான் நதி",["நைல் நதி","ஐபிராத்து நதி","கீசோன் நதி"],"மத்தேயு 3:13 — இயேசு யோர்தான் நதியில் ஞானஸ்நானம் பெற்றார்."],
+      [39,"வனாந்தரத்தில் இயேசு உபவாசம் இருந்தது எத்தனை நாட்கள்?","40 நாட்கள்",["30 நாட்கள்","7 நாட்கள்","21 நாட்கள்"],"மத்தேயு 4:2 — 40 நாட்கள் உபவாசத்திற்குப் பின் இயேசு சோதிக்கப்பட்டார்."],
+      [39,"கர்த்தரின் ஜெபம் (“பரமண்டலங்களிலிருக்கிற எங்கள் பிதாவே”) மத்தேயுவில் எந்த அதிகாரத்தில் உள்ளது?","அதிகாரம் 6",["அதிகாரம் 5","அதிகாரம் 7","அதிகாரம் 11"],"மத்தேயு 6:9–13 — கர்த்தரின் ஜெபம்."],
+      [39,"நற்செய்தி எழுத்தாளர் மத்தேயுவின் முந்தைய தொழில் என்ன?","வரி வசூலிப்பவர் (ஆயக்காரர்)",["மீனவர்","தச்சர்","மேய்ப்பர்"],"மத்தேயு 9:9 — மத்தேயு சுங்கச்சாவடியில் இருந்து அழைக்கப்பட்டார்."],
+      [39,"இயேசுவின் ரூபமாற்றத்தைக் கண்ட மூன்று சீடர்கள் யார்?","பேதுரு, யாக்கோபு, யோவான்",["பேதுரு, அந்திரேயா, பிலிப்பு","யாக்கோபு, தோமா, மத்தேயு","யோவான், யூதா, பர்த்தலோமேயு"],"மத்தேயு 17 — மலையில் மூன்று சீடர்கள் ரூபமாற்றத்தைக் கண்டனர்."],
+      [39,"இயேசு சிலுவையில் அறையப்பட்ட இடத்தின் பெயர் என்ன?","கொல்கொதா",["கெத்சமனே","பெத்தானியா","அக்கெல்தமா"],"மத்தேயு 27:33 — கொல்கொதா = கபால ஸ்தலம்."],
+      [40,"நான்கு நற்செய்திகளில் மிகக் குறுகியது எது?","மாற்கு",["மத்தேயு","லூக்கா","யோவான்"],"மாற்கு — 16 அதிகாரங்கள் கொண்ட மிகக் குறுகிய நற்செய்தி."],
+      [40,"மாற்கு நற்செய்தி எதிலிருந்து தொடங்குகிறது?","யோவான் ஸ்நானனின் ஊழியத்திலிருந்து",["இயேசுவின் பிறப்பிலிருந்து","இயேசுவின் வம்ச வரலாற்றிலிருந்து","படைப்பிலிருந்து"],"மாற்கு 1 — பிறப்பு வரலாறு இல்லாமல் யோவான் ஸ்நானனிலிருந்து தொடங்குகிறது."],
+      [41,"நற்செய்தி எழுத்தாளர் லூக்காவின் தொழில் என்ன?","மருத்துவர்",["மீனவர்","வரி வசூலிப்பவர்","கூடாரம் செய்பவர்"],"கொலோசெயர் 4:14 — லூக்கா ‘பிரியமான வைத்தியர்’ என்று அழைக்கப்படுகிறார்."],
+      [41,"நல்ல சமாரியன் உவமை எந்த நற்செய்தியில் மட்டும் உள்ளது?","லூக்கா",["மத்தேயு","மாற்கு","யோவான்"],"லூக்கா 10:25–37 — நல்ல சமாரியன் உவமை."],
+      [41,"தொலைந்த மகன் (ஊதாரி மகன்) உவமை எந்த நற்செய்தியில் உள்ளது?","லூக்கா",["மத்தேயு","மாற்கு","யோவான்"],"லூக்கா 15 — தொலைந்த மகனின் உவமை."],
+      [41,"இயேசுவைக் காண சகேயு ஏறிய மரம் எது?","காட்டத்தி மரம்",["ஆலிவ் மரம்","பேரீச்ச மரம்","அத்தி மரம்"],"லூக்கா 19:4 — சகேயு காட்டத்தி மரத்தில் ஏறினார்."],
+      [41,"லூக்கா எழுதிய இரண்டாவது நூல் எது?","அப்போஸ்தலருடைய நடபடிகள்",["ரோமர்","எபிரெயர்","வெளிப்படுத்தின விசேஷம்"],"அப்போஸ்தலர் 1:1 — லூக்கா தன் முதல் நூலின் தொடர்ச்சியாக நடபடிகளை எழுதினார்."],
+      [42,"“ஆதியிலே வார்த்தை இருந்தது” என்று தொடங்கும் நற்செய்தி எது?","யோவான்",["மத்தேயு","மாற்கு","லூக்கா"],"யோவான் 1:1 — வார்த்தையைப் பற்றிய அறிமுகம்."],
+      [42,"யோவானின்படி இயேசுவின் முதல் அற்புதம் எது?","கானாவில் தண்ணீரைத் திராட்சரசமாக்கியது",["லாசருவை உயிர்ப்பித்தது","குருடனைப் பார்வையடையச் செய்தது","5000 பேருக்கு உணவளித்தது"],"யோவான் 2:1–11 — கானா திருமணத்தில் முதல் அற்புதம்."],
+      [42,"நிக்கொதேமுவிடம் இயேசு கூறிய முக்கிய உண்மை எது?","மனிதன் மறுபடியும் பிறக்க வேண்டும்",["பலி செலுத்த வேண்டும்","உபவாசம் இருக்க வேண்டும்","தீர்த்த யாத்திரை போக வேண்டும்"],"யோவான் 3:3 — மறுபடியும் பிறப்பதைப் பற்றி இயேசு கற்பித்தார்."],
+      [42,"சமாரியப் பெண்ணிடம் இயேசு பேசிய கிணறு எது?","யாக்கோபின் கிணறு",["பெதஸ்தா குளம்","சீலோவா குளம்","இஸ்ரவேல் கிணறு"],"யோவான் 4 — சீகார் அருகே யாக்கோபின் கிணற்றில் சந்திப்பு."],
+      [42,"இயேசு லாசருவை உயிர்ப்பித்த ஊர் எது?","பெத்தானியா",["பெத்லகேம்","கப்பர்நகூம்","நாசரேத்"],"யோவான் 11 — பெத்தானியாவில் லாசரு உயிர்ப்பிக்கப்பட்டார்."],
+      [42,"லாசரு கல்லறையில் இருந்தது எத்தனை நாட்கள்?","4 நாட்கள்",["3 நாட்கள்","7 நாட்கள்","1 நாள்"],"யோவான் 11:17 — நான்கு நாட்களாக லாசரு கல்லறையில் இருந்தார்."],
+      [42,"“நானே வழியும் சத்தியமும் ஜீவனுமாயிருக்கிறேன்” — இந்த வசனம் யோவானில் எந்த அதிகாரத்தில்?","அதிகாரம் 14",["அதிகாரம் 10","அதிகாரம் 6","அதிகாரம் 17"],"யோவான் 14:6 — இயேசுவின் ‘நானே’ கூற்றுகளில் ஒன்று."],
+      [42,"இயேசு சீடர்களின் கால்களைக் கழுவியது எப்போது?","கடைசி இரவு உணவின்போது",["ஞானஸ்நான நாளில்","ரூபமாற்ற மலையில்","உயிர்த்தெழுந்த பின்"],"யோவான் 13 — கடைசி உணவில் இயேசு கால்களைக் கழுவினார்."],
+      [42,"உயிர்த்தெழுந்த இயேசுவைக் கண்ட தோமா கூறியது என்ன?","“என் ஆண்டவரே, என் தேவனே”",["“நான் நம்பவில்லை”","“அமைதி உங்களுக்கு”","“ரபீ, வணக்கம்”"],"யோவான் 20:28 — தோமாவின் விசுவாச அறிக்கை."],
+      [43,"பரிசுத்த ஆவி அப்போஸ்தலர்கள் மீது இறங்கிய நாள் எது?","பெந்தெகொஸ்தே நாள்",["பஸ்கா நாள்","கூடாரப் பண்டிகை","பாவநிவாரண நாள்"],"அப்போஸ்தலர் 2 — பெந்தெகொஸ்தே நாளில் பரிசுத்த ஆவி இறங்கினார்."],
+      [43,"பெந்தெகொஸ்தே நாளில் சுமார் எத்தனை பேர் ஞானஸ்நானம் பெற்றனர்?","3000 பேர்",["120 பேர்","500 பேர்","10000 பேர்"],"அப்போஸ்தலர் 2:41 — அன்று சுமார் 3000 பேர் சேர்க்கப்பட்டனர்."],
+      [43,"கிறிஸ்தவ நம்பிக்கைக்காக முதலில் உயிர் துறந்தவர் (முதல் இரத்தசாட்சி) யார்?","ஸ்தேவான்",["யாக்கோபு","பேதுரு","பர்னபா"],"அப்போஸ்தலர் 7 — ஸ்தேவான் கல்லெறியப்பட்டார்."],
+      [43,"சவுல் (பவுல்) மாற்றம் பெற்றது எந்த நகருக்குச் செல்லும் பாதையில்?","தமஸ்கு",["எருசலேம்","அந்தியோகியா","தர்சு"],"அப்போஸ்தலர் 9 — தமஸ்கு பாதையில் பவுல் மாற்றம் பெற்றார்."],
+      [43,"பவுலின் முதல் மிஷனரி பயணத் துணைவர் யார்?","பர்னபா",["சீலா","தீமோத்தேயு","லூக்கா"],"அப்போஸ்தலர் 13 — பர்னபாவும் பவுலும் முதல் பயணம் சென்றனர்."],
+      [43,"பிலிப்பி சிறையில் பவுலும் சீலாவும் இருந்தபோது நடந்தது என்ன?","நிலநடுக்கம் வந்து கதவுகள் திறந்தன",["அவர்கள் தப்பித்தனர்","சிறை எரிந்தது","மழை பெய்தது"],"அப்போஸ்தலர் 16:26 — நிலநடுக்கத்தில் சிறைக் கதவுகள் திறந்தன."],
+      [44,"ரோமர் நிருபத்தை எழுதியவர் யார்?","பவுல்",["பேதுரு","யோவான்","யாக்கோபு"],"ரோமர் 1:1 — பவுல் ரோமர் நிருபத்தின் ஆசிரியர்."],
+      [45,"‘அன்பின் அதிகாரம்’ என்று அழைக்கப்படுவது எது?","1 கொரிந்தியர் 13",["1 கொரிந்தியர் 7","ரோமர் 8","எபேசியர் 6"],"1 கொரிந்தியர் 13 — அன்பைப் பற்றிய புகழ்பெற்ற அதிகாரம்."],
+      [47,"கலாத்தியர் 5-இன்படி ஆவியின் கனிகள் எத்தனை?","9",["7","12","5"],"கலாத்தியர் 5:22–23 — அன்பு முதல் தன்னடக்கம் வரை 9 கனிகள்."],
+      [53,"‘விசுவாச அதிகாரம்’ என்று அழைக்கப்படுவது எது?","எபிரெயர் 11",["எபிரெயர் 4","ரோமர் 5","யாக்கோபு 2"],"எபிரெயர் 11 — விசுவாச வீரர்களின் பட்டியல்."],
+      [56,"“கிரியைகளில்லாத விசுவாசம் செத்தது” என்று கூறும் நூல் எது?","யாக்கோபு",["ரோமர்","கலாத்தியர்","தீத்து"],"யாக்கோபு 2:26 — விசுவாசம் கிரியைகளால் நிறைவடைகிறது."],
+      [54,"அடிமை ஒநேசிமுவுக்காகப் பவுல் எழுதிய நிருபம் எது?","பிலேமோன்",["தீத்து","1 தீமோத்தேயு","பிலிப்பியர்"],"பிலேமோன் — ஒநேசிமுவை ஏற்கும்படி பவுல் வேண்டினார்."],
+      [65,"வெளிப்படுத்தின விசேஷத்தை எழுதியவர் யார்?","யோவான்",["பேதுரு","பவுல்","யாக்கோபு"],"வெளிப்படுத்தல் 1:1, 9 — யோவான் இதன் ஆசிரியர்."],
+      [65,"யோவான் தரிசனங்களைக் கண்டபோது இருந்த தீவு எது?","பத்மு தீவு",["கிரேத்தா","மால்டா","சைப்ரஸ்"],"வெளிப்படுத்தல் 1:9 — யோவான் பத்மு தீவில் இருந்தார்."],
+      [65,"ஏழு சபைகளுக்கான கடிதங்கள் எந்த நூலில் உள்ளன?","வெளிப்படுத்தின விசேஷம்",["அப்போஸ்தலர் நடபடிகள்","எபிரெயர்","ரோமர்"],"வெளிப்படுத்தல் 2–3 — ஏழு சபைகளுக்கான கடிதங்கள்."],
+      [65,"வேதாகமத்தின் கடைசி வார்த்தை எது?","ஆமென்",["கிருபை","சமாதானம்","மரணாதா"],"வெளிப்படுத்தல் 22:21 — வேதாகமம் ‘ஆமென்’ என்று முடிகிறது."]
+    ];
+
+    /* ---------- Book-structure questions (generated from the verified
+       66-book canon table: chapter counts, canonical order, category) ---------- */
+    var QUIZ_CATEGORIES = [
+      "நியாயப்பிரமாண நூல்கள்","வரலாற்று நூல்கள்","கவிதை மற்றும் ஞான நூல்கள்",
+      "பெரிய தீர்க்கதரிசன நூல்கள்","சிறிய தீர்க்கதரிசன நூல்கள்","நற்செய்தி நூல்கள்",
+      "வரலாற்று நூல்","பவுலின் நிருபங்கள்","பொது நிருபங்கள்","தீர்க்கதரிசன நூல்"
+    ];
+    function bookCategory(idx){
+      if (idx <= 4) return 0; if (idx <= 16) return 1; if (idx <= 21) return 2;
+      if (idx <= 26) return 3; if (idx <= 38) return 4; if (idx <= 42) return 5;
+      if (idx === 43) return 6; if (idx <= 57) return 7; if (idx <= 64) return 8;
+      return 9;
+    }
+    function distinctNums(correct, candidates){
+      var out = [];
+      candidates.forEach(function(c){
+        var v = c;
+        while (v === correct || out.indexOf(v) >= 0 || v < 1) v++;
+        out.push(v);
+      });
+      return out.slice(0, 3);
+    }
+    var _quizPool = null;
+    function quizPool(){
+      if (_quizPool) return _quizPool;
+      var byBook = {};
+      QUIZ_AUTHORED.forEach(function(a){
+        (byBook[a[0]] = byBook[a[0]] || []).push({
+          q: a[1], options: [a[2]].concat(a[3]), correct: 0,
+          explanation: a[4], focus: BOOKS[a[0]].ta
+        });
+      });
+      var pool = [];
+      BOOKS.forEach(function(b, i){
+        (byBook[i] || []).forEach(function(x){ pool.push(x); });
+        /* S1: chapter count */
+        var dc = distinctNums(b.chapters, [BOOKS[(i + 7) % 66].chapters, BOOKS[(i + 13) % 66].chapters, BOOKS[(i + 29) % 66].chapters]);
+        pool.push({ q: b.ta + " நூலில் மொத்தம் எத்தனை அதிகாரங்கள் உள்ளன?",
+          options: [String(b.chapters), String(dc[0]), String(dc[1]), String(dc[2])], correct: 0,
+          explanation: b.ta + " (" + b.en + ") நூலில் " + b.chapters + " அதிகாரங்கள் உள்ளன.", focus: b.ta });
+        /* S2: canonical position */
+        var dp = distinctNums(i + 1, [i, i + 3, i + 6]);
+        pool.push({ q: b.ta + " வேதாகமத்தின் எத்தாவது நூல்?",
+          options: [String(i + 1), String(dp[0]), String(dp[1]), String(dp[2])], correct: 0,
+          explanation: b.ta + " வேதாகமத்தின் " + (i + 1) + "-வது நூல் (" + (b.testament === "OT" ? "பழைய ஏற்பாடு" : "புதிய ஏற்பாடு") + ").", focus: b.ta });
+        /* S3: neighbouring book */
+        if (i < 65){
+          pool.push({ q: b.ta + " நூலுக்கு அடுத்ததாக வரும் நூல் எது?",
+            options: [BOOKS[i + 1].ta, BOOKS[(i + 3) % 66].ta, BOOKS[(i + 5) % 66].ta, BOOKS[(i + 9) % 66].ta], correct: 0,
+            explanation: b.ta + " நூலுக்கு அடுத்தது " + BOOKS[i + 1].ta + ".", focus: b.ta });
+        } else {
+          pool.push({ q: b.ta + " நூலுக்கு முன்னதாக வரும் நூல் எது?",
+            options: [BOOKS[64].ta, BOOKS[60].ta, BOOKS[55].ta, BOOKS[50].ta], correct: 0,
+            explanation: b.ta + " நூலுக்கு முன்னது " + BOOKS[64].ta + ".", focus: b.ta });
+        }
+        /* S4: category */
+        var cat = bookCategory(i);
+        var others = QUIZ_CATEGORIES.filter(function(_, ci){ return ci !== cat; });
+        pool.push({ q: b.ta + " எந்த வகை நூல்களில் அடங்கும்?",
+          options: [QUIZ_CATEGORIES[cat], others[(i + 1) % others.length], others[(i + 4) % others.length], others[(i + 7) % others.length]], correct: 0,
+          explanation: b.ta + " — " + QUIZ_CATEGORIES[cat] + " வகையைச் சேர்ந்தது.", focus: b.ta });
+      });
+      _quizPool = pool;
+      return pool;
+    }
+
+    /* ---------- Daily serving: deterministic by date, walks the whole
+       Bible in canonical order, 10 questions per day. Day 0 of the plan
+       (2026-12-07) serves the approved Genesis 1–2 set. ---------- */
+    var QUIZ_EPOCH = Date.UTC(2026, 11, 7); /* Monday, 7 Dec 2026 */
+    function builtinQuizForDate(key){
+      var parts = String(key).split("-");
+      var dayMs = Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      var dayIndex = Math.round((dayMs - QUIZ_EPOCH) / 86400000);
+      var pool = quizPool();
+      var n = pool.length;
+      if (!n) return [];
+      var totalSlots = dayIndex * 10;
+      var start = ((totalSlots % n) + n) % n;
+      var out = [];
+      for (var k = 0; k < 10; k++){
+        var item = pool[(start + k) % n];
+        var seed = dayIndex * 10 + k;
+        var rot = ((seed % 4) + 4) % 4;
+        var opts = [];
+        for (var j = 0; j < 4; j++) opts.push(item.options[(j + rot) % 4]);
+        out.push({
+          id: "builtin-" + dayIndex + "-" + k, date: key, builtin: true,
+          q: item.q, options: opts, correct: (4 - rot) % 4,
+          explanation: item.explanation, focus: item.focus
+        });
+      }
+      return out;
+    }
+    </script>
+
+    <script>
+    "use strict";
+    /* ================= QUIZ ================= */
+    var quizRun = null; /* { questions, answers[], current, submitted } */
+    var LETTERS = ["A","B","C","D"];
+
+    function todayQuestions(){
+      var key = dateKey(new Date());
+      var live = Store.quizQuestions.filter(function(q){ return q.date === key; });
+      if (live.length) return live; /* admin-scheduled (Supabase) questions win */
+      /* Otherwise the built-in annual bank serves today's 10 automatically. */
+      if (typeof builtinQuizForDate === "function") return builtinQuizForDate(key);
+      return live;
+    }
+    function renderQuizHome(){
+      var zone = $("quiz-zone");
+      var now = new Date();
+      quizRun = null;
+      if (now.getDay() === 0){
+        zone.innerHTML = '<div class="card"><div class="empty-state">' +
+          '<div class="es-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.9 4.9 2.8 2.8"/><path d="m16.3 16.3 2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.9 19.1 2.8-2.8"/><path d="m16.3 7.7 2.8-2.8"/></svg></div>' +
+          '<h3>இன்று ஞாயிற்றுக்கிழமை</h3>' +
+          '<p>இன்று வினாடி வினா இல்லை. இன்றைய நாளை ஆராதனையிலும் குடும்பத்துடனும் செலவிடுங்கள்.<br />வினாடி வினா நாளை (திங்கள்) முதல் மீண்டும் கிடைக்கும்.</p>' +
+          '<p class="small" style="margin-top:8px">வினாடி வினா: திங்கள் – சனி • தினமும் 10 கேள்விகள்</p></div></div>';
+        return;
+      }
+      var qs = todayQuestions();
+      if (qs.length === 0){
+        zone.innerHTML = '<div class="card"><div class="empty-state">' +
+          '<div class="es-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>' +
+          '<h3>இன்றைய கேள்விகள் இன்னும் சேர்க்கப்படவில்லை</h3>' +
+          '<p>இன்றைய (' + esc(fmtDateTA(now)) + ') வினாடி வினாக் கேள்விகள் இன்னும் சேர்க்கப்படவில்லை. தயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்.</p></div></div>';
+        return;
+      }
+      var attempts = Store.quizAttempts.filter(function(a){ return a.date === dateKey(now); });
+      var lastLine = attempts.length
+        ? '<p class="small muted" style="margin-top:10px">இன்று ஏற்கனவே முயற்சித்துள்ளீர்கள் — கடைசி மதிப்பெண்: <strong>' + attempts[attempts.length-1].score + ' / ' + attempts[attempts.length-1].total + '</strong></p>'
+        : "";
+      zone.innerHTML = '<div class="card center">' +
+        '<span class="pill blue">' + esc(fmtDateTA(now)) + '</span>' +
+        '<h3 style="font-size:1.25rem;margin-top:12px">இன்றைய வினாடி வினா தயார்!</h3>' +
+        '<p class="muted">' + qs.length + ' கேள்விகள் • ஒவ்வொன்றாக விடையளிக்கவும் • இறுதியில் மதிப்பெண் மற்றும் சரியான விடைகள் காட்டப்படும்</p>' +
+        (qs[0] && qs[0].focus ? '<p style="margin-top:10px"><span class="pill green">இன்றைய பகுதி: ' + esc(qs[0].focus) + '</span></p>' : '') +
+        (qs.length < 10 ? '<div class="notice amber" style="text-align:left;margin-top:12px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>குறிப்பு: இன்று ' + qs.length + ' / 10 கேள்விகள் மட்டுமே சேர்க்கப்பட்டுள்ளன.</span></div>' : "") +
+        '<button class="btn primary" id="btn-quiz-start" style="margin-top:14px;min-width:200px">வினாடி வினாவைத் தொடங்கவும்</button>' +
+        lastLine + '</div>';
+      $("btn-quiz-start").addEventListener("click", startQuiz);
+    }
+    function startQuiz(){
+      var qs = todayQuestions();
+      if (qs.length === 0){ renderQuizHome(); return; }
+      quizRun = {
+        questions: qs.slice(),
+        answers: qs.map(function(){ return -1; }),
+        current: 0, submitted: false
+      };
+      renderQuizQuestion();
+    }
+    function renderQuizQuestion(){
+      var zone = $("quiz-zone");
+      var r = quizRun, i = r.current, q = r.questions[i], total = r.questions.length;
+      var html = '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+          '<span class="pill blue">கேள்வி ' + (i+1) + ' / ' + total + '</span>' +
+          '<span class="small muted">' + esc(fmtDateTA(new Date())) + '</span></div>' +
+        '<div class="quiz-progress" role="progressbar" aria-valuenow="' + (i+1) + '" aria-valuemin="1" aria-valuemax="' + total + '"><div style="width:' + ((i+1)/total*100) + '%"></div></div>' +
+        '<div class="quiz-q">' + esc(q.q) + '</div><div>';
+      q.options.forEach(function(opt, oi){
+        html += '<button type="button" class="opt-btn' + (r.answers[i] === oi ? ' sel' : '') + '" data-opt="' + oi + '">' +
+          '<span class="opt-letter">' + LETTERS[oi] + '</span><span>' + esc(opt) + '</span></button>';
+      });
+      html += '</div><div class="btn-row" style="margin-top:16px">' +
+        '<button class="btn ghost" id="q-prev"' + (i === 0 ? ' disabled' : '') + '>← முந்தையது</button>';
+      if (i < total - 1){
+        html += '<button class="btn primary" id="q-next">அடுத்தது →</button>';
+      } else {
+        html += '<button class="btn primary" id="q-submit">பதில்களைச் சமர்ப்பிக்கவும்</button>';
+      }
+      html += '</div><p class="small muted center" id="q-hint" style="margin-top:10px;min-height:1.2em"></p></div>';
+      zone.innerHTML = html;
+      zone.querySelectorAll("[data-opt]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          r.answers[r.current] = parseInt(btn.getAttribute("data-opt"), 10);
+          renderQuizQuestion();
+        });
+      });
+      var prev = $("q-prev");
+      if (prev) prev.addEventListener("click", function(){ if (r.current > 0){ r.current--; renderQuizQuestion(); } });
+      var next = $("q-next");
+      if (next) next.addEventListener("click", function(){
+        if (r.answers[r.current] < 0){ $("q-hint").textContent = "மேலே செல்வதற்கு முன் ஒரு விடையைத் தேர்ந்தெடுக்கவும்."; return; }
+        r.current++; renderQuizQuestion();
+      });
+      var sub = $("q-submit");
+      if (sub) sub.addEventListener("click", function(){
+        if (r.answers[r.current] < 0){ $("q-hint").textContent = "சமர்ப்பிப்பதற்கு முன் இந்தக் கேள்விக்கு விடையளிக்கவும்."; return; }
+        var unanswered = r.answers.indexOf(-1);
+        if (unanswered >= 0){
+          r.current = unanswered; renderQuizQuestion();
+          toast("கேள்வி " + (unanswered+1) + " க்கு இன்னும் விடையளிக்கப்படவில்லை");
+          return;
+        }
+        submitQuiz();
+      });
+    }
+    function renderLiveQuizResult(serverScore){
+      var r = quizRun; var total = r.questions.length;
+      var score = (typeof serverScore === "number") ? serverScore : 0;
+      var pct = total ? Math.round(score / total * 100) : 0;
+      var zone = $("quiz-zone");
+      var html = '<div class="card"><div class="score-ring"><div class="small muted" style="font-weight:700;letter-spacing:1px">உங்கள் மதிப்பெண்</div>' +
+        '<div class="score-big">' + score + ' <span style="font-size:1.4rem;color:var(--faint)">/ ' + total + '</span></div>' +
+        '<div style="margin-top:4px"><span class="pill ' + (pct >= 80 ? "green" : pct >= 50 ? "blue" : "amber") + '">' + pct + '% சரியானவை</span></div>' +
+        '<p class="muted" style="margin-top:10px">சரியான விடைகள்: <strong style="color:var(--green)">' + score + '</strong> • தவறானவை: <strong style="color:var(--red)">' + (total - score) + '</strong></p></div>' +
+        '<div class="divider"></div><h3 style="margin-bottom:12px">விடைகள் மற்றும் விளக்கங்கள்</h3>';
+      r.questions.forEach(function(q, i){
+        var mine = r.answers[i], ok = (q.correct >= 0 && mine === q.correct);
+        html += '<div class="review-item"><div class="rq">' + (i+1) + '. ' + esc(q.q) + '</div>';
+        q.options.forEach(function(opt, oi){
+          var cls = "";
+          if (q.correct >= 0 && oi === q.correct) cls = " correct";
+          else if (oi === mine && q.correct >= 0 && !ok) cls = " wrong";
+          html += '<div class="opt-btn' + cls + '" style="cursor:default;margin-bottom:7px;padding:10px 12px"><span class="opt-letter">' + LETTERS[oi] + '</span><span>' + esc(opt) +
+            (q.correct >= 0 && oi === q.correct ? ' <span class="pill green" style="margin-left:6px">சரியான விடை</span>' : '') +
+            (oi === mine && q.correct >= 0 && !ok ? ' <span class="pill red" style="margin-left:6px">உங்கள் விடை</span>' : '') +
+            (oi === mine && q.correct < 0 ? ' <span class="pill blue" style="margin-left:6px">உங்கள் விடை</span>' : '') +
+            '</span></div>';
+        });
+        if (q.explanation) html += '<div class="expl"><strong>விளக்கம்:</strong> ' + esc(q.explanation) + '</div>';
+        html += '</div>';
+      });
+      html += '<div class="btn-row" style="margin-top:6px"><button class="btn primary" id="q-home2">முகப்புக்குச் செல்லவும்</button></div></div>';
+      zone.innerHTML = html;
+      var hb = $("q-home2"); if (hb) hb.addEventListener("click", function(){ showView("home"); });
+      window.scrollTo({ top:0 });
+    }
+    function submitQuiz(){
+      var r = quizRun; r.submitted = true;
+      /* LIVE path: questions loaded from Supabase carry sbId and NO correct
+         answer on the client. Scoring is server-side via RPC; correct
+         answers + explanations return only after submission. */
+      if (r.questions.length && r.questions[0].sbId){
+        var zoneL = $("quiz-zone");
+        zoneL.innerHTML = '<div class="card center"><p class="muted">மதிப்பெண் கணக்கிடப்படுகிறது…</p></div>';
+        /* Each answer is identified by the tapped option's own id
+           (selected_option_id), taken from the public options list in
+           display order. The scorer returns the score plus, per question,
+           { correct, correct_option_id }; the review maps
+           correct_option_id back to a display index through optionIds, so
+           the green/red highlight lands on the option actually shown. */
+        var answersArr = r.questions.map(function(q, i){
+          return { question_id: q.sbId, selected_option_id: q.optionIds ? q.optionIds[r.answers[i]] : null };
+        });
+        fetch(SUPABASE_URL + "/rest/v1/rpc/submit_quiz_attempt", {
+          method: "POST", headers: sbHeaders(),
+          body: JSON.stringify({ p_user_key: getUserKey(), p_quiz_date: dateKey(new Date()), p_answers: answersArr })
+        }).then(function(res){
+          if (!res.ok) throw new Error("rpc " + res.status);
+          return res.json();
+        }).then(function(resp){
+          var data = Array.isArray(resp) ? (resp[0] || {}) : (resp || {});
+          var results = data.results || data.details || data.answers || [];
+          var serverScore = (typeof data.score === "number") ? data.score : null;
+          if (Array.isArray(results)){
+            results.forEach(function(item){
+              var qid = item.question_id || item.id;
+              var qi = -1;
+              r.questions.forEach(function(x, xi){ if (String(x.sbId) === String(qid)) qi = xi; });
+              if (qi < 0) return;
+              var qq = r.questions[qi];
+              if (item.correct_option_id && qq.optionIds){
+                var ci = qq.optionIds.indexOf(item.correct_option_id);
+                if (ci >= 0) qq.correct = ci;
+              } else if (typeof item.correct_option === "string" && qq.optionIds){
+                var ci2 = qq.optionIds.indexOf(item.correct_option);
+                if (ci2 >= 0) qq.correct = ci2;
+              } else if (typeof item.correct_position === "number" && qq.optionSorts){
+                var di = qq.optionSorts.indexOf(item.correct_position);
+                if (di >= 0) qq.correct = di;
+              }
+              if (qq.correct < 0 && item.correct === true) qq.correct = r.answers[qi];
+              if (item.explanation) qq.explanation = item.explanation;
+            });
+          }
+          var sc = 0;
+          r.questions.forEach(function(q, i){ if (q.correct >= 0 && r.answers[i] === q.correct) sc++; });
+          if (serverScore !== null) sc = serverScore;
+          Store.quizAttempts.push({ date: dateKey(new Date()), score: sc, total: r.questions.length, at: new Date() });
+          logActivity("வினாடி வினா சமர்ப்பிப்பு: " + sc + " / " + r.questions.length);
+          renderLiveQuizResult(sc);
+        }).catch(function(){
+          zoneL.innerHTML = '<div class="card center"><h3>சமர்ப்பிக்க முடியவில்லை</h3><p class="muted">இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</p><button class="btn primary" id="q-retry-submit" type="button">மீண்டும் முயற்சிக்கவும்</button></div>';
+          var rb = $("q-retry-submit");
+          if (rb) rb.addEventListener("click", submitQuiz);
+        });
+        return;
+      }
+      var score = 0;
+      r.questions.forEach(function(q, i){ if (r.answers[i] === q.correct) score++; });
+      var total = r.questions.length;
+      var pct = Math.round(score / total * 100);
+      Store.quizAttempts.push({ date: dateKey(new Date()), score: score, total: total, at: new Date() });
+      logActivity("வினாடி வினா சமர்ப்பிப்பு: " + score + " / " + total);
+      var zone = $("quiz-zone");
+      var html = '<div class="card">' +
+        '<div class="score-ring"><div class="small muted" style="font-weight:700;letter-spacing:1px">உங்கள் மதிப்பெண்</div>' +
+        '<div class="score-big">' + score + ' <span style="font-size:1.4rem;color:var(--faint)">/ ' + total + '</span></div>' +
+        '<div style="margin-top:4px"><span class="pill ' + (pct >= 80 ? "green" : pct >= 50 ? "blue" : "amber") + '">' + pct + '% சரியானவை</span></div>' +
+        '<p class="muted" style="margin-top:10px">சரியான விடைகள்: <strong style="color:var(--green)">' + score + '</strong> • தவறானவை: <strong style="color:var(--red)">' + (total - score) + '</strong></p></div>' +
+        '<div class="divider"></div><h3 style="margin-bottom:12px">விடைகள் மற்றும் விளக்கங்கள்</h3>';
+      r.questions.forEach(function(q, i){
+        var mine = r.answers[i], ok = mine === q.correct;
+        html += '<div class="review-item"><div class="rq">' + (i+1) + '. ' + esc(q.q) + '</div>';
+        q.options.forEach(function(opt, oi){
+          var cls = "";
+          if (oi === q.correct) cls = " correct";
+          else if (oi === mine && !ok) cls = " wrong";
+          html += '<div class="opt-btn' + cls + '" style="cursor:default;margin-bottom:7px;padding:10px 12px"><span class="opt-letter">' + LETTERS[oi] + '</span><span>' + esc(opt) +
+            (oi === q.correct ? ' <span class="pill green" style="margin-left:6px">சரியான விடை</span>' : '') +
+            (oi === mine && !ok ? ' <span class="pill red" style="margin-left:6px">உங்கள் விடை</span>' : '') +
+            '</span></div>';
+        });
+        if (q.explanation) html += '<div class="expl"><strong>விளக்கம்:</strong> ' + esc(q.explanation) + '</div>';
+        html += '</div>';
+      });
+      html += '<div class="btn-row" style="margin-top:6px">' +
+        (Store.quizSettings.allowRetake ? '<button class="btn ghost" id="q-retake">மீண்டும் முயற்சிக்கவும்</button>' : '') +
+        '<button class="btn primary" id="q-home">முகப்புக்குச் செல்லவும்</button></div>' +
+        (Store.quizSettings.allowRetake ? '' : '<p class="small muted center" style="margin-top:9px">நிர்வாக அமைப்பின்படி மறுமுயற்சி அனுமதிக்கப்படவில்லை.</p>') +
+        '</div>';
+      zone.innerHTML = html;
+      var rt = $("q-retake");
+      if (rt) rt.addEventListener("click", startQuiz);
+      $("q-home").addEventListener("click", function(){ showView("home"); });
+      window.scrollTo({ top:0 });
+    }
+
+    /* ---------- Admin: quiz management ---------- */
+    function validateQuestion(date, q, options, correct){
+      if (!date) return "தேதியைத் தேர்ந்தெடுக்கவும்.";
+      var d = new Date(date + "T12:00:00");
+      if (isNaN(d.getTime())) return "தவறான தேதி.";
+      if (d.getDay() === 0) return "ஞாயிற்றுக்கிழமைகளில் வினாடி வினா இல்லை — வேறு தேதியைத் தேர்ந்தெடுக்கவும்.";
+      if (!q || q.trim().length < 5) return "கேள்வியை முழுமையாக எழுதவும்.";
+      for (var i = 0; i < 4; i++) if (!options[i] || !options[i].trim()) return "நான்கு விடைகளையும் உள்ளிடவும்.";
+      if (correct < 0 || correct > 3) return "சரியான விடையைத் தேர்ந்தெடுக்கவும்.";
+      return "";
+    }
+    function addQuestion(date, q, options, correct, explanation){
+      var sameDay = Store.quizQuestions.filter(function(x){ return x.date === date; });
+      if (sameDay.length >= 10) return "அந்தத் தேதிக்கு ஏற்கனவே 10 கேள்விகள் உள்ளன (அதிகபட்சம்).";
+      var rec = {
+        id: Store._qid++, date: date, q: q.trim(),
+        options: options.map(function(o){ return o.trim(); }),
+        correct: correct, explanation: (explanation || "").trim()
+      };
+      Store.quizQuestions.push(rec);
+      Store.quizQuestions.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
+      sbPersistQuestion(rec);
+      return "";
+    }
+    /* Persist an admin-entered question to Supabase so members actually see
+       it: quiz_questions(question_ta) first, then its 4 quiz_options rows
+       (is_correct stays server-side; members only read the public view). */
+    function sbPersistQuestion(rec){
+      if (!sbAccessToken || rec.sbId) return;
+      sbInsert("quiz_questions", { quiz_date: rec.date, question_ta: rec.q, explanation: rec.explanation || null }, { returnRows:true }).then(function(rows){
+        var qid = rows && rows[0] && rows[0].id;
+        if (!qid) return;
+        rec.sbId = qid;
+        var opts = rec.options.map(function(o, i){
+          return { question_id: qid, option_text: o, is_correct: i === rec.correct, sort_order: i };
+        });
+        return sbInsert("quiz_options", opts);
+      }).then(function(){ renderAdminQuizList(); renderDates(); }).catch(function(){});
+    }
+    function renderAdminQuizList(){
+      var zone = $("admin-quiz-list");
+      if (Store.quizQuestions.length === 0){
+        zone.innerHTML = '<p class="muted small">இன்னும் கேள்விகள் இல்லை.</p>'; return;
+      }
+      var byDate = {};
+      Store.quizQuestions.forEach(function(q){ (byDate[q.date] = byDate[q.date] || []).push(q); });
+      var html = "";
+      Object.keys(byDate).sort().forEach(function(d){
+        var dd = new Date(d + "T12:00:00");
+        html += '<p style="margin:14px 0 8px"><strong style="color:var(--navy)">' + esc(fmtDateTA(dd)) + '</strong> <span class="pill blue">' + byDate[d].length + ' / 10 கேள்விகள்</span></p>';
+        byDate[d].forEach(function(q, i){
+          html += '<div class="list-item"><div class="li-head"><div style="flex:1;min-width:0"><strong>' + (i+1) + '.</strong> ' + esc(q.q) +
+            '<div class="small muted" style="margin-top:3px">சரியான விடை: ' + LETTERS[q.correct] + ' — ' + esc(q.options[q.correct]) + '</div></div>' +
+            '<button class="mini-btn danger" data-delq="' + q.id + '" type="button">நீக்கு</button></div></div>';
+        });
+      });
+      zone.innerHTML = html;
+      zone.querySelectorAll("[data-delq]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var id = parseInt(btn.getAttribute("data-delq"), 10);
+          var rec = Store.quizQuestions.find(function(q){ return q.id === id; });
+          if (rec && rec.sbId && sbAccessToken){
+            fetch(SUPABASE_URL + "/rest/v1/quiz_questions?id=eq." + encodeURIComponent(rec.sbId), {
+              method: "DELETE", headers: sbHeaders()
+            }).catch(function(){});
+          }
+          Store.quizQuestions = Store.quizQuestions.filter(function(q){ return q.id !== id; });
+          renderAdminQuizList(); renderAdminStats(); renderDates();
+          toast("கேள்வி நீக்கப்பட்டது");
+        });
+      });
+    }
+    /* Minimal CSV parser (quotes + commas) */
+    function parseCSV(text){
+      var rows = [], row = [], cur = "", inQ = false, i, c;
+      text = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (i = 0; i < text.length; i++){
+        c = text[i];
+        if (inQ){
+          if (c === '"'){ if (text[i+1] === '"'){ cur += '"'; i++; } else inQ = false; }
+          else cur += c;
+        } else if (c === '"'){ inQ = true; }
+        else if (c === ","){ row.push(cur); cur = ""; }
+        else if (c === "\n"){ row.push(cur); rows.push(row); row = []; cur = ""; }
+        else cur += c;
+      }
+      if (cur !== "" || row.length){ row.push(cur); rows.push(row); }
+      return rows.filter(function(r){ return r.some(function(x){ return String(x).trim() !== ""; }); });
+    }
+    function importQuizCSV(text){
+      var rows = parseCSV(text);
+      var added = 0, errors = [];
+      rows.forEach(function(r, ix){
+        var first = String(r[0] || "").trim().toLowerCase();
+        if (ix === 0 && (first === "date" || first.indexOf("date") === 0 && isNaN(Date.parse(r[0])))) return; /* header */
+        if (r.length < 7){ errors.push("வரிசை " + (ix+1) + ": நெடுவரிசைகள் குறைவு"); return; }
+        var date = String(r[0]).trim().slice(0, 10);
+        var dm = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (dm) date = dm[1] + "-" + dm[2] + "-" + dm[3];
+        else {
+          var parsed = new Date(r[0]);
+          if (isNaN(parsed.getTime())){ errors.push("வரிசை " + (ix+1) + ": தேதி புரியவில்லை"); return; }
+          date = dateKey(parsed);
+        }
+        var correct = parseInt(r[6], 10);
+        if (!isNaN(correct) && correct >= 1 && correct <= 4) correct = correct - 1;
+        else if (!isNaN(correct) && correct >= 0 && correct <= 3 && String(r[6]).trim() === "0") correct = 0;
+        else { errors.push("வரிசை " + (ix+1) + ": correct 1–4 ஆக இருக்க வேண்டும்"); return; }
+        var err = validateQuestion(date, r[1], [r[2], r[3], r[4], r[5]], correct);
+        if (err){ errors.push("வரிசை " + (ix+1) + ": " + err); return; }
+        err = addQuestion(date, r[1], [r[2], r[3], r[4], r[5]], correct, r[7] || "");
+        if (err){ errors.push("வரிசை " + (ix+1) + ": " + err); return; }
+        added++;
+      });
+      return { added: added, errors: errors };
+    }
+    </script>
+
+    <script>
+    "use strict";
+    /* ================= VISION ================= */
+    var VISION_ICONS = {
+      vision:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+      mission:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+      beliefs:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>',
+      ministry:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      pastor:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      history:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg>'
+    };
+    function renderVision(){
+      var zone = $("vision-list"); zone.innerHTML = "";
+      VISION_SECTIONS.forEach(function(s){
+        var text = (Store.vision[s.key] || "").trim();
+        var card = document.createElement("div");
+        card.className = "card vision-sec";
+        card.innerHTML = '<div class="vs-head"><span class="vs-icon">' + VISION_ICONS[s.key] + '</span>' +
+          '<div><h3 style="margin:0">' + esc(s.ta) + '</h3></div></div>' +
+          (text
+            ? '<div style="white-space:pre-wrap;line-height:1.75">' + esc(text) + '</div>'
+            : '<div class="placeholder-note">உள்ளடக்கம் விரைவில் சேர்க்கப்படும்.</div>');
+        zone.appendChild(card);
+      });
+    }
+    function renderVisionEditor(){
+      var zone = $("vision-editor"); zone.innerHTML = "";
+      VISION_SECTIONS.forEach(function(s){
+        var lab = document.createElement("label"); lab.className = "field";
+        lab.innerHTML = '<span class="flabel">' + esc(s.ta) + ' <span class="fhint">(' + esc(s.en) + ')</span></span>';
+        var ta = document.createElement("textarea");
+        ta.className = "input"; ta.id = "ve-" + s.key; ta.maxLength = 4000;
+        ta.placeholder = "அங்கீகரிக்கப்பட்ட உள்ளடக்கத்தை இங்கே உள்ளிடவும்…";
+        ta.value = Store.vision[s.key] || "";
+        lab.appendChild(ta);
+        zone.appendChild(lab);
+      });
+    }
+
+    /* ================= FEEDBACK ================= */
+    var lastFeedbackAt = 0;
+    function setErr(inputId, errId, bad){
+      var inp = $(inputId), err = $(errId);
+      if (inp) inp.classList.toggle("err", !!bad);
+      if (err) err.classList.toggle("show", !!bad);
+      return !bad;
+    }
+    function handleFeedbackSubmit(e){
+      e.preventDefault();
+      var formErr = $("err-fb-form"); formErr.classList.remove("show"); formErr.textContent = "";
+      if ($("fb-website").value){ return; } /* honeypot: silently drop bots */
+      var name = $("fb-name").value.trim();
+      var phone = $("fb-phone").value.replace(/[\s-]/g, "");
+      var category = $("fb-category").value;
+      var message = $("fb-message").value.trim();
+      var ok = true;
+      ok = setErr("fb-name", "err-fb-name", name.length < 2) && ok;
+      var phoneBad = phone !== "" && !(/^(\+91)?[6-9]\d{9}$/.test(phone));
+      ok = setErr("fb-phone", "err-fb-phone", phoneBad) && ok;
+      ok = setErr("fb-category", "err-fb-category", !category) && ok;
+      ok = setErr("fb-message", "err-fb-message", message.length < 10) && ok;
+      if (!ok){ toast("படிவத்தில் உள்ள பிழைகளைச் சரிசெய்யவும்"); return; }
+      var now = Date.now();
+      if (now - lastFeedbackAt < 30000){
+        formErr.textContent = "சற்று முன் ஒரு கருத்து சமர்ப்பிக்கப்பட்டது. மீண்டும் அனுப்ப சிறிது நேரம் காத்திருக்கவும்.";
+        formErr.classList.add("show"); return;
+      }
+      var dup = Store.feedback.some(function(f){
+        return f.name.toLowerCase() === name.toLowerCase() && f.phone === phone &&
+               f.category === category && f.message === message;
+      });
+      if (dup){
+        formErr.textContent = "இதே கருத்து ஏற்கனவே சமர்ப்பிக்கப்பட்டுள்ளது (நகல் தடுக்கப்பட்டது).";
+        formErr.classList.add("show"); return;
+      }
+      var rec = {
+        id: Store._fid++, name: name, phone: phone, category: category,
+        message: message, at: new Date(), reviewed: false
+      };
+      Store.feedback.unshift(rec);
+      sbSaveFeedback(rec); /* live permanent insert, insert-only (no returned rows) */
+      lastFeedbackAt = now;
+      logActivity("புதிய கருத்து: " + CATEGORIES[category] + " — " + name);
+      /* Confirmation + mailto fallback (notification wiring arrives in Stage 2) */
+      $("feedback-success-detail").textContent =
+        "வகை: " + CATEGORIES[category] + " • " + fmtDateTA(rec.at) + ", " + fmtTime(rec.at) +
+        "";
+      $("feedback-form").style.display = "none";
+      $("feedback-success").style.display = "";
+      renderAdminFeedback(); renderAdminStats();
+      window.scrollTo({ top:0 });
+      toast("உங்கள் கருத்து பதிவு செய்யப்பட்டது. நன்றி!");
+    }
+    function renderAdminFeedback(){
+      var zone = $("admin-feedback-list");
+      if (Store.feedback.length === 0){
+        zone.innerHTML = '<p class="muted small">இன்னும் கருத்துகள் இல்லை.</p>'; return;
+      }
+      zone.innerHTML = "";
+      Store.feedback.forEach(function(f){
+        var item = document.createElement("div"); item.className = "list-item";
+        item.innerHTML = '<div class="li-head"><div style="flex:1;min-width:0">' +
+          '<strong style="color:var(--navy)">' + esc(f.name) + '</strong> ' +
+          '<span class="pill blue">' + esc(CATEGORIES[f.category] || f.category) + '</span> ' +
+          (f.reviewed ? '<span class="pill green">பார்வையிடப்பட்டது</span>' : '<span class="pill amber">புதியது</span>') +
+          '<div class="small muted" style="margin-top:4px">' + esc(fmtDateTA(f.at)) + ", " + esc(fmtTime(f.at)) +
+          (f.phone ? " • " + esc(f.phone) : "") + '</div>' +
+          '<div style="margin-top:7px;white-space:pre-wrap">' + esc(f.message) + '</div></div></div>';
+        var btn = document.createElement("button");
+        btn.className = "mini-btn" + (f.reviewed ? " on" : "");
+        btn.type = "button";
+        btn.textContent = f.reviewed ? "பார்வையிடப்பட்டது ✓" : "பார்வையிட்டதாகக் குறிக்கவும்";
+        btn.style.marginTop = "9px";
+        btn.addEventListener("click", function(){
+          f.reviewed = !f.reviewed;
+          if (f.sbId && sbAccessToken){
+            fetch(SUPABASE_URL + "/rest/v1/feedback?id=eq." + encodeURIComponent(f.sbId), {
+              method: "PATCH", headers: sbHeaders({ "Prefer": "return=minimal" }),
+              body: JSON.stringify({ status: f.reviewed ? "reviewed" : "new" })
+            }).catch(function(){});
+          }
+          renderAdminFeedback();
+        });
+        item.appendChild(btn);
+        zone.appendChild(item);
+      });
+    }
+
+    /* ================= OFFERING ================= */
+    function renderOffering(){
+      var upi = (Store.offering.upiId || "").trim();
+      var lineZone = $("offering-upi-line");
+      var btn = $("btn-scanpay");
+      var note = $("offering-pay-note");
+      var cfg = $("cfg-upi");
+      if (!upi){
+        lineZone.innerHTML = '<span class="pill amber">UPI விரைவில்</span>';
+        btn.disabled = true;
+        btn.removeAttribute("data-upi-link");
+        note.textContent = "UPI விவரங்கள் கிடைத்தவுடன் இங்கிருந்து செலுத்தலாம்.";
+        if (cfg) cfg.textContent = "அமைக்கப்படவில்லை";
+        return;
+      }
+      lineZone.innerHTML = '<span class="pill green">UPI ID</span> <div class="small muted" style="margin-top:5px"><strong style="color:var(--navy)">' + esc(upi) + '</strong> • ' + esc(Store.offering.payee) + '</div>';
+      btn.disabled = false;
+      btn.setAttribute("data-upi-link",
+        "upi://pay?pa=" + encodeURIComponent(upi) + "&pn=" + encodeURIComponent(Store.offering.payee) + "&cu=INR");
+      note.textContent = "பொத்தானை அழுத்தினால் உங்கள் UPI செயலி திறக்கும். தொகையை அங்கே உள்ளிட்டு உறுதிப்படுத்தவும்.";
+      if (cfg) cfg.textContent = upi;
+    }
+
+    /* ================= ADMIN ================= */
+    var adminAuthed = false;
+    function renderAdminStats(){
+      $("stat-questions").textContent = Store.quizQuestions.length;
+      $("stat-feedback").textContent = Store.feedback.length;
+      $("stat-chapters").textContent = BIBLE_LIVE ? "1,189" : Object.keys(Store.bible).length;
+      $("stat-sessions").textContent = Store.sessions.length;
+      var now = new Date();
+      var line;
+      if (now.getDay() === 0) line = "இன்று ஞாயிற்றுக்கிழமை — இன்று வினாடி வினா இல்லை.";
+      else {
+        var n = todayQuestions().length;
+        line = "இன்று (" + fmtDateTA(now) + "): " + n + " / 10 கேள்விகள் தயார்." + (n < 10 ? " மீதமுள்ளவற்றை \"வினாடி வினா\" தாவலில் சேர்க்கவும்." : "");
+      }
+      $("admin-quiz-today").textContent = line;
+      var ch = Object.keys(Store.bible).length;
+      $("cfg-bible").textContent = BIBLE_LIVE
+        ? "முழு வேதாகமம் — 66 புத்தகங்கள், 1,189 அதிகாரங்கள், 31,102 வசனங்கள்"
+        : (ch > 0 ? (ch + " அதிகாரங்கள்") : "—");
+      renderOffering();
+    }
+    function renderAdminBibleStatus(){
+      var zone = $("admin-bible-status");
+      var keys = Object.keys(Store.bible);
+      if (BIBLE_LIVE){
+        zone.innerHTML = '<p class="muted">முழு தமிழ் வேதாகமம் தயாராக உள்ளது — <strong style="color:var(--navy)">66 புத்தகங்கள், 1,189 அதிகாரங்கள், 31,102 வசனங்கள்</strong>.</p>';
+        return;
+      }
+      if (keys.length === 0){
+        zone.innerHTML = '<p class="muted">இன்னும் உரை இல்லை.</p>';
+        return;
+      }
+      var byBook = {};
+      keys.forEach(function(k){
+        var parts = k.split(":");
+        byBook[parts[0]] = byBook[parts[0]] || [];
+        byBook[parts[0]].push(parseInt(parts[1], 10));
+      });
+      var html = '<div class="info-list">';
+      Object.keys(byBook).forEach(function(bi){
+        var b = BOOKS[parseInt(bi, 10)];
+        html += '<div class="info-row"><span class="k">' + esc(b.ta) + '</span><span class="v">' +
+          byBook[bi].sort(function(a, c){ return a - c; }).length + ' அதிகாரங்கள் (' + byBook[bi].join(", ") + ')</span></div>';
+      });
+      html += "</div>";
+      zone.innerHTML = html;
+    }
+    function renderActivity(){
+      var zone = $("admin-activity-list");
+      if (!zone) return;
+      if (Store.activity.length === 0){
+        zone.innerHTML = '<p class="muted small">இன்னும் செயல்பாடுகள் இல்லை.</p>'; return;
+      }
+      zone.innerHTML = "";
+      Store.activity.slice(0, 30).forEach(function(a){
+        var item = document.createElement("div"); item.className = "list-item";
+        item.innerHTML = '<div style="font-weight:600;color:var(--navy)">' + esc(a.text) + '</div>' +
+          '<div class="small muted">' + esc(fmtDateTA(a.at)) + ", " + esc(fmtTime(a.at)) + '</div>';
+        zone.appendChild(item);
+      });
+    }
+    function adminTab(name){
+      document.querySelectorAll(".admin-tabs [data-atab]").forEach(function(b){
+        b.classList.toggle("on", b.getAttribute("data-atab") === name);
+      });
+      ["overview","quiz","vision","feedback","offering","bible","activity"].forEach(function(t){
+        $("atab-" + t).style.display = t === name ? "" : "none";
+      });
+      if (name === "quiz"){ renderAdminQuizList(); }
+      if (name === "vision"){ renderVisionEditor(); }
+      if (name === "feedback"){ renderAdminFeedback(); }
+      if (name === "bible"){ renderAdminBibleStatus(); }
+      if (name === "activity"){ renderActivity(); }
+      if (name === "overview"){ renderAdminStats(); }
+    }
+
+    /* ================= WIRING ================= */
+    function init(){
+      renderDates();
+      /* Bible */
+      renderBooks(); renderBookmarks(); renderResume(); renderTimerSessions();
+      timerSelectDuration(10);
+      $("seg-ot").addEventListener("click", function(){
+        bibleState.testament = "OT";
+        $("seg-ot").classList.add("on"); $("seg-nt").classList.remove("on"); renderBooks();
+      });
+      $("seg-nt").addEventListener("click", function(){
+        bibleState.testament = "NT";
+        $("seg-nt").classList.add("on"); $("seg-ot").classList.remove("on"); renderBooks();
+      });
+      $("book-search").addEventListener("input", renderBooks);
+      $("btn-back-books").addEventListener("click", function(){ biblePanel("books"); });
+      $("btn-back-chapters").addEventListener("click", function(){
+        if (bibleState.book != null) openBook(bibleState.book); else biblePanel("books");
+      });
+      $("btn-prev-chapter").addEventListener("click", function(){
+        if (bibleState.chapter > 1) openChapter(bibleState.book, bibleState.chapter - 1);
+      });
+      $("btn-next-chapter").addEventListener("click", function(){
+        var b = BOOKS[bibleState.book];
+        if (bibleState.chapter < b.chapters) openChapter(bibleState.book, bibleState.chapter + 1);
+      });
+      $("font-minus").addEventListener("click", function(){
+        bibleState.fontScale = Math.max(0.85, +(bibleState.fontScale - 0.08).toFixed(2));
+        document.documentElement.style.setProperty("--verse-size", bibleState.fontScale + "rem");
+      });
+      $("font-plus").addEventListener("click", function(){
+        bibleState.fontScale = Math.min(1.5, +(bibleState.fontScale + 0.08).toFixed(2));
+        document.documentElement.style.setProperty("--verse-size", bibleState.fontScale + "rem");
+      });
+      $("verse-search").addEventListener("input", function(){
+        var q = this.value.trim().toLowerCase();
+        var zone = $("verse-search-results");
+        if (q.length < 2){ zone.innerHTML = ""; return; }
+        var hits = [];
+        Object.keys(Store.bible).forEach(function(k){
+          var parts = k.split(":");
+          Store.bible[k].forEach(function(v){
+            if (v.text.toLowerCase().indexOf(q) >= 0)
+              hits.push({ book: parseInt(parts[0], 10), chapter: parseInt(parts[1], 10), n: v.n, text: v.text });
+          });
+        });
+        if (Object.keys(Store.bible).length === 0){
+          zone.innerHTML = '<div class="notice blue"><span>வசனங்கள் இன்னும் கிடைக்கவில்லை.</span></div>';
+          return;
+        }
+        if (hits.length === 0){
+          zone.innerHTML = '<div class="notice blue"><span>"' + esc(this.value.trim()) + '" க்குப் பொருந்தும் வசனங்கள் இல்லை.</span></div>';
+          return;
+        }
+        var html = '<div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">தேடல் முடிவுகள் (' + hits.length + ')</h3>';
+        hits.slice(0, 30).forEach(function(h){
+          html += '<div class="verse-row"><span class="verse-num">' + h.n + '</span><span class="verse-text"><strong style="color:var(--navy)">' +
+            esc(BOOKS[h.book].ta) + " " + h.chapter + ":" + h.n + '</strong><br />' + esc(h.text) + '</span></div>';
+        });
+        html += "</div>";
+        zone.innerHTML = html;
+      });
+      /* Timer */
+      document.querySelectorAll(".dur-chip").forEach(function(c){
+        c.addEventListener("click", function(){
+          if (timer.running){ toast("டைமர் இயங்கிக் கொண்டிருக்கிறது — முதலில் இடைநிறுத்தவும் அல்லது மீட்டமைக்கவும்"); return; }
+          timerSelectDuration(parseInt(c.getAttribute("data-dur"), 10));
+        });
+      });
+      $("timer-start").addEventListener("click", timerStart);
+      $("timer-pause").addEventListener("click", timerPause);
+      $("timer-reset").addEventListener("click", timerReset);
+      /* Offering */
+      $("btn-scanpay").addEventListener("click", function(){
+        var link = this.getAttribute("data-upi-link");
+        if (!link) return;
+        toast("UPI செயலி திறக்கப்படுகிறது…");
+        logActivity("காணிக்கை UPI கட்டணம் தொடங்கப்பட்டது");
+        window.location.href = link;
+      });
+      /* Feedback */
+      $("feedback-form").addEventListener("submit", handleFeedbackSubmit);
+      $("feedback-again").addEventListener("click", function(){
+        $("feedback-form").reset();
+        $("feedback-form").style.display = "";
+        $("feedback-success").style.display = "none";
+      });
+      /* Admin login — Supabase Auth only (no demo code). Order matters:
+         1) sign in FIRST with email + password, 2) only then, using the
+         authenticated session token, look the user up in admin_users —
+         by user_id, falling back to an email match. admin_users is never
+         queried with the anonymous key (anon sees zero rows there, which
+         used to reject a valid admin). Live admin_users columns:
+         user_id, email, role, created_at. */
+      $("btn-admin-login").addEventListener("click", function(){
+        var email = $("admin-email").value.trim().toLowerCase();
+        var pw = $("admin-password").value;
+        var err = $("err-admin-auth");
+        var btn = $("btn-admin-login");
+        function fail(msg){
+          err.textContent = msg; err.classList.add("show");
+          $("admin-password").classList.add("err");
+          btn.disabled = false; btn.textContent = "உள்நுழையவும்";
+        }
+        function done(){
+          btn.disabled = false; btn.textContent = "உள்நுழையவும்";
+        }
+        err.classList.remove("show"); $("admin-password").classList.remove("err");
+        if (!email || pw.length < 6){ fail("சரியான மின்னஞ்சல் மற்றும் கடவுச்சொல்லை (குறைந்தது 6 எழுத்துகள்) உள்ளிடவும்."); return; }
+        if (!SUPABASE_CONFIGURED){ fail("உள்நுழைய முடியவில்லை."); return; }
+        btn.disabled = true; btn.textContent = "சரிபார்க்கப்படுகிறது…";
+        /* Step 1: real Supabase Auth sign-in (password grant). */
+        fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+          method: "POST",
+          headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, password: pw })
+        }).then(function(res){ return res.json().then(function(j){ return { ok: res.ok, j: j }; }); })
+        .then(function(out){
+          if (!out.ok || !out.j.access_token || !out.j.user){
+            /* Sign-in itself failed (wrong email / password). */
+            fail("மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு. மீண்டும் முயற்சிக்கவும்.");
+            return null;
+          }
+          sbAccessToken = out.j.access_token; sbAdminUser = out.j.user;
+          var uid = out.j.user.id;
+          var authEmail = (out.j.user.email || email).toLowerCase();
+          /* Step 2: admin check with the authenticated session — by
+             user_id first, then by email. sbGet sends the session token,
+             so RLS evaluates this as the signed-in admin, not as anon. */
+          function byId(){
+            return sbGet("admin_users?user_id=eq." + encodeURIComponent(uid) + "&select=user_id,email,role");
+          }
+          function byEmail(){
+            return sbGet("admin_users?email=ilike." + encodeURIComponent(authEmail) + "&select=user_id,email,role");
+          }
+          return byId().then(function(rows){
+            if (rows && rows.length) return rows;
+            return byEmail();
+          }).then(function(rows){
+            if (rows && rows[0]){
+              adminAuthed = true;
+              $("admin-login").style.display = "none";
+              $("admin-panel").style.display = "";
+              adminTab("overview"); renderAdminStats();
+              sbLoadAdminData();
+              toast("நிர்வாகி உள்நுழைவு வெற்றி");
+              logActivity("Admin உள்நுழைவு: " + authEmail);
+            } else {
+              /* Signed in fine, but no admin_users row is visible for
+                 this account (not an admin, or RLS hides the row). */
+              sbAccessToken = null; sbAdminUser = null;
+              fail("இந்தக் கணக்கிற்கு நிர்வாக அனுமதி இல்லை.");
+            }
+            done();
+          }, function(){
+            /* The admin check request itself failed — say so plainly
+               instead of blaming the connection or spinning forever. */
+            sbAccessToken = null; sbAdminUser = null;
+            fail("நிர்வாக அனுமதியைச் சரிபார்க்க முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.");
+          });
+        }).catch(function(){ fail("உள்நுழைய முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்."); });
+      });
+      $("admin-password").addEventListener("keydown", function(e){
+        if (e.key === "Enter"){ e.preventDefault(); $("btn-admin-login").click(); }
+      });
+      $("btn-admin-logout").addEventListener("click", function(){
+        adminAuthed = false; sbAccessToken = null; sbAdminUser = null;
+        $("admin-panel").style.display = "none";
+        $("admin-login").style.display = "";
+        $("admin-password").value = "";
+        toast("வெளியேறிவிட்டீர்கள்");
+      });
+      document.querySelectorAll(".admin-tabs [data-atab]").forEach(function(b){
+        b.addEventListener("click", function(){ adminTab(b.getAttribute("data-atab")); });
+      });
+      /* Admin: quiz add */
+      $("aq-date").value = dateKey(new Date());
+      $("btn-aq-add").addEventListener("click", function(){
+        var date = $("aq-date").value;
+        var q = $("aq-q").value;
+        var opts = [$("aq-o1").value, $("aq-o2").value, $("aq-o3").value, $("aq-o4").value];
+        var correct = parseInt($("aq-correct").value, 10);
+        var err = validateQuestion(date, q, opts, correct);
+        var errZone = $("err-aq");
+        if (err){ errZone.textContent = err; errZone.classList.add("show"); return; }
+        err = addQuestion(date, q, opts, correct, $("aq-expl").value);
+        if (err){ errZone.textContent = err; errZone.classList.add("show"); return; }
+        errZone.classList.remove("show"); errZone.textContent = "";
+        ["aq-q","aq-o1","aq-o2","aq-o3","aq-o4","aq-expl"].forEach(function(id){ $(id).value = ""; });
+        renderAdminQuizList(); renderAdminStats(); renderDates();
+        logActivity("வினா சேர்க்கப்பட்டது (" + date + ")");
+        toast("கேள்வி சேமிக்கப்பட்டது");
+      });
+      /* Admin: quiz CSV */
+      $("quiz-csv-file").addEventListener("change", function(){
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function(){ $("quiz-csv-text").value = String(reader.result); };
+        reader.readAsText(f);
+        this.value = "";
+      });
+      $("btn-quiz-import").addEventListener("click", function(){
+        var text = $("quiz-csv-text").value;
+        var zone = $("quiz-import-result");
+        if (!text.trim()){ zone.innerHTML = '<div class="notice red"><span>முதலில் CSV உரையை ஒட்டவும் அல்லது கோப்பைத் தேர்ந்தெடுக்கவும்.</span></div>'; return; }
+        var res = importQuizCSV(text);
+        if (res.added > 0){
+          zone.innerHTML = '<div class="notice green"><span><strong>' + res.added + ' கேள்விகள் சேர்க்கப்பட்டன.</strong>' +
+            (res.errors.length ? '<br />தவிர்க்கப்பட்டவை: ' + res.errors.map(esc).join("; ") : '') + '</span></div>';
+          logActivity("CSV: " + res.added + " கேள்விகள் சேர்க்கப்பட்டன");
+          toast(res.added + " கேள்விகள் சேர்க்கப்பட்டன");
+        } else {
+          zone.innerHTML = '<div class="notice red"><span><strong>சேர்க்க முடியவில்லை:</strong> ' + (res.errors.map(esc).join("; ") || "சரியான வரிசைகள் இல்லை") + '</span></div>';
+        }
+        renderAdminQuizList(); renderAdminStats(); renderDates();
+      });
+      $("btn-quiz-template").addEventListener("click", function(){
+        var csv = "date,question,option1,option2,option3,option4,correct,explanation\n" +
+          dateKey(new Date()) + ",\"கேள்வி உரையை இங்கே எழுதவும்\",\"விடை 1\",\"விடை 2\",\"விடை 3\",\"விடை 4\",1,\"விளக்கம் (விருப்பம்)\"\n";
+        downloadFile("quiz-import-template.csv", csv, "text/csv;charset=utf-8");
+        toast("CSV மாதிரி பதிவிறக்கப்பட்டது");
+      });
+      $("aq-retake").addEventListener("change", function(){
+        Store.quizSettings.allowRetake = this.checked;
+        toast(this.checked ? "மறுமுயற்சி அனுமதிக்கப்பட்டது" : "மறுமுயற்சி முடக்கப்பட்டது");
+      });
+      /* Admin: vision save */
+      $("btn-vision-save").addEventListener("click", function(){
+        VISION_SECTIONS.forEach(function(s){ Store.vision[s.key] = $("ve-" + s.key).value; });
+        if (sbAccessToken){
+          /* Live church_content columns: section_key, body_ta, updated_at. */
+          VISION_SECTIONS.forEach(function(s){
+            sbInsert("church_content", { section_key: s.key, body_ta: Store.vision[s.key], updated_at: new Date().toISOString() },
+              { upsert:true, query:"?on_conflict=section_key" }).catch(function(){
+              fetch(SUPABASE_URL + "/rest/v1/church_content?section_key=eq." + encodeURIComponent(s.key), {
+                method: "PATCH", headers: sbHeaders({ "Prefer": "return=minimal" }),
+                body: JSON.stringify({ body_ta: Store.vision[s.key], updated_at: new Date().toISOString() })
+              }).catch(function(){});
+            });
+          });
+        }
+        renderVision();
+        logActivity("தரிசன உள்ளடக்கம் புதுப்பிக்கப்பட்டது");
+        toast("தரிசன உள்ளடக்கம் சேமிக்கப்பட்டது");
+      });
+      /* Admin: offering settings */
+      $("btn-offering-save").addEventListener("click", function(){
+        var upi = $("ao-upi").value.trim();
+        if (upi && !/^[a-zA-Z0-9._-]{2,}@[a-zA-Z][a-zA-Z0-9]{1,}$/.test(upi)){
+          toast("UPI ID வடிவம் சரியாக இல்லை (எ.கா. name@bank)");
+          $("ao-upi").classList.add("err"); return;
+        }
+        $("ao-upi").classList.remove("err");
+        Store.offering.upiId = upi;
+        Store.offering.payee = $("ao-payee").value.trim() || "SHALOM AG CHURCH";
+        if (sbAccessToken){
+          [{ key:"upi_id", value: Store.offering.upiId }, { key:"payee_name", value: Store.offering.payee }].forEach(function(row){
+            sbInsert("portal_settings", { key: row.key, value: row.value, updated_at: new Date().toISOString() }, { upsert:true, query:"?on_conflict=key" }).catch(function(){});
+          });
+        }
+        renderOffering();
+        logActivity(upi ? "UPI ID அமைக்கப்பட்டது" : "UPI ID நீக்கப்பட்டது");
+        toast(upi ? "காணிக்கை அமைப்புகள் சேமிக்கப்பட்டன" : "UPI ID நீக்கப்பட்டது");
+      });
+      $("btn-offering-clear").addEventListener("click", function(){
+        $("ao-upi").value = "";
+        Store.offering.upiId = "";
+        renderOffering();
+        toast("நீக்கப்பட்டது");
+      });
+      /* Initial renders + LIVE Supabase load */
+      sbLoadLive();
+      renderOffering();
+      renderVision();
+      renderAdminFeedback();
+      renderActivity();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+    </script>
+  </body>
+</html>
