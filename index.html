@@ -286,7 +286,13 @@
       .vision-sec .vs-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
       .vision-sec .vs-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center}
       .vision-sec h3{font-size:1.08rem}
-      .placeholder-note{border:1.5px dashed #c3d3ee;background:#fbfcfe;border-radius:12px;padding:14px 15px;color:var(--muted);font-size:.93rem}
+      .vision-sub{font-size:1.04rem;font-weight:700;color:var(--navy);margin:4px 0 6px;line-height:1.4}
+      .goal-list{display:flex;flex-direction:column}
+      .goal-row{display:flex;align-items:center;gap:15px;padding:10px 2px;border-bottom:1px solid var(--line)}
+      .goal-row:last-child{border-bottom:none}
+      .goal-num{font-size:1.75rem;font-weight:800;color:var(--blue);min-width:54px;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
+      .goal-label{font-size:1rem;font-weight:600;color:var(--ink);line-height:1.5}
+      .vision-closing{margin:15px 0 0;font-weight:700;color:var(--navy);line-height:1.7;text-align:center}
 
       /* ---------- Admin ---------- */
       .admin-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
@@ -572,7 +578,7 @@
         <div id="vision-list"></div>
         <div class="card center">
           <h3>ஆராதனைகளைக் காணுங்கள்</h3>
-          <p class="muted small">சபையின் ஆராதனைகள் மற்றும் செய்திகளை YouTube இல் காணலாம்.</p>
+          <p class="muted small">சபையின் ஆராதனைகள் மற்றும் நிகழ்ச்சிகளைக் காணலாம்.</p>
           <a class="btn navy" href="https://youtube.com/@shalomagchurch5814" target="_blank" rel="noopener" style="margin-top:6px">YouTube சேனல்</a>
         </div>
       </section>
@@ -855,13 +861,13 @@
       ["3 யோவான்","3 John",1],["யூதா","Jude",1],["வெளிப்படுத்தின விசேஷம்","Revelation",22]
     ].map(function(b, i){ return { idx:i, ta:b[0], en:b[1], chapters:b[2], testament: i < 39 ? "OT" : "NT" }; });
 
+    /* The Vision page shows ONLY these sections (2026 update):
+       எங்கள் தரிசனம் and எங்கள் பணி, plus the static YouTube card in
+       the view markup. எங்கள் நம்பிக்கைகள், பாஸ்டரின் செய்தி and
+       சபையின் வரலாறு were removed completely — no placeholders. */
     var VISION_SECTIONS = [
       { key:"vision",   ta:"எங்கள் தரிசனம்",        en:"Our Church Vision" },
-      { key:"mission",  ta:"எங்கள் பணி",            en:"Our Mission" },
-      { key:"beliefs",  ta:"எங்கள் நம்பிக்கைகள்",   en:"Our Beliefs" },
-      { key:"ministry", ta:"எங்கள் ஊழியங்கள்",      en:"Our Ministry" },
-      { key:"pastor",   ta:"பாஸ்டரின் செய்தி",       en:"Pastor's Message" },
-      { key:"history",  ta:"சபையின் வரலாறு",        en:"Church History" }
+      { key:"mission",  ta:"எங்கள் பணி",            en:"Our Mission" }
     ];
 
     var CATEGORIES = {
@@ -885,6 +891,12 @@
       _qid: 1, _fid: 1
     };
     VISION_SECTIONS.forEach(function(s){ Store.vision[s.key] = ""; });
+    /* Built-in approved content (SHALOM AG CHURCH 2026 Vision poster).
+       These defaults are what members see; an admin can still replace
+       them from the dashboard, and a non-empty church_content row in
+       Supabase overrides them (empty rows never blank them out). */
+    Store.vision.vision = "2026 ஆம் ஆண்டு இலக்குகள்\n50 புதிய குடும்பங்கள்\n50 பேர் ஞானஸ்நானம்\n25 பிரார்த்திப்புக் குழுக்கள்\n25 ஞாயிறு பள்ளிகள்\n2 வீட்டு சபை ஆரம்பிக்க\nசபை எல்லாவற்றிலும் வளர்ச்சி அடைய, ஜெபியுங்கள்! ஒத்துழையுங்கள்!";
+    Store.vision.mission = "குடும்பங்களை இணைத்து, ஜெபம், ஆராதனை மற்றும் ஊழியத்தின் மூலம் சபையை வளர்த்தல்.";
 
     /* ---------- Stage 2 LIVE: Supabase REST / Auth adapter ----------
        All member data now goes to the live project. Quiz questions are
@@ -976,7 +988,11 @@
       }).catch(function(){});
       /* Church Vision content (public read) — live columns: section_key, body_ta */
       sbGet("church_content?select=section_key,body_ta").then(function(rows){
-        (rows||[]).forEach(function(r){ if (r.section_key in Store.vision) Store.vision[r.section_key] = r.body_ta || ""; });
+        (rows||[]).forEach(function(r){
+          /* Only a non-empty saved text overrides the built-in content,
+             so an empty row can never blank out the Vision page. */
+          if (r.section_key in Store.vision && (r.body_ta || "").trim()) Store.vision[r.section_key] = r.body_ta;
+        });
         renderVision();
       }).catch(function(){});
       /* Reading progress + bookmarks (own device key) */
@@ -1189,6 +1205,54 @@
         if (currentView === "bible" && bibleState.book === bookIdx && bibleState.chapter === chapter) openChapter(bookIdx, chapter);
       });
     }
+    /* ---------- Live verse search across BOTH testaments ----------
+       Searches bible_verses.text_ta in Supabase, then resolves each
+       hit's chapter_id through bible_chapters (the same join the
+       reader uses — bible_verses has no book_id/chapter columns).
+       done(hits) on success, done(null) on failure. A sequence number
+       drops stale responses when the reader keeps typing. */
+    var verseSearchSeq = 0;
+    function sbSearchVerses(q, done){
+      var seq = ++verseSearchSeq;
+      sbGet("bible_verses?text_ta=ilike." + encodeURIComponent("%" + q + "%") + "&select=verse,text_ta,chapter_id&limit=40")
+      .then(function(vs){
+        if (!vs || !vs.length){ if (seq === verseSearchSeq) done([]); return; }
+        var ids = [];
+        vs.forEach(function(v){ if (ids.indexOf(v.chapter_id) < 0) ids.push(v.chapter_id); });
+        sbGet("bible_chapters?id=in.(" + ids.join(",") + ")&select=id,book_id,chapter").then(function(chs){
+          if (seq !== verseSearchSeq) return;
+          var byId = {};
+          (chs || []).forEach(function(c){ byId[c.id] = c; });
+          var hits = [];
+          vs.forEach(function(v){
+            var c = byId[v.chapter_id];
+            if (c && c.book_id >= 1 && c.book_id <= 66)
+              hits.push({ book: c.book_id - 1, chapter: c.chapter, n: v.verse, text: v.text_ta });
+          });
+          hits.sort(function(a, b){ return (a.book - b.book) || (a.chapter - b.chapter) || (a.n - b.n); });
+          done(hits);
+        }).catch(function(){ if (seq === verseSearchSeq) done(null); });
+      }).catch(function(){ if (seq === verseSearchSeq) done(null); });
+    }
+    function renderVerseHits(zone, hits, q){
+      if (!hits || hits.length === 0){
+        zone.innerHTML = '<div class="notice blue"><span>"' + esc(q) + '" க்குப் பொருந்தும் வசனங்கள் இல்லை.</span></div>';
+        return;
+      }
+      var html = '<div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">தேடல் முடிவுகள் (' + hits.length + ')</h3>';
+      hits.forEach(function(h, i){
+        html += '<button type="button" class="verse-row" data-hit="' + i + '" style="width:100%;background:none;border:none;text-align:left;font:inherit;padding:11px 8px"><span class="verse-num">' + h.n + '</span><span class="verse-text"><strong style="color:var(--navy)">' +
+          esc(BOOKS[h.book].ta) + " " + h.chapter + ":" + h.n + '</strong><br />' + esc(h.text) + '</span></button>';
+      });
+      html += "</div>";
+      zone.innerHTML = html;
+      zone.querySelectorAll("[data-hit]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var h = hits[parseInt(btn.getAttribute("data-hit"), 10)];
+          if (h) openChapter(h.book, h.chapter);
+        });
+      });
+    }
     function renderBooks(){
       var q = ($("book-search").value || "").trim().toLowerCase();
       var grid = $("book-grid"); grid.innerHTML = "";
@@ -1344,6 +1408,25 @@
       zone.appendChild(card);
     }
 
+    /* ---------- Reading timer state ----------
+       Single timer instance. The countdown is ALWAYS derived from
+       `endAt` (a wall-clock timestamp), never by decrementing a
+       counter, so browser throttling / backgrounding cannot drift it.
+       NOTE: this object was missing in the previous build — every
+       timer function threw a ReferenceError, and because init() calls
+       timerSelectDuration() before wiring the rest of the page, that
+       one failure also left the NT book tab, the prev/next chapter
+       buttons, the feedback form and the admin login button without
+       handlers, and sbLoadLive() never ran. */
+    var timer = {
+      durationMin: 10,
+      remaining: 600,        /* seconds left (float while running) */
+      running: false,
+      endAt: 0,              /* ms timestamp when the countdown ends */
+      lastActivity: Date.now(),
+      tickId: null,
+      wakeLock: null
+    };
     function timerFmt(sec){
       sec = Math.max(0, Math.ceil(sec));
       return pad2(Math.floor(sec / 60)) + ":" + pad2(sec % 60);
@@ -1382,6 +1465,7 @@
       timerRender();
     }
     function timerStart(){
+      if (timer.running) return; /* never allow two timers at once */
       if (timer.remaining <= 0) timer.remaining = timer.durationMin * 60;
       timer.running = true;
       timer.endAt = Date.now() + timer.remaining * 1000;
@@ -2089,25 +2173,53 @@
     /* ================= VISION ================= */
     var VISION_ICONS = {
       vision:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
-      mission:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
-      beliefs:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>',
-      ministry:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-      pastor:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-      history:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg>'
+      mission:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
     };
+    /* 2026 Vision poster content (approved). The poster lists five
+       goals; its numbering skips an item, so the goals are shown as a
+       clean list with the numbers emphasised — no ordinal numbers, no
+       gap, and no invented extra goal. */
+    var VISION_GOALS_HEADING = "2026 ஆம் ஆண்டு இலக்குகள்";
+    var VISION_GOALS = [
+      { n:"50", label:"புதிய குடும்பங்கள்" },
+      { n:"50", label:"பேர் ஞானஸ்நானம்" },
+      { n:"25", label:"பிரார்த்திப்புக் குழுக்கள்" },
+      { n:"25", label:"ஞாயிறு பள்ளிகள்" },
+      { n:"2",  label:"வீட்டு சபை ஆரம்பிக்க" }
+    ];
+    var VISION_CLOSING = "சபை எல்லாவற்றிலும் வளர்ச்சி அடைய, ஜெபியுங்கள்! ஒத்துழையுங்கள்!";
+    var VISION_DEFAULT_TEXT = VISION_GOALS_HEADING + "\n50 புதிய குடும்பங்கள்\n50 பேர் ஞானஸ்நானம்\n25 பிரார்த்திப்புக் குழுக்கள்\n25 ஞாயிறு பள்ளிகள்\n2 வீட்டு சபை ஆரம்பிக்க\n" + VISION_CLOSING;
+    var MISSION_TEXT = "குடும்பங்களை இணைத்து, ஜெபம், ஆராதனை மற்றும் ஊழியத்தின் மூலம் சபையை வளர்த்தல்.";
     function renderVision(){
       var zone = $("vision-list"); zone.innerHTML = "";
-      VISION_SECTIONS.forEach(function(s){
-        var text = (Store.vision[s.key] || "").trim();
-        var card = document.createElement("div");
-        card.className = "card vision-sec";
-        card.innerHTML = '<div class="vs-head"><span class="vs-icon">' + VISION_ICONS[s.key] + '</span>' +
-          '<div><h3 style="margin:0">' + esc(s.ta) + '</h3></div></div>' +
-          (text
-            ? '<div style="white-space:pre-wrap;line-height:1.75">' + esc(text) + '</div>'
-            : '<div class="placeholder-note">உள்ளடக்கம் விரைவில் சேர்க்கப்படும்.</div>');
-        zone.appendChild(card);
-      });
+      /* A. எங்கள் தரிசனம் — 2026 goals */
+      var visionText = (Store.vision.vision || "").trim();
+      var cardA = document.createElement("div");
+      cardA.className = "card vision-sec";
+      var headA = '<div class="vs-head"><span class="vs-icon">' + VISION_ICONS.vision + '</span>' +
+        '<div><h3 style="margin:0">எங்கள் தரிசனம்</h3></div></div>';
+      if (visionText && visionText !== VISION_DEFAULT_TEXT){
+        /* Admin replaced the vision text in the dashboard — show it. */
+        cardA.innerHTML = headA + '<div style="white-space:pre-wrap;line-height:1.75">' + esc(visionText) + '</div>';
+      } else {
+        var goalsHtml = VISION_GOALS.map(function(g){
+          return '<div class="goal-row"><span class="goal-num">' + esc(g.n) + '</span><span class="goal-label">' + esc(g.label) + '</span></div>';
+        }).join("");
+        cardA.innerHTML = headA +
+          '<h4 class="vision-sub">' + esc(VISION_GOALS_HEADING) + '</h4>' +
+          '<div class="goal-list">' + goalsHtml + '</div>' +
+          '<p class="vision-closing">' + esc(VISION_CLOSING) + '</p>';
+      }
+      zone.appendChild(cardA);
+      /* B. எங்கள் பணி */
+      var mission = (Store.vision.mission || "").trim() || MISSION_TEXT;
+      var cardB = document.createElement("div");
+      cardB.className = "card vision-sec";
+      cardB.innerHTML = '<div class="vs-head"><span class="vs-icon">' + VISION_ICONS.mission + '</span>' +
+        '<div><h3 style="margin:0">எங்கள் பணி</h3></div></div>' +
+        '<div style="white-space:pre-wrap;line-height:1.75">' + esc(mission) + '</div>';
+      zone.appendChild(cardB);
+      /* C. ஆராதனைகளைக் காணுங்கள் — the static YouTube card in the view. */
     }
     function renderVisionEditor(){
       var zone = $("vision-editor"); zone.innerHTML = "";
@@ -2345,33 +2457,36 @@
         bibleState.fontScale = Math.min(1.5, +(bibleState.fontScale + 0.08).toFixed(2));
         document.documentElement.style.setProperty("--verse-size", bibleState.fontScale + "rem");
       });
+      var verseSearchDebounce = null;
       $("verse-search").addEventListener("input", function(){
-        var q = this.value.trim().toLowerCase();
+        var q = this.value.trim();
         var zone = $("verse-search-results");
+        if (verseSearchDebounce) clearTimeout(verseSearchDebounce);
         if (q.length < 2){ zone.innerHTML = ""; return; }
-        var hits = [];
-        Object.keys(Store.bible).forEach(function(k){
-          var parts = k.split(":");
-          Store.bible[k].forEach(function(v){
-            if (v.text.toLowerCase().indexOf(q) >= 0)
-              hits.push({ book: parseInt(parts[0], 10), chapter: parseInt(parts[1], 10), n: v.n, text: v.text });
+        zone.innerHTML = '<div class="notice blue"><span>தேடுகிறது…</span></div>';
+        verseSearchDebounce = setTimeout(function(){
+          if (!SUPABASE_CONFIGURED){
+            /* Offline fallback: search only the chapters already loaded. */
+            var localHits = [];
+            Object.keys(Store.bible).forEach(function(k){
+              var parts = k.split(":");
+              Store.bible[k].forEach(function(v){
+                if (v.text.toLowerCase().indexOf(q.toLowerCase()) >= 0)
+                  localHits.push({ book: parseInt(parts[0], 10), chapter: parseInt(parts[1], 10), n: v.n, text: v.text });
+              });
+            });
+            renderVerseHits(zone, localHits, q);
+            return;
+          }
+          /* Live search across the whole Bible (both testaments). */
+          sbSearchVerses(q, function(hits){
+            if (hits === null){
+              zone.innerHTML = '<div class="notice red"><span>தேட முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</span></div>';
+              return;
+            }
+            renderVerseHits(zone, hits, q);
           });
-        });
-        if (Object.keys(Store.bible).length === 0){
-          zone.innerHTML = '<div class="notice blue"><span>வசனங்கள் இன்னும் கிடைக்கவில்லை.</span></div>';
-          return;
-        }
-        if (hits.length === 0){
-          zone.innerHTML = '<div class="notice blue"><span>"' + esc(this.value.trim()) + '" க்குப் பொருந்தும் வசனங்கள் இல்லை.</span></div>';
-          return;
-        }
-        var html = '<div class="card" style="padding:14px 16px"><h3 style="margin-bottom:8px">தேடல் முடிவுகள் (' + hits.length + ')</h3>';
-        hits.slice(0, 30).forEach(function(h){
-          html += '<div class="verse-row"><span class="verse-num">' + h.n + '</span><span class="verse-text"><strong style="color:var(--navy)">' +
-            esc(BOOKS[h.book].ta) + " " + h.chapter + ":" + h.n + '</strong><br />' + esc(h.text) + '</span></div>';
-        });
-        html += "</div>";
-        zone.innerHTML = html;
+        }, 350);
       });
       /* Timer */
       document.querySelectorAll(".dur-chip").forEach(function(c){
@@ -2476,8 +2591,20 @@
       $("admin-password").addEventListener("keydown", function(e){
         if (e.key === "Enter"){ e.preventDefault(); $("btn-admin-login").click(); }
       });
+      $("admin-email").addEventListener("keydown", function(e){
+        if (e.key === "Enter"){ e.preventDefault(); $("btn-admin-login").click(); }
+      });
       $("btn-admin-logout").addEventListener("click", function(){
+        /* End the real Supabase Auth session first (best effort), then
+           clear the local admin state either way. */
+        var token = sbAccessToken;
         adminAuthed = false; sbAccessToken = null; sbAdminUser = null;
+        if (token){
+          fetch(SUPABASE_URL + "/auth/v1/logout", {
+            method: "POST",
+            headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + token }
+          }).catch(function(){});
+        }
         $("admin-panel").style.display = "none";
         $("admin-login").style.display = "";
         $("admin-password").value = "";
