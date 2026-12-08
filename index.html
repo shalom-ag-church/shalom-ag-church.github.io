@@ -294,6 +294,16 @@
       .goal-label{font-size:1rem;font-weight:600;color:var(--ink);line-height:1.5}
       .vision-closing{margin:15px 0 0;font-weight:700;color:var(--navy);line-height:1.7;text-align:center}
 
+      /* ---------- Events / announcements ---------- */
+      .ev-item{display:flex;gap:14px;align-items:flex-start}
+      .ev-when{flex:0 0 104px;text-align:center;background:var(--sky);border-radius:12px;padding:10px 6px}
+      .ev-day{font-weight:800;color:var(--navy);font-size:.98rem;line-height:1.35}
+      .ev-time{font-size:.84rem;color:var(--blue-dark);font-weight:700;margin-top:3px;line-height:1.4}
+      .ev-body{flex:1;min-width:0}
+      .ev-title{font-weight:700;color:var(--navy);line-height:1.5;font-size:1.02rem}
+      .ev-details{color:var(--muted);font-size:.92rem;margin-top:3px;line-height:1.65;white-space:pre-wrap}
+      .ev-date{display:inline-block;font-weight:800;color:var(--blue-dark);background:var(--sky);border-radius:8px;padding:2px 10px;font-size:.85rem;margin-bottom:6px}
+
       /* ---------- Admin ---------- */
       .admin-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
       .admin-tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;color:var(--muted);box-shadow:var(--shadow-sm)}
@@ -374,15 +384,6 @@
 
         <div class="section-label">சேவைகள்</div>
         <div class="feature-grid">
-          <button class="feature-card" data-nav="offering">
-            <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
-            <span class="f-body">
-              <span class="f-title" style="display:block">காணிக்கை</span>
-              <span class="f-desc" style="display:block">உங்கள் காணிக்கையைச் செலுத்துங்கள்.</span>
-            </span>
-            <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
-          </button>
-
           <button class="feature-card" data-nav="bible">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v7"/><path d="M9.5 8.5h5"/></svg></span>
             <span class="f-body">
@@ -410,11 +411,29 @@
             <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
 
+          <button class="feature-card" data-nav="offering">
+            <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
+            <span class="f-body">
+              <span class="f-title" style="display:block">காணிக்கை</span>
+              <span class="f-desc" style="display:block">உங்கள் காணிக்கையைச் செலுத்துங்கள்.</span>
+            </span>
+            <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+
           <button class="feature-card" data-nav="feedback">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg></span>
             <span class="f-body">
               <span class="f-title" style="display:block">உங்கள் கருத்துகள்</span>
               <span class="f-desc" style="display:block">உங்கள் கருத்துகளைப் பகிருங்கள்.</span>
+            </span>
+            <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+
+          <button class="feature-card" data-nav="events">
+            <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg></span>
+            <span class="f-body">
+              <span class="f-title" style="display:block">சபை நிகழ்ச்சிகள்</span>
+              <span class="f-desc" style="display:block">ஆராதனைகள், கூட்டங்கள் &amp; சிறப்பு செய்திகள்.</span>
             </span>
             <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
@@ -583,6 +602,15 @@
         </div>
       </section>
 
+      <!-- ================= EVENTS ================= -->
+      <section class="view" id="view-events">
+        <div class="view-head">
+          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <div><h2 class="view-title">சபை நிகழ்ச்சிகள்</h2></div>
+        </div>
+        <div id="events-zone"></div>
+      </section>
+
       <!-- ================= FEEDBACK ================= -->
       <section class="view" id="view-feedback">
         <div class="view-head">
@@ -680,6 +708,7 @@
             <button data-atab="quiz">வினாடி வினா</button>
             <button data-atab="vision">தரிசன உள்ளடக்கம்</button>
             <button data-atab="feedback">கருத்துகள்</button>
+            <button data-atab="events">நிகழ்ச்சிகள்</button>
             <button data-atab="offering">காணிக்கை</button>
             <button data-atab="bible">வேதாகமம்</button>
             <button data-atab="activity">செயல்பாடு</button>
@@ -759,6 +788,38 @@
             <div class="card">
               <h3>பெறப்பட்ட கருத்துகள்</h3>
               <div id="admin-feedback-list"><p class="muted small">இன்னும் கருத்துகள் இல்லை.</p></div>
+            </div>
+          </div>
+
+          <div class="atab" id="atab-events" style="display:none">
+            <div class="card">
+              <h3 id="ann-form-title">நிகழ்ச்சிகள் &amp; அறிவிப்புகள் — புதிதாகச் சேர்க்கவும்</h3>
+              <label class="field"><span class="flabel">வகை</span>
+                <select class="input" id="an-kind">
+                  <option value="service">ஆராதனை</option>
+                  <option value="meeting">கூட்டம்</option>
+                  <option value="news">சிறப்பு செய்தி</option>
+                </select>
+              </label>
+              <label class="field"><span class="flabel">தலைப்பு</span><input class="input" id="an-title" type="text" maxlength="160" placeholder="தலைப்பை எழுதவும்" /></label>
+              <label class="field"><span class="flabel">விவரங்கள் <span class="fhint">(விருப்பம்)</span></span><textarea class="input" id="an-details" style="min-height:4.2rem" maxlength="600"></textarea></label>
+              <label class="field"><span class="flabel">நாள் <span class="fhint">(ஆராதனை / கூட்டத்திற்கு — எ.கா. ஞாயிறு)</span></span><input class="input" id="an-day" type="text" maxlength="40" /></label>
+              <label class="field"><span class="flabel">நேரம் <span class="fhint">(ஆராதனை / கூட்டத்திற்கு)</span></span><input class="input" id="an-time" type="text" maxlength="40" placeholder="நேரத்தை எழுதவும்" /></label>
+              <label class="field"><span class="flabel">தேதி <span class="fhint">(சிறப்பு செய்திக்கு)</span></span><input class="input" id="an-date" type="date" /></label>
+              <label class="field"><span class="flabel">வரிசை எண்</span><input class="input" id="an-sort" type="number" value="0" /></label>
+              <label class="field" style="display:flex;align-items:center;gap:10px">
+                <input type="checkbox" id="an-active" checked style="width:20px;height:20px;accent-color:var(--blue)" />
+                <span class="flabel" style="margin:0">வெளியிடவும் (செயலில்)</span>
+              </label>
+              <div class="ferr" id="err-an" style="margin-bottom:10px"></div>
+              <div class="btn-row">
+                <button class="btn primary" id="btn-an-save" type="button">சேமிக்கவும்</button>
+                <button class="btn ghost" id="btn-an-cancel" type="button" style="display:none">ரத்து செய்யவும்</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>சேமிக்கப்பட்ட நிகழ்ச்சிகள் &amp; அறிவிப்புகள்</h3>
+              <div id="admin-ann-list"><p class="muted small">இன்னும் இல்லை.</p></div>
             </div>
           </div>
 
@@ -888,6 +949,7 @@
       feedback: [],         /* {id, name, phone, category, message, at, reviewed} */
       offering: { upiId:"", payee:"SHALOM AG CHURCH" },
       activity: [],         /* {text, at} */
+      announcements: [],    /* {kind, title, details, day, date, time, sort, active} — church_content 'announcements' row (JSON) */
       _qid: 1, _fid: 1
     };
     VISION_SECTIONS.forEach(function(s){ Store.vision[s.key] = ""; });
@@ -995,6 +1057,13 @@
         });
         renderVision();
       }).catch(function(){});
+      /* Announcements (சபை நிகழ்ச்சிகள்): ONE church_content row with
+         section_key='announcements' whose body_ta is a JSON array of
+         items. Public read, same pattern as the Vision content above. */
+      sbGet("church_content?section_key=eq.announcements&select=body_ta").then(function(rows){
+        Store.announcements = parseAnnouncements(rows && rows[0] ? rows[0].body_ta : "");
+        if (currentView === "events") renderEvents();
+      }).catch(function(){});
       /* Reading progress + bookmarks (own device key) */
       var key = encodeURIComponent(getUserKey());
       sbGet("reading_progress?user_key=eq." + key + "&is_bookmark=eq.false&select=*&order=updated_at.desc").then(function(rows){
@@ -1086,6 +1155,76 @@
       }).catch(function(){});
     }
 
+    /* ---------- Announcements (சபை நிகழ்ச்சிகள்) ----------
+       Stored in the existing church_content table as one row with
+       section_key='announcements'; body_ta holds a JSON array of items:
+       {kind:'service'|'meeting'|'news', title, details, day, date,
+        time, sort, active}. The public page renders ACTIVE items only,
+       ordered by sort then entry order. No items are invented — the
+       admin adds the real services, meetings and news. */
+    function parseAnnouncements(text){
+      try {
+        var arr = JSON.parse(text || "");
+        if (!Array.isArray(arr)) return [];
+        return arr.filter(function(x){ return x && typeof x === "object"; }).map(function(x){
+          var s = parseInt(x.sort, 10);
+          return {
+            kind: (x.kind === "meeting" || x.kind === "news") ? x.kind : "service",
+            title: String(x.title || ""), details: String(x.details || ""),
+            day: String(x.day || ""), date: String(x.date || ""), time: String(x.time || ""),
+            sort: isNaN(s) ? 0 : s,
+            active: x.active !== false
+          };
+        });
+      } catch(e){ return []; }
+    }
+    function fmtEventDate(iso){
+      var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return "";
+      return m[3] + "." + m[2] + "." + m[1]; /* dd.mm.yyyy */
+    }
+    function renderEvents(){
+      var zone = $("events-zone");
+      if (!zone) return;
+      var items = Store.announcements
+        .map(function(x, i){ return { x:x, i:i }; })
+        .filter(function(w){ return w.x.active; })
+        .sort(function(a, b){ return (a.x.sort - b.x.sort) || (a.i - b.i); })
+        .map(function(w){ return w.x; });
+      var weekly = items.filter(function(x){ return x.kind === "service" || x.kind === "meeting"; });
+      var news = items.filter(function(x){ return x.kind === "news"; });
+      if (!items.length){
+        zone.innerHTML = '<div class="card"><div class="empty-state">' +
+          '<div class="es-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg></div>' +
+          '<p>தற்போது அறிவிப்புகள் இல்லை. விரைவில் புதுப்பிக்கப்படும்.</p></div></div>';
+        return;
+      }
+      var html = "";
+      if (weekly.length){
+        html += '<div class="section-label" style="margin-top:4px">வாராந்திர ஆராதனைகள் &amp; கூட்டங்கள்</div>';
+        weekly.forEach(function(x){
+          html += '<div class="card" style="padding:16px 18px"><div class="ev-item">' +
+            '<div class="ev-when"><div class="ev-day">' + esc(x.day || "—") + '</div>' +
+            (x.time ? '<div class="ev-time">' + esc(x.time) + '</div>' : '') + '</div>' +
+            '<div class="ev-body"><div class="ev-title">' + esc(x.title) + '</div>' +
+            (x.details ? '<div class="ev-details">' + esc(x.details) + '</div>' : '') +
+            '</div></div></div>';
+        });
+      }
+      if (news.length){
+        html += '<div class="section-label">சிறப்பு அறிவிப்புகள்</div>';
+        news.forEach(function(x){
+          var d = fmtEventDate(x.date);
+          html += '<div class="card" style="padding:16px 18px"><div class="ev-body">' +
+            (d ? '<span class="ev-date">' + esc(d) + '</span>' : '') +
+            '<div class="ev-title">' + esc(x.title) + '</div>' +
+            (x.details ? '<div class="ev-details">' + esc(x.details) + '</div>' : '') +
+            '</div></div>';
+        });
+      }
+      zone.innerHTML = html;
+    }
+
     function logActivity(text){
       Store.activity.unshift({ text:text, at:new Date() });
       renderActivity();
@@ -1130,7 +1269,7 @@
     }
 
     /* ---------- Router ---------- */
-    var VIEWS = ["home","offering","bible","quiz","vision","feedback","admin"];
+    var VIEWS = ["home","offering","bible","quiz","vision","events","feedback","admin"];
     var currentView = "home";
     function showView(name){
       if (VIEWS.indexOf(name) < 0) name = "home";
@@ -1144,6 +1283,7 @@
       window.scrollTo({ top:0, behavior:"auto" });
       if (name === "quiz") renderQuizHome();
       if (name === "vision") renderVision();
+      if (name === "events") renderEvents();
       if (name === "admin") renderAdminStats();
       if (name === "bible") renderResume();
     }
@@ -2412,15 +2552,89 @@
       document.querySelectorAll(".admin-tabs [data-atab]").forEach(function(b){
         b.classList.toggle("on", b.getAttribute("data-atab") === name);
       });
-      ["overview","quiz","vision","feedback","offering","bible","activity"].forEach(function(t){
+      ["overview","quiz","vision","feedback","events","offering","bible","activity"].forEach(function(t){
         $("atab-" + t).style.display = t === name ? "" : "none";
       });
       if (name === "quiz"){ renderAdminQuizList(); }
       if (name === "vision"){ renderVisionEditor(); }
       if (name === "feedback"){ renderAdminFeedback(); }
+      if (name === "events"){ renderAdminAnnouncements(); }
       if (name === "bible"){ renderAdminBibleStatus(); }
       if (name === "activity"){ renderActivity(); }
       if (name === "overview"){ renderAdminStats(); }
+    }
+
+    /* ================= ADMIN: ANNOUNCEMENTS MANAGER =================
+       Reads and writes the SAME church_content row the public page
+       reads (section_key='announcements', body_ta = JSON array), using
+       the authenticated upsert pattern already used for Vision saves.
+       The list shows ALL items, including inactive ones. */
+    var annEditing = -1;
+    var ANN_KIND_TA = { service:"ஆராதனை", meeting:"கூட்டம்", news:"சிறப்பு செய்தி" };
+    function sbSaveAnnouncements(){
+      if (!sbAccessToken) return;
+      var body = JSON.stringify(Store.announcements);
+      sbInsert("church_content", { section_key:"announcements", body_ta: body, updated_at: new Date().toISOString() },
+        { upsert:true, query:"?on_conflict=section_key" }).catch(function(){
+        fetch(SUPABASE_URL + "/rest/v1/church_content?section_key=eq.announcements", {
+          method: "PATCH", headers: sbHeaders({ "Prefer": "return=minimal" }),
+          body: JSON.stringify({ body_ta: body, updated_at: new Date().toISOString() })
+        }).catch(function(){});
+      });
+    }
+    function renderAdminAnnouncements(){
+      var zone = $("admin-ann-list");
+      if (!zone) return;
+      if (!Store.announcements.length){
+        zone.innerHTML = '<p class="muted small">இன்னும் நிகழ்ச்சிகள் / அறிவிப்புகள் இல்லை.</p>'; return;
+      }
+      var sorted = Store.announcements.map(function(x, i){ return { x:x, i:i }; })
+        .sort(function(a, b){ return (a.x.sort - b.x.sort) || (a.i - b.i); });
+      zone.innerHTML = "";
+      sorted.forEach(function(w){
+        var x = w.x;
+        var meta = [ANN_KIND_TA[x.kind] || x.kind];
+        if (x.day) meta.push(x.day);
+        if (x.time) meta.push(x.time);
+        var d = fmtEventDate(x.date); if (d) meta.push(d);
+        var item = document.createElement("div"); item.className = "list-item";
+        item.innerHTML = '<div class="li-head"><div style="flex:1;min-width:0">' +
+          '<strong style="color:var(--navy)">' + esc(x.title || "(தலைப்பு இல்லை)") + '</strong> ' +
+          '<span class="pill blue">' + esc(meta.join(" • ")) + '</span> ' +
+          (x.active ? '<span class="pill green">செயலில்</span>' : '<span class="pill grey">மறைக்கப்பட்டது</span>') +
+          (x.details ? '<div class="small muted" style="margin-top:4px;white-space:pre-wrap">' + esc(x.details) + '</div>' : '') +
+          '</div></div>';
+        var row = document.createElement("div"); row.className = "btn-row"; row.style.marginTop = "9px";
+        var edit = document.createElement("button"); edit.className = "mini-btn"; edit.type = "button"; edit.textContent = "திருத்தவும்";
+        edit.addEventListener("click", function(){ fillAnnForm(w.i); });
+        var del = document.createElement("button"); del.className = "mini-btn danger"; del.type = "button"; del.textContent = "நீக்கவும்";
+        del.addEventListener("click", function(){
+          Store.announcements.splice(w.i, 1);
+          if (annEditing === w.i) resetAnnForm();
+          sbSaveAnnouncements(); renderAdminAnnouncements();
+          toast("நீக்கப்பட்டது");
+        });
+        row.appendChild(edit); row.appendChild(del); item.appendChild(row);
+        zone.appendChild(item);
+      });
+    }
+    function fillAnnForm(i){
+      var x = Store.announcements[i]; if (!x) return;
+      annEditing = i;
+      $("an-kind").value = x.kind; $("an-title").value = x.title; $("an-details").value = x.details;
+      $("an-day").value = x.day; $("an-time").value = x.time; $("an-date").value = x.date;
+      $("an-sort").value = x.sort; $("an-active").checked = !!x.active;
+      $("ann-form-title").textContent = "நிகழ்ச்சிகள் & அறிவிப்புகள் — திருத்தவும்";
+      $("btn-an-cancel").style.display = "";
+      window.scrollTo({ top:0 });
+    }
+    function resetAnnForm(){
+      annEditing = -1;
+      ["an-title","an-details","an-day","an-time","an-date"].forEach(function(id){ $(id).value = ""; });
+      $("an-kind").value = "service"; $("an-sort").value = "0"; $("an-active").checked = true;
+      $("ann-form-title").textContent = "நிகழ்ச்சிகள் & அறிவிப்புகள் — புதிதாகச் சேர்க்கவும்";
+      $("btn-an-cancel").style.display = "none";
+      var err = $("err-an"); err.classList.remove("show"); err.textContent = "";
     }
 
     /* ================= WIRING ================= */
@@ -2709,10 +2923,34 @@
         renderOffering();
         toast("நீக்கப்பட்டது");
       });
+      /* Admin: announcements save / cancel */
+      $("btn-an-save").addEventListener("click", function(){
+        var item = {
+          kind: $("an-kind").value,
+          title: $("an-title").value.trim(),
+          details: $("an-details").value.trim(),
+          day: $("an-day").value.trim(),
+          date: $("an-date").value || "",
+          time: $("an-time").value.trim(),
+          sort: parseInt($("an-sort").value, 10) || 0,
+          active: $("an-active").checked
+        };
+        var err = $("err-an");
+        if (!item.title){ err.textContent = "தலைப்பை உள்ளிடவும்."; err.classList.add("show"); return; }
+        err.classList.remove("show"); err.textContent = "";
+        if (annEditing >= 0 && Store.announcements[annEditing]) Store.announcements[annEditing] = item;
+        else Store.announcements.push(item);
+        sbSaveAnnouncements();
+        resetAnnForm(); renderAdminAnnouncements();
+        logActivity("அறிவிப்பு சேமிக்கப்பட்டது: " + item.title);
+        toast("சேமிக்கப்பட்டது");
+      });
+      $("btn-an-cancel").addEventListener("click", resetAnnForm);
       /* Initial renders + LIVE Supabase load */
       sbLoadLive();
       renderOffering();
       renderVision();
+      renderEvents();
       renderAdminFeedback();
       renderActivity();
     }
