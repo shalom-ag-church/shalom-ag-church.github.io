@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#0a2351" />
+    <meta name="theme-color" content="#0a2540" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -16,17 +16,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@600;700&display=swap" rel="stylesheet" />
     <style>
       :root{
-        --navy:#0a2351;
-        --navy-2:#0e2f6b;
-        --blue:#1e50c8;
-        --blue-dark:#17409f;
-        --sky:#e9f1fd;
-        --sky-2:#d8e6fb;
-        --ink:#16233c;
-        --muted:#5b6b84;
-        --faint:#8494ad;
-        --line:#e2e8f2;
-        --bg:#f6f8fc;
+        --navy:#0a2540;
+        --navy-2:#123a63;
+        --navy-deep:#061a30;
+        --blue:#2f7fd0;
+        --blue-dark:#144fa3;
+        --sky:#e8f2fc;
+        --sky-2:#cfe2f5;
+        --mist:#f2f7fd;
+        --ink:#16283d;
+        --muted:#5d7186;
+        --faint:#8496ab;
+        --line:#e3ecf5;
+        --bg:#f2f7fd;
         --card:#ffffff;
         --green:#177245;
         --green-bg:#e7f5ee;
@@ -34,11 +36,12 @@
         --amber-bg:#fdf3dd;
         --red:#b3261e;
         --red-bg:#fdecea;
-        --gold:#b8912f;
-        --radius:16px;
-        --shadow:0 1px 2px rgba(10,35,81,.05),0 10px 30px rgba(10,35,81,.06);
-        --shadow-sm:0 1px 2px rgba(10,35,81,.06),0 4px 14px rgba(10,35,81,.05);
-        --verse-size:1.06rem;
+        --gold:#c9a227;
+        --gold-soft:#f6ecd2;
+        --radius:20px;
+        --shadow:0 10px 30px rgba(10,37,64,.08),0 2px 6px rgba(10,37,64,.05);
+        --shadow-sm:0 4px 14px rgba(10,37,64,.06),0 1px 3px rgba(10,37,64,.05);
+        --verse-size:1.12rem;
       }
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
@@ -55,80 +58,113 @@
       .serif{font-family:"Noto Serif Tamil","Noto Sans Tamil",serif}
 
       /* ---------- App frame ---------- */
-      .app{max-width:1120px;margin:0 auto;padding:0 16px 132px}
-      @media(min-width:760px){.app{padding:0 24px 72px}}
-
-      header.topbar{
-        position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
-        backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
-      }
-      .topbar-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-      @media(min-width:760px){.topbar-in{padding:12px 24px}}
-      .brand{display:flex;align-items:center;gap:12px;min-width:0}
-      .brand-mark{
-        width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:var(--navy);
-        display:flex;align-items:center;justify-content:center;color:#fff;
-      }
-      .brand-name{font-weight:800;letter-spacing:.4px;color:var(--navy);font-size:1.02rem;line-height:1.15;white-space:nowrap}
-      .brand-sub{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .topbar-date{margin-left:auto;text-align:right;font-size:.8rem;color:var(--muted);line-height:1.35;display:none}
-      @media(min-width:560px){.topbar-date{display:block}}
-      .topbar-date strong{color:var(--navy);display:block;font-size:.86rem}
+      .app{max-width:1120px;margin:0 auto;padding:0 16px 148px}
+      @media(min-width:760px){.app{padding:0 24px 148px}}
 
       /* ---------- Views ---------- */
-      .view{display:none;animation:fadeIn .22s ease}
+      .view{display:none;animation:fadeIn .3s ease}
       .view.active{display:block}
-      @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-      @media (prefers-reduced-motion: reduce){.view{animation:none}html{scroll-behavior:auto}}
+      @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+      @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+      .rise{animation:rise .55s cubic-bezier(.22,.9,.32,1) both}
+      .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}
+      .d4{animation-delay:.3s}.d5{animation-delay:.38s}.d6{animation-delay:.46s}
+      .d7{animation-delay:.54s}.d8{animation-delay:.62s}
+      @media (prefers-reduced-motion: reduce){.view{animation:none}.rise{animation:none}html{scroll-behavior:auto}}
 
-      .view-head{display:flex;align-items:center;gap:12px;margin:22px 0 16px}
+      /* ---------- Navy page header (inner pages) ---------- */
+      .page-hero{
+        margin:18px 0 18px;border-radius:var(--radius);color:#fff;position:relative;overflow:hidden;
+        background:linear-gradient(160deg,#0d2f52 0%,var(--navy) 55%,var(--navy-deep) 100%);
+        padding:18px 20px 20px;box-shadow:0 14px 30px rgba(10,37,64,.18);
+      }
+      .page-hero::before{
+        content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+        background:radial-gradient(circle,rgba(47,127,208,.35),transparent 65%);
+        top:-130px;right:-80px;pointer-events:none;
+      }
+      .page-hero .back-btn{position:relative;z-index:1}
+      .page-hero .view-title{color:#fff;position:relative;z-index:1;margin-top:13px}
+      .page-hero .view-sub{color:#bcd4ee;position:relative;z-index:1}
       .back-btn{
         display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy);
         border-radius:999px;padding:8px 16px 8px 12px;font-weight:600;font-size:.92rem;box-shadow:var(--shadow-sm);
       }
       .back-btn:active{transform:scale(.98)}
-      .view-title{font-size:1.35rem;font-weight:800}
-      .view-sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+      .back-btn.on-navy{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:none}
+      .view-title{font-size:1.4rem;font-weight:800}
+      .view-sub{color:var(--muted);font-size:.95rem;margin-top:3px}
 
-      /* ---------- Hero ---------- */
+      /* ---------- Hero (home) ---------- */
       .hero{
-        margin-top:20px;background:var(--navy);border-radius:20px;color:#fff;
-        padding:30px 22px 28px;position:relative;overflow:hidden;text-align:center;
-      }
-      .hero::after{
-        content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
-        border:44px solid rgba(255,255,255,.05);
+        margin-top:18px;border-radius:var(--radius);color:#fff;position:relative;overflow:hidden;
+        background:linear-gradient(160deg,#0d2f52 0%,var(--navy) 55%,var(--navy-deep) 100%);
+        padding:28px 22px 62px;box-shadow:0 18px 38px rgba(10,37,64,.22);
       }
       .hero::before{
-        content:"";position:absolute;right:60px;bottom:-110px;width:190px;height:190px;border-radius:50%;
-        border:36px solid rgba(120,170,255,.08);
+        content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+        background:radial-gradient(circle,rgba(47,127,208,.35),transparent 65%);
+        top:-150px;right:-110px;pointer-events:none;
       }
-      .hero-kicker{font-size:.92rem;font-weight:600;letter-spacing:.6px;color:#a9c6ff;position:relative;z-index:1}
-      .hero-rule{width:44px;height:3px;border-radius:99px;background:var(--gold);margin:14px auto 0;position:relative;z-index:1}
-      .hero h1{color:#fff;font-size:1.55rem;font-weight:700;margin:14px 0 8px;position:relative;z-index:1;line-height:1.45}
-      .hero p{margin:0 auto;color:#d7e4fb;max-width:44ch;position:relative;z-index:1;font-size:.96rem;line-height:1.7}
+      .hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;display:block;pointer-events:none}
+      .hero-inner{position:relative;z-index:1}
+      .date-line{font-size:.88rem;font-weight:600;letter-spacing:.02em;color:#a9c8e8;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+      .date-line::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px;flex:0 0 22px}
+      .church-name{font-size:1.55rem;font-weight:800;letter-spacing:.05em;margin:0;line-height:1.25;color:#fff}
+      .church-sub{margin:3px 0 0;font-size:.95rem;font-weight:500;color:#cfe2f5}
+      .hero-heading{margin:24px 0 6px;font-size:1.65rem;font-weight:700;line-height:1.4;color:#fff}
+      .hero-desc{margin:0;font-size:1rem;color:#bcd4ee;line-height:1.6}
+
+      /* ---------- Daily verse card (overlaps hero) ---------- */
+      .dv-card{
+        margin-top:-42px;background:#fff;border-radius:var(--radius);position:relative;z-index:2;
+        box-shadow:0 16px 36px rgba(10,37,64,.16),0 3px 8px rgba(10,37,64,.06);
+        padding:20px 20px 16px;border:1px solid var(--line);
+      }
+      .dv-card::after{
+        content:"\201D";position:absolute;top:2px;right:16px;font-size:64px;font-weight:800;
+        color:var(--sky);line-height:1;font-family:Georgia,serif;pointer-events:none;
+      }
+      .dv-label{
+        display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--navy);
+        background:var(--gold-soft);padding:5px 11px;border-radius:999px;margin:0 0 12px;
+      }
+      .dv-text{margin:0;font-size:1.16rem;font-weight:600;line-height:1.75;color:var(--navy)}
+      .dv-ref{margin:10px 0 0;text-align:right;font-size:.95rem;font-weight:700;color:var(--blue-dark)}
 
       /* ---------- Feature cards ---------- */
-      .section-label{margin:26px 2px 12px;font-size:.82rem;font-weight:700;letter-spacing:1.2px;color:var(--faint);text-transform:uppercase}
-      .feature-grid{display:grid;grid-template-columns:1fr;gap:14px}
-      @media(min-width:640px){.feature-grid{grid-template-columns:1fr 1fr}}
+      .section-label{margin:26px 2px 12px;font-size:1.05rem;font-weight:700;color:var(--navy)}
+      .section-title{margin:26px 2px 14px;font-size:1.15rem;font-weight:700;color:var(--navy)}
+      .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
       @media(min-width:980px){.feature-grid{grid-template-columns:1fr 1fr 1fr}}
+      @media(max-width:360px){.feature-grid{gap:11px}}
       .feature-card{
-        background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
-        padding:18px;text-align:left;width:100%;display:flex;gap:15px;align-items:center;color:var(--ink);
-        transition:box-shadow .18s ease,border-color .18s ease;
+        background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+        padding:18px 16px 16px;text-align:left;width:100%;display:flex;flex-direction:column;gap:11px;
+        align-items:flex-start;color:var(--ink);min-height:150px;
+        transition:transform .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent;
       }
-      .feature-card:hover{box-shadow:var(--shadow);border-color:var(--sky-2)}
-      .feature-card:active{transform:scale(.995)}
+      @media(max-width:360px){.feature-card{padding:15px 13px 14px;min-height:142px}}
+      .feature-card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(10,37,64,.13)}
+      .feature-card:active{transform:scale(.97)}
+      @media (prefers-reduced-motion: reduce){.feature-card{transition:none}}
       .f-icon{
-        width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--sky);color:var(--blue);
+        width:52px;height:52px;flex:0 0 52px;border-radius:16px;color:#fff;
+        background:linear-gradient(145deg,#3d8edd,#144fa3);box-shadow:0 9px 18px rgba(20,79,163,.32);
         display:flex;align-items:center;justify-content:center;
       }
+      .feature-grid .feature-card:nth-child(2) .f-icon{background:linear-gradient(145deg,#9d6ef5,#6d28c9);box-shadow:0 9px 18px rgba(109,40,201,.3)}
+      .feature-grid .feature-card:nth-child(3) .f-icon{background:linear-gradient(145deg,#2cb5a5,#0d7a70);box-shadow:0 9px 18px rgba(13,122,112,.3)}
+      .feature-grid .feature-card:nth-child(4) .f-icon{background:linear-gradient(145deg,#f2bc42,#cf8a0e);box-shadow:0 9px 18px rgba(207,138,14,.34)}
+      .feature-grid .feature-card:nth-child(5) .f-icon{background:linear-gradient(145deg,#f26d8d,#d6336c);box-shadow:0 9px 18px rgba(214,51,108,.28)}
+      .feature-grid .feature-card:nth-child(6) .f-icon{background:linear-gradient(145deg,#4dc26d,#1d9e4b);box-shadow:0 9px 18px rgba(29,158,75,.3)}
+      .f-icon.teal{background:linear-gradient(145deg,#2cb5a5,#0d7a70);box-shadow:0 9px 18px rgba(13,122,112,.3)}
+      .f-icon.gold{background:linear-gradient(145deg,#f2bc42,#cf8a0e);box-shadow:0 9px 18px rgba(207,138,14,.34)}
+      .f-icon.rose{background:linear-gradient(145deg,#f26d8d,#d6336c);box-shadow:0 9px 18px rgba(214,51,108,.28)}
       .f-body{flex:1;min-width:0}
-      .f-title{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45}
-      .f-en{font-size:.72rem;font-weight:600;letter-spacing:1.1px;color:var(--faint);text-transform:uppercase;margin-bottom:3px}
-      .f-desc{color:var(--muted);font-size:.92rem;margin-top:3px;line-height:1.6}
-      .f-arrow{color:var(--faint);align-self:center;flex:0 0 auto}
+      .f-title{font-size:1.03rem;font-weight:700;color:var(--navy);line-height:1.45}
+      .f-desc{color:var(--muted);font-size:.87rem;margin-top:3px;line-height:1.55}
+      .f-arrow{display:none}
       .f-badge{display:inline-block;margin-top:8px;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber)}
       .f-badge.ok{background:var(--green-bg);color:var(--green)}
       .f-badge.info{background:var(--sky);color:var(--blue-dark)}
@@ -154,9 +190,9 @@
         padding:11px 20px;font-weight:700;font-size:.96rem;text-decoration:none;transition:background .15s ease,transform .1s ease;
       }
       .btn:active{transform:scale(.98)}
-      .btn.primary{background:var(--blue);color:#fff}
-      .btn.primary:hover{background:var(--blue-dark)}
-      .btn.navy{background:var(--navy);color:#fff}
+      .btn.primary{background:linear-gradient(145deg,#2f7fd0,#144fa3);color:#fff;box-shadow:0 8px 18px rgba(20,79,163,.25)}
+      .btn.primary:hover{background:linear-gradient(145deg,#3589dd,#17409f)}
+      .btn.navy{background:linear-gradient(160deg,#0d2f52,var(--navy-deep));color:#fff}
       .btn.ghost{background:#fff;border-color:var(--line);color:var(--navy)}
       .btn.ghost:hover{border-color:var(--sky-2);background:var(--sky)}
       .btn.block{width:100%}
@@ -201,6 +237,26 @@
       .info-row .v{font-weight:600;color:var(--ink);word-break:break-word}
       .info-row .v a{font-weight:700}
 
+      /* ---------- Church information (home) ---------- */
+      .church-info{background:var(--mist);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:26px;box-shadow:var(--shadow-sm)}
+      .church-info h2{margin:0 0 2px;font-size:1.05rem;font-weight:800;letter-spacing:.04em;color:var(--navy)}
+      .church-info .ci-sub{margin:0 0 8px;font-size:.9rem;color:var(--muted)}
+      .ci-row{
+        display:flex;align-items:center;gap:13px;padding:11px 0;border-top:1px solid var(--line);
+        font-size:.98rem;font-weight:500;color:var(--ink);text-decoration:none;min-height:3.4rem;
+      }
+      .ci-rows .ci-row:first-child{border-top:none;padding-top:4px}
+      a.ci-row{color:var(--navy);font-weight:600}
+      a.ci-row:active{opacity:.65}
+      .ci-icon{
+        width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#fff;border:1px solid var(--line);
+        display:flex;align-items:center;justify-content:center;color:var(--navy);
+      }
+      .ci-icon.pin{background:#fdeeee;border-color:#f5d3d3}
+      .ci-icon.person{background:var(--sky);border-color:#cfdff2}
+      .ci-icon.phone{background:linear-gradient(145deg,#35c163,#1da851);border-color:#1da851;color:#fff;box-shadow:0 5px 12px rgba(29,168,81,.3)}
+      .ci-row .chev{margin-left:auto;color:#9db6cf;flex:0 0 auto}
+
       /* ---------- Bible ---------- */
       .seg{display:flex;background:#eef2f9;border-radius:12px;padding:4px;gap:4px}
       .seg button{flex:1;border:none;background:transparent;border-radius:9px;font-weight:700;color:var(--muted);padding:9px 6px;font-size:.92rem}
@@ -226,17 +282,34 @@
       }
       .chapter-btn:hover{border-color:var(--sky-2);background:var(--sky)}
       .chapter-btn.imported{background:var(--sky);border-color:var(--sky-2);color:var(--blue-dark)}
-      .timer-card{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px;margin-bottom:16px}
+      .timer-card{
+        background:linear-gradient(160deg,#0d2f52 0%,var(--navy) 55%,var(--navy-deep) 100%);
+        color:#fff;border-radius:var(--radius);padding:22px 20px;margin-bottom:16px;
+        box-shadow:0 16px 34px rgba(10,37,64,.2);position:relative;overflow:hidden;
+      }
+      .timer-card::before{
+        content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+        background:radial-gradient(circle,rgba(47,127,208,.32),transparent 65%);
+        top:-120px;right:-70px;pointer-events:none;
+      }
+      .timer-card>*{position:relative;z-index:1}
       .timer-card h3{color:#fff}
       .timer-display{font-size:2.6rem;font-weight:800;letter-spacing:2px;text-align:center;margin:8px 0 2px;font-variant-numeric:tabular-nums}
       .timer-status{text-align:center;color:#a9c6ff;font-size:.88rem;min-height:1.3em}
       .dur-chips{display:flex;gap:8px;justify-content:center;margin:12px 0 14px;flex-wrap:wrap}
       .dur-chip{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;min-height:2.75rem}
-      .dur-chip.on{background:#fff;color:var(--navy);border-color:#fff}
+      .dur-chip.on{background:linear-gradient(135deg,#e9c95c,var(--gold));color:#2c2103;border-color:var(--gold);box-shadow:0 4px 14px rgba(201,162,39,.35)}
       .timer-btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
       .timer-btns .btn{min-width:104px}
       .btn.light{background:#fff;color:var(--navy)}
       .btn.outline-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+      .reader-sticky{
+        position:sticky;top:10px;z-index:30;display:flex;align-items:center;gap:12px;
+        background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);
+        padding:10px 12px;margin-bottom:14px;
+      }
+      .reader-sticky #reader-title{font-size:1.3rem;margin:0;line-height:1.3}
+      .reader-sticky #reader-sub{margin:1px 0 0;color:var(--muted);font-size:.85rem}
       .reader-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
       .tool-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-weight:700;color:var(--navy);box-shadow:var(--shadow-sm);font-size:.9rem}
       .verse-list{display:flex;flex-direction:column}
@@ -244,7 +317,7 @@
       .verse-row:hover{background:#f8fafd}
       .verse-row + .verse-row{border-top:1px solid #eef2f8}
       .verse-num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--sky);color:var(--blue-dark);font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
-      .verse-text{flex:1;font-size:var(--verse-size);line-height:1.85;color:var(--ink)}
+      .verse-text{flex:1;font-size:var(--verse-size);line-height:1.95;color:var(--ink)}
       .verse-bm{flex:0 0 auto;border:none;background:transparent;color:#c3cfe0;padding:6px;border-radius:8px;min-height:2.4rem;min-width:2.4rem}
       .verse-bm.on{color:var(--blue)}
       .reader-nav{display:flex;gap:10px;margin-top:18px}
@@ -260,22 +333,30 @@
       details.faq .faq-body{padding:0 16px 15px;color:var(--muted);font-size:.92rem}
 
       /* ---------- Quiz ---------- */
-      .quiz-progress{height:9px;background:#e8eef7;border-radius:99px;overflow:hidden;margin:12px 0 4px}
-      .quiz-progress > div{height:100%;background:var(--blue);border-radius:99px;transition:width .25s ease}
-      .quiz-q{font-size:1.14rem;font-weight:700;color:var(--navy);line-height:1.6;margin:10px 0 16px}
+      .quiz-progress{height:10px;background:#e8eef7;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+      .quiz-progress > div{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-dark));border-radius:99px;transition:width .3s ease}
+      .quiz-q{font-size:1.18rem;font-weight:700;color:var(--navy);line-height:1.65;margin:12px 0 18px}
       .opt-btn{
         display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
-        border-radius:13px;padding:14px 15px;margin-bottom:10px;font-size:1rem;color:var(--ink);line-height:1.5;
+        border-radius:16px;padding:16px;margin-bottom:11px;font-size:1.02rem;color:var(--ink);line-height:1.55;
+        transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent;
       }
-      .opt-btn .opt-letter{flex:0 0 30px;height:30px;border-radius:9px;background:var(--sky);color:var(--blue-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.88rem}
-      .opt-btn.sel{border-color:var(--blue);background:#f4f8ff}
-      .opt-btn.sel .opt-letter{background:var(--blue);color:#fff}
+      .opt-btn:active{transform:scale(.99)}
+      .opt-btn .opt-letter{flex:0 0 32px;height:32px;border-radius:10px;background:var(--sky);color:var(--blue-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+      .opt-btn.sel{border-color:var(--blue);background:#f4f9ff;box-shadow:0 8px 20px rgba(20,79,163,.14)}
+      .opt-btn.sel .opt-letter{background:linear-gradient(145deg,#2f7fd0,#144fa3);color:#fff}
       .opt-btn.correct{border-color:var(--green);background:var(--green-bg)}
       .opt-btn.correct .opt-letter{background:var(--green);color:#fff}
       .opt-btn.wrong{border-color:var(--red);background:var(--red-bg)}
       .opt-btn.wrong .opt-letter{background:var(--red);color:#fff}
       .score-ring{text-align:center;padding:8px 0 4px}
-      .score-big{font-size:3rem;font-weight:800;color:var(--navy);line-height:1}
+      .score-big{
+        font-size:2.7rem;font-weight:800;color:var(--navy);line-height:1;
+        width:164px;height:164px;margin:12px auto 6px;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;gap:7px;
+        background:radial-gradient(circle at 50% 38%,#ffffff 0%,var(--mist) 78%);
+        border:6px solid var(--sky-2);box-shadow:0 14px 30px rgba(10,37,64,.12),inset 0 0 0 3px #fff;
+      }
       .review-item{border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:11px;background:#fff}
       .review-item .rq{font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.55}
       .review-item .ra{font-size:.92rem;margin:3px 0}
@@ -284,19 +365,20 @@
       /* ---------- Vision ---------- */
       .vision-sec{margin-bottom:14px}
       .vision-sec .vs-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-      .vision-sec .vs-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center}
+      .vision-sec .vs-icon{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:linear-gradient(145deg,#2cb5a5,#0d7a70);color:#fff;box-shadow:0 8px 16px rgba(13,122,112,.28);display:flex;align-items:center;justify-content:center}
+      #vision-list .vision-sec:nth-child(2) .vs-icon{background:linear-gradient(145deg,#3d8edd,#144fa3);box-shadow:0 8px 16px rgba(20,79,163,.28)}
       .vision-sec h3{font-size:1.08rem}
       .vision-sub{font-size:1.04rem;font-weight:700;color:var(--navy);margin:4px 0 6px;line-height:1.4}
       .goal-list{display:flex;flex-direction:column}
       .goal-row{display:flex;align-items:center;gap:15px;padding:10px 2px;border-bottom:1px solid var(--line)}
       .goal-row:last-child{border-bottom:none}
-      .goal-num{font-size:1.75rem;font-weight:800;color:var(--blue);min-width:54px;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
+      .goal-num{font-size:1.75rem;font-weight:800;color:var(--blue-dark);min-width:54px;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
       .goal-label{font-size:1rem;font-weight:600;color:var(--ink);line-height:1.5}
       .vision-closing{margin:15px 0 0;font-weight:700;color:var(--navy);line-height:1.7;text-align:center}
 
       /* ---------- Events / announcements ---------- */
       .ev-item{display:flex;gap:14px;align-items:flex-start}
-      .ev-when{flex:0 0 104px;text-align:center;background:var(--sky);border-radius:12px;padding:10px 6px}
+      .ev-when{flex:0 0 104px;text-align:center;background:linear-gradient(160deg,#e8f2fc,#d7e9fa);border-radius:14px;padding:10px 6px}
       .ev-day{font-weight:800;color:var(--navy);font-size:.98rem;line-height:1.35}
       .ev-time{font-size:.84rem;color:var(--blue-dark);font-weight:700;margin-top:3px;line-height:1.4}
       .ev-body{flex:1;min-width:0}
@@ -307,10 +389,10 @@
       /* ---------- Admin ---------- */
       .admin-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
       .admin-tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;color:var(--muted);box-shadow:var(--shadow-sm)}
-      .admin-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+      .admin-tabs button.on{background:linear-gradient(160deg,#0d2f52,var(--navy-deep));color:#fff;border-color:var(--navy)}
       .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
       @media(min-width:700px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
-      .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;box-shadow:var(--shadow-sm)}
+      .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-sm)}
       .stat .sv{font-size:1.55rem;font-weight:800;color:var(--navy);line-height:1.1}
       .stat .sl{font-size:.8rem;color:var(--muted);font-weight:600;margin-top:2px}
       .list-item{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;background:#fff}
@@ -329,16 +411,53 @@
 
       /* ---------- Bottom nav ---------- */
       nav.tabbar{
-        position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
-        padding-bottom:env(safe-area-inset-bottom);
+        position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);
+        backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(10,37,64,.07);
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
-      .tabbar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+      body.in-admin nav.tabbar{display:none}
+      .tabbar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px 2px}
       .tab{
         border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;
-        padding:9px 2px 8px;color:var(--faint);font-size:.68rem;font-weight:700;min-height:3.6rem;justify-content:center;
+        padding:7px 2px 6px;color:#7d93ab;font-size:.72rem;font-weight:700;min-height:3.7rem;justify-content:center;
+        border-radius:14px;-webkit-tap-highlight-color:transparent;transition:color .15s ease,transform .12s ease;
       }
-      .tab.on{color:var(--blue)}
-      @media(min-width:760px){nav.tabbar{display:none}}
+      .tab:active{transform:scale(.94)}
+      .tab .nav-dot{width:5px;height:5px;border-radius:50%;background:transparent}
+      .tab.on{color:var(--navy)}
+      .tab.on .nav-dot{background:var(--gold)}
+      @media (prefers-reduced-motion: reduce){.tab{transition:none}}
+
+      /* ---------- More sheet ---------- */
+      .sheet-backdrop{
+        position:fixed;inset:0;background:rgba(6,26,48,.45);z-index:65;
+        opacity:0;pointer-events:none;transition:opacity .25s ease;
+      }
+      .sheet-backdrop.open{opacity:1;pointer-events:auto}
+      .sheet{
+        position:fixed;left:50%;bottom:0;z-index:70;width:min(560px,100%);
+        transform:translate(-50%,105%);pointer-events:none;
+        background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -18px 44px rgba(10,37,64,.28);
+        padding:12px 20px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transition:transform .3s cubic-bezier(.22,.9,.32,1);max-height:86dvh;overflow-y:auto;
+      }
+      .sheet.open{transform:translate(-50%,0);pointer-events:auto}
+      .sheet-handle{width:44px;height:5px;border-radius:99px;background:var(--line);margin:2px auto 14px}
+      .sheet h3{font-size:1.15rem;margin-bottom:12px}
+      .sheet-link{
+        display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--mist);
+        border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:10px;color:var(--ink);
+        -webkit-tap-highlight-color:transparent;
+      }
+      .sheet-link:active{transform:scale(.99)}
+      .sheet-link .f-icon{width:44px;height:44px;flex:0 0 44px;border-radius:13px}
+      .sheet-link .sl-title{font-weight:700;color:var(--navy);font-size:1rem;display:block;line-height:1.4}
+      .sheet-link .sl-desc{color:var(--muted);font-size:.85rem;display:block;margin-top:1px}
+      .sheet-info{border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+      .sheet-info .si-row{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:.92rem;color:var(--ink);text-decoration:none;font-weight:500;line-height:1.45}
+      .sheet-info .si-row svg{flex:0 0 auto;color:var(--blue-dark)}
+      a.si-row{font-weight:600;color:var(--navy)}
+      @media (prefers-reduced-motion: reduce){.sheet,.sheet-backdrop{transition:none}}
 
       footer.site{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.85rem}
       footer.site .frow{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
@@ -347,31 +466,15 @@
 
       /* ---------- Toast ---------- */
       #toast{
-        position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:100;
+        position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);z-index:100;
         background:var(--navy);color:#fff;border-radius:12px;padding:13px 18px;font-weight:600;font-size:.93rem;
-        box-shadow:0 12px 34px rgba(10,35,81,.35);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+        box-shadow:0 12px 34px rgba(10,37,64,.35);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
         max-width:min(92vw,480px);text-align:center;
       }
-      @media(min-width:760px){#toast{bottom:34px}}
       #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     </style>
   </head>
   <body>
-    <header class="topbar">
-      <div class="topbar-in">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M7 7h10"/><path d="M5 22c2-1.5 4.5-2 7-2s5 .5 7 2"/><path d="M5 22V10c2-1.2 4.5-1.7 7-1.2 2.5-.5 5 0 7 1.2v12"/></svg>
-          </div>
-          <div style="min-width:0">
-            <div class="brand-name">SHALOM AG CHURCH</div>
-            <div class="brand-sub">டிஜிட்டல் ஊழியப் போர்ட்டல்</div>
-          </div>
-        </div>
-        <div class="topbar-date"><strong id="hdr-date-ta">—</strong><span id="hdr-date-en">—</span></div>
-      </div>
-    </header>
-
     <!-- ================= ADMIN INVITE SETUP (shown only with #admin-invite=) ================= -->
     <div id="invite-screen" style="display:none;max-width:560px;margin:0 auto;padding:28px 16px 60px">
       <div class="card center" style="padding:28px 22px">
@@ -386,15 +489,25 @@
       <!-- ================= HOME ================= -->
       <main class="view active" id="view-home">
         <section class="hero">
-          <div class="hero-kicker">டிஜிட்டல் ஊழியப் போர்ட்டல்</div>
-          <div class="hero-rule" aria-hidden="true"></div>
-          <h1>அன்புடன் வரவேற்கிறோம்</h1>
-          <p>ஜெபம், ஆராதனை மற்றும் ஐக்கியத்தில் இணைவோம்.</p>
+          <div class="hero-inner">
+            <p class="date-line rise d1" id="hero-date">—</p>
+            <div class="church-name rise d1">SHALOM AG CHURCH</div>
+            <p class="church-sub rise d1">டிஜிட்டல் ஊழியப் போர்ட்டல்</p>
+            <h1 class="hero-heading rise d2">அன்புடன் வரவேற்கிறோம்</h1>
+            <p class="hero-desc rise d2">ஜெபம், ஆராதனை மற்றும் ஐக்கியத்தில் இணைவோம்.</p>
+          </div>
+          <svg class="hero-wave" viewBox="0 0 430 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C90,6 190,2 268,14 C336,24 392,34 430,26 L430,46 L0,46 Z" fill="#ffffff" opacity="0.14"/><path d="M0,38 C110,16 230,10 320,22 C366,28 404,34 430,32 L430,46 L0,46 Z" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.55"/></svg>
         </section>
 
-        <div class="section-label">சேவைகள்</div>
+        <section class="dv-card rise d3" id="verse-card" style="display:none" aria-label="இன்றைய வசனம்">
+          <p class="dv-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> இன்றைய வசனம்</p>
+          <p class="dv-text" id="verse-text"></p>
+          <p class="dv-ref" id="verse-ref"></p>
+        </section>
+
+        <h2 class="section-title rise d4">ஊழியங்கள்</h2>
         <div class="feature-grid">
-          <button class="feature-card" data-nav="bible">
+          <button class="feature-card rise d4" data-nav="bible">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v7"/><path d="M9.5 8.5h5"/></svg></span>
             <span class="f-body">
               <span class="f-title" style="display:block">தமிழ் பரிசுத்த வேதாகமம்</span>
@@ -403,7 +516,7 @@
             <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
 
-          <button class="feature-card" data-nav="quiz">
+          <button class="feature-card rise d5" data-nav="quiz">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
             <span class="f-body">
               <span class="f-title" style="display:block">வேதாகம வினாடி வினா</span>
@@ -412,7 +525,7 @@
             <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
 
-          <button class="feature-card" data-nav="vision">
+          <button class="feature-card rise d5" data-nav="vision">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
             <span class="f-body">
               <span class="f-title" style="display:block">சபையின் தரிசனம்</span>
@@ -421,7 +534,7 @@
             <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
 
-          <button class="feature-card" data-nav="offering">
+          <button class="feature-card rise d6" data-nav="offering">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
             <span class="f-body">
               <span class="f-title" style="display:block">காணிக்கை</span>
@@ -430,7 +543,7 @@
             <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
 
-          <button class="feature-card" data-nav="feedback">
+          <button class="feature-card rise d6" data-nav="feedback">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg></span>
             <span class="f-body">
               <span class="f-title" style="display:block">உங்கள் கருத்துகள்</span>
@@ -439,7 +552,7 @@
             <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
 
-          <button class="feature-card" data-nav="events">
+          <button class="feature-card rise d7" data-nav="events">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg></span>
             <span class="f-body">
               <span class="f-title" style="display:block">சபை நிகழ்ச்சிகள்</span>
@@ -450,17 +563,35 @@
 
         </div>
 
-        <div class="card" style="margin-top:22px">
-          <h3>சபைத் தகவல் • Church Information</h3>
-          <div class="info-list">
-            <div class="info-row"><span class="k">சபை</span><span class="v">SHALOM AG CHURCH</span></div>
-            <div class="info-row"><span class="k">முகவரி</span><span class="v">Packiyanathan Vilai, Church Street,<br />Thoothukudi – 628002</span></div>
-            <div class="info-row"><span class="k">பாஸ்டர்</span><span class="v">Rev. L. Rajaram</span></div>
-            <div class="info-row"><span class="k">தொடர்பு</span><span class="v"><a href="tel:+919486471092">+91 9486471092</a></span></div>
-            <div class="info-row"><span class="k">மின்னஞ்சல்</span><span class="v"><a href="mailto:Revrajaramag@email.com">Revrajaramag@email.com</a></span></div>
-            <div class="info-row"><span class="k">YouTube</span><span class="v"><a href="https://youtube.com/@shalomagchurch5814" target="_blank" rel="noopener">@shalomagchurch5814</a></span></div>
+        <section class="church-info rise d7" aria-label="சபை தகவல்">
+          <h2>SHALOM AG CHURCH</h2>
+          <p class="ci-sub">சபை தகவல்</p>
+          <div class="ci-rows">
+            <div class="ci-row">
+              <span class="ci-icon pin"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7.2-5.6-7.2-11.1a7.2 7.2 0 1 1 14.4 0C19.2 16.4 12 22 12 22z" fill="#e03131"/><circle cx="12" cy="10.7" r="2.9" fill="#ffffff"/></svg></span>
+              <span>Packiyanathan Vilai, Church Street,<br />Thoothukudi – 628002</span>
+            </div>
+            <div class="ci-row">
+              <span class="ci-icon person"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span>
+              <span>Pastor Rev. L. Rajaram</span>
+            </div>
+            <a class="ci-row" href="tel:+919486471092">
+              <span class="ci-icon phone"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+              <span>+91 9486471092</span>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+            <a class="ci-row" href="mailto:Revrajaramag@email.com">
+              <span class="ci-icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 6.2 2.4 5.1A2.2 2.2 0 0 1 4 4.5h16a2.2 2.2 0 0 1 1.6.6l-1.2 1.1L12 12.4z" fill="#ea4335"/><path d="M2.4 5.1v13.4A1.5 1.5 0 0 0 3.9 20h1.2a1.5 1.5 0 0 0 1.5-1.5V9.8z" fill="#4285f4"/><path d="M21.6 5.1v13.4A1.5 1.5 0 0 1 20.1 20h-1.2a1.5 1.5 0 0 1-1.5-1.5V9.8z" fill="#fbbc04"/><path d="M6.6 15.2 12 19l5.4-3.8v3.3a1.5 1.5 0 0 1-1.5 1.5H8.1a1.5 1.5 0 0 1-1.5-1.5z" fill="#eef1f4"/><path d="M2.4 18.5v-4.6l4.2 3v1.6A1.5 1.5 0 0 1 5.1 20H3.9a1.5 1.5 0 0 1-1.5-1.5z" fill="#4285f4" opacity="0.55"/><path d="M21.6 18.5v-4.6l-4.2 3v1.6a1.5 1.5 0 0 0 1.5 1.5h1.2a1.5 1.5 0 0 0 1.5-1.5z" fill="#34a853"/></svg></span>
+              <span>Revrajaramag@email.com</span>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+            <a class="ci-row" href="https://youtube.com/@shalomagchurch5814" target="_blank" rel="noopener">
+              <span class="ci-icon"><svg width="27" height="27" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="5" width="20.8" height="14" rx="4" fill="#ff0000"/><path d="M10.2 9.1v5.8c0 .5.6.9 1 .6l4.9-2.9c.4-.3.4-.9 0-1.1l-4.9-2.9c-.4-.3-1 .1-1 .5z" fill="#ffffff"/></svg></span>
+              <span>YouTube · @shalomagchurch5814</span>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
           </div>
-        </div>
+        </section>
 
         <footer class="site">
           <div class="frow" style="justify-content:center;gap:8px 22px">
@@ -472,9 +603,9 @@
 
       <!-- ================= OFFERING ================= -->
       <section class="view" id="view-offering">
-        <div class="view-head">
-          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
-          <div><h2 class="view-title">காணிக்கை</h2></div>
+        <div class="page-hero">
+          <button class="back-btn on-navy" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <h2 class="view-title">காணிக்கை</h2>
         </div>
 
         <div class="card">
@@ -512,9 +643,10 @@
 
       <!-- ================= BIBLE ================= -->
       <section class="view" id="view-bible">
-        <div class="view-head">
-          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
-          <div><h2 class="view-title">தமிழ் பரிசுத்த வேதாகமம்</h2><div class="view-sub">66 புத்தகங்கள்</div></div>
+        <div class="page-hero">
+          <button class="back-btn on-navy" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <h2 class="view-title">தமிழ் பரிசுத்த வேதாகமம்</h2>
+          <div class="view-sub">66 புத்தகங்கள்</div>
         </div>
 
         <!-- Reading timer -->
@@ -568,9 +700,13 @@
         </div>
 
         <div id="bible-panel-reader" style="display:none">
-          <button class="back-btn" id="btn-back-chapters" style="margin-bottom:14px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> அதிகாரங்கள்</button>
-          <h3 id="reader-title" class="serif" style="font-size:1.45rem;margin-bottom:2px"></h3>
-          <p class="muted small" id="reader-sub" style="margin:0 0 12px"></p>
+          <div class="reader-sticky">
+            <button class="back-btn" id="btn-back-chapters"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> அதிகாரங்கள்</button>
+            <div style="min-width:0">
+              <h3 id="reader-title" class="serif"></h3>
+              <p id="reader-sub"></p>
+            </div>
+          </div>
           <div class="reader-toolbar">
             <span class="pill blue">எழுத்து அளவு</span>
             <button class="tool-btn" id="font-minus" aria-label="எழுத்தைச் சிறிதாக்கு">A−</button>
@@ -591,18 +727,19 @@
 
       <!-- ================= QUIZ ================= -->
       <section class="view" id="view-quiz">
-        <div class="view-head">
-          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
-          <div><h2 class="view-title">வேதாகம வினாடி வினா</h2><div class="view-sub"><span id="quiz-date-line">—</span></div></div>
+        <div class="page-hero">
+          <button class="back-btn on-navy" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <h2 class="view-title">வேதாகம வினாடி வினா</h2>
+          <div class="view-sub"><span id="quiz-date-line">—</span></div>
         </div>
         <div id="quiz-zone"></div>
       </section>
 
       <!-- ================= VISION ================= -->
       <section class="view" id="view-vision">
-        <div class="view-head">
-          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
-          <div><h2 class="view-title">சபையின் தரிசனம்</h2></div>
+        <div class="page-hero">
+          <button class="back-btn on-navy" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <h2 class="view-title">சபையின் தரிசனம்</h2>
         </div>
         <div id="vision-list"></div>
         <div class="card center">
@@ -614,18 +751,18 @@
 
       <!-- ================= EVENTS ================= -->
       <section class="view" id="view-events">
-        <div class="view-head">
-          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
-          <div><h2 class="view-title">சபை நிகழ்ச்சிகள்</h2></div>
+        <div class="page-hero">
+          <button class="back-btn on-navy" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <h2 class="view-title">சபை நிகழ்ச்சிகள்</h2>
         </div>
         <div id="events-zone"></div>
       </section>
 
       <!-- ================= FEEDBACK ================= -->
       <section class="view" id="view-feedback">
-        <div class="view-head">
-          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
-          <div><h2 class="view-title">உங்கள் கருத்துகள்</h2></div>
+        <div class="page-hero">
+          <button class="back-btn on-navy" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <h2 class="view-title">உங்கள் கருத்துகள்</h2>
         </div>
 
         <div id="feedback-success" style="display:none">
@@ -683,9 +820,9 @@
 
       <!-- ================= ADMIN ================= -->
       <section class="view" id="view-admin">
-        <div class="view-head">
-          <button class="back-btn" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
-          <div><h2 class="view-title">நிர்வாகப் பகுதி</h2></div>
+        <div class="page-hero">
+          <button class="back-btn on-navy" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <h2 class="view-title">நிர்வாகப் பகுதி</h2>
         </div>
 
         <div id="admin-login">
@@ -866,14 +1003,41 @@
 
     </div>
 
-    <!-- Bottom tab bar (mobile) -->
+    <!-- More sheet (opened from the மேலும் bottom-nav tab) -->
+    <div class="sheet-backdrop" id="more-backdrop"></div>
+    <div class="sheet" id="more-sheet" role="dialog" aria-label="மேலும்">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h3>மேலும்</h3>
+      <button class="sheet-link" data-nav="vision" type="button">
+        <span class="f-icon teal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span><span class="sl-title">சபையின் தரிசனம்</span><span class="sl-desc">எங்கள் நோக்கம் மற்றும் ஊழியம்.</span></span>
+      </button>
+      <button class="sheet-link" data-nav="offering" type="button">
+        <span class="f-icon gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
+        <span><span class="sl-title">காணிக்கை</span><span class="sl-desc">உங்கள் காணிக்கையைச் செலுத்துங்கள்.</span></span>
+      </button>
+      <button class="sheet-link" data-nav="feedback" type="button">
+        <span class="f-icon rose"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg></span>
+        <span><span class="sl-title">உங்கள் கருத்துகள்</span><span class="sl-desc">உங்கள் கருத்துகளைப் பகிருங்கள்.</span></span>
+      </button>
+      <div class="sheet-info">
+        <div class="si-row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7.2-5.6-7.2-11.1a7.2 7.2 0 1 1 14.4 0C19.2 16.4 12 22 12 22z"/><circle cx="12" cy="10.7" r="2.9"/></svg><span>Packiyanathan Vilai, Church Street, Thoothukudi – 628002</span></div>
+        <div class="si-row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg><span>Pastor Rev. L. Rajaram</span></div>
+        <a class="si-row" href="tel:+919486471092"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+91 9486471092</span></a>
+        <a class="si-row" href="mailto:Revrajaramag@email.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Revrajaramag@email.com</span></a>
+        <a class="si-row" href="https://youtube.com/@shalomagchurch5814" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="5" width="20.8" height="14" rx="4" fill="#ff0000"/><path d="M10.2 9.1v5.8c0 .5.6.9 1 .6l4.9-2.9c.4-.3.4-.9 0-1.1l-4.9-2.9c-.4-.3-1 .1-1 .5z" fill="#ffffff"/></svg><span>YouTube · @shalomagchurch5814</span></a>
+      </div>
+      <button class="btn ghost block" id="more-close" type="button" style="margin-top:14px">மூடவும்</button>
+    </div>
+
+    <!-- Bottom tab bar -->
     <nav class="tabbar" aria-label="முதன்மை வழிசெலுத்தல்">
       <div class="tabbar-in">
-        <button class="tab on" data-nav="home"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>முகப்பு</button>
-        <button class="tab" data-nav="bible"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>வேதாகமம்</button>
-        <button class="tab" data-nav="quiz"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>வினாடி வினா</button>
-        <button class="tab" data-nav="offering"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>காணிக்கை</button>
-        <button class="tab" data-nav="feedback"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>கருத்து</button>
+        <button class="tab on" data-nav="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 3.5l8.5 7V20a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 20z"/></svg><span>முகப்பு</span><span class="nav-dot"></span></button>
+        <button class="tab" data-nav="bible"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>வேதாகமம்</span><span class="nav-dot"></span></button>
+        <button class="tab" data-nav="quiz"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2A2.7 2.7 0 1 1 12 12.4V13"/><path d="M12 17h.01"/></svg><span>வினாடி வினா</span><span class="nav-dot"></span></button>
+        <button class="tab" data-nav="events"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>நிகழ்ச்சிகள்</span><span class="nav-dot"></span></button>
+        <button class="tab" data-more type="button" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><span>மேலும்</span><span class="nav-dot"></span></button>
       </div>
     </nav>
 
@@ -1314,6 +1478,10 @@
       document.querySelectorAll(".tab").forEach(function(t){
         t.classList.toggle("on", t.getAttribute("data-nav") === name);
       });
+      document.body.classList.toggle("in-admin", name === "admin");
+      var moreTab = document.querySelector(".tab[data-more]");
+      if (moreTab) moreTab.classList.toggle("on", ["vision","offering","feedback"].indexOf(name) >= 0);
+      if (typeof closeMoreSheet === "function") closeMoreSheet();
       window.scrollTo({ top:0, behavior:"auto" });
       if (name === "quiz") renderQuizHome();
       if (name === "vision") renderVision();
@@ -1329,9 +1497,9 @@
     /* ---------- Header dates + home badges ---------- */
     function renderDates(){
       var now = new Date();
-      $("hdr-date-ta").textContent = fmtDateTA(now);
-      $("hdr-date-en").textContent = fmtDateEN(now);
-      $("quiz-date-line").textContent = fmtDateTA(now);
+      var ta = fmtDateTA(now);
+      var hd = $("hero-date"); if (hd) hd.textContent = ta;
+      var qd = $("quiz-date-line"); if (qd) qd.textContent = ta;
     }
     </script>
 
@@ -2990,7 +3158,11 @@
         if (!link) return;
         toast("UPI செயலி திறக்கப்படுகிறது…");
         logActivity("காணிக்கை UPI கட்டணம் தொடங்கப்பட்டது");
-        window.location.href = link;
+        var upiAnchor = document.createElement("a");
+        upiAnchor.href = link;
+        document.body.appendChild(upiAnchor);
+        upiAnchor.click();
+        setTimeout(function(){ document.body.removeChild(upiAnchor); }, 400);
       });
       /* Feedback */
       $("feedback-form").addEventListener("submit", handleFeedbackSubmit);
@@ -3232,6 +3404,67 @@
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();
+    </script>
+
+    <script>
+    "use strict";
+    /* ================= DAILY VERSE (home) =================
+       The verse text is fetched live from the Supabase Bible tables
+       (bible_chapters -> bible_verses, the same join the reader uses)
+       — it is never hardcoded. The reference rotates by day of month
+       (1–31). If the fetch fails for any reason, the card simply
+       stays hidden — no placeholder verse is ever shown. */
+    var DAILY_VERSES = [
+      ["Psalms",23,1],["Psalms",121,2],["Isaiah",41,10],["Jeremiah",29,11],
+      ["Philippians",4,13],["John",3,16],["Proverbs",3,5],["Psalms",46,1],
+      ["Lamentations",3,23],["Joshua",1,9],["Romans",8,28],["Matthew",11,28],
+      ["Psalms",19,14],["Isaiah",40,31],["Deuteronomy",31,8],["Psalms",27,1],
+      ["John",14,27],["1 Corinthians",13,13],["Galatians",5,22],["Hebrews",13,5],
+      ["Psalms",37,4],["Proverbs",16,3],["Matthew",6,33],["John",15,5],
+      ["Romans",15,13],["Psalms",90,12],["Isaiah",43,2],["Micah",6,8],
+      ["Psalms",118,24],["Nehemiah",8,10],["2 Timothy",1,7]
+    ];
+    function loadDailyVerse(){
+      var card = document.getElementById("verse-card");
+      if (!card || !SUPABASE_CONFIGURED) return;
+      var ref = DAILY_VERSES[(new Date().getDate() - 1) % DAILY_VERSES.length];
+      var book = null;
+      for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].en === ref[0]){ book = BOOKS[i]; break; }
+      if (!book) return;
+      sbGet("bible_chapters?book_id=eq." + (book.idx + 1) + "&chapter=eq." + ref[1] + "&select=id").then(function(rows){
+        if (!rows || !rows[0]) throw new Error("chapter missing");
+        return sbGet("bible_verses?chapter_id=eq." + encodeURIComponent(rows[0].id) + "&verse=eq." + ref[2] + "&select=text_ta");
+      }).then(function(vs){
+        if (!vs || !vs[0] || !vs[0].text_ta) return;
+        document.getElementById("verse-text").textContent = vs[0].text_ta;
+        document.getElementById("verse-ref").textContent = book.ta + " " + ref[1] + ":" + ref[2];
+        card.style.display = "";
+      }).catch(function(){ /* stay hidden — no placeholder verse */ });
+    }
+
+    /* ================= MORE SHEET ================= */
+    function openMoreSheet(){
+      var s = document.getElementById("more-sheet"), b = document.getElementById("more-backdrop");
+      if (s) s.classList.add("open");
+      if (b) b.classList.add("open");
+    }
+    function closeMoreSheet(){
+      var s = document.getElementById("more-sheet"), b = document.getElementById("more-backdrop");
+      if (s) s.classList.remove("open");
+      if (b) b.classList.remove("open");
+    }
+    function initHomeExtras(){
+      loadDailyVerse();
+      var moreTab = document.querySelector(".tab[data-more]");
+      if (moreTab) moreTab.addEventListener("click", openMoreSheet);
+      var bd = document.getElementById("more-backdrop");
+      if (bd) bd.addEventListener("click", closeMoreSheet);
+      var cl = document.getElementById("more-close");
+      if (cl) cl.addEventListener("click", closeMoreSheet);
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMoreSheet(); });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initHomeExtras);
+    else initHomeExtras();
     </script>
   </body>
 </html>
