@@ -99,7 +99,7 @@
       .hero{
         margin-top:18px;border-radius:var(--radius);color:#fff;position:relative;overflow:hidden;
         background:linear-gradient(160deg,#0d2f52 0%,var(--navy) 55%,var(--navy-deep) 100%);
-        padding:28px 22px 62px;box-shadow:0 18px 38px rgba(10,37,64,.22);
+        padding:28px 22px 36px;box-shadow:0 18px 38px rgba(10,37,64,.22);
       }
       .hero::before{
         content:"";position:absolute;width:340px;height:340px;border-radius:50%;
@@ -115,22 +115,24 @@
       .hero-heading{margin:24px 0 6px;font-size:1.65rem;font-weight:700;line-height:1.4;color:#fff}
       .hero-desc{margin:0;font-size:1rem;color:#bcd4ee;line-height:1.6}
 
-      /* ---------- Daily verse card (overlaps hero) ---------- */
-      .dv-card{
-        margin-top:-42px;background:#fff;border-radius:var(--radius);position:relative;z-index:2;
-        box-shadow:0 16px 36px rgba(10,37,64,.16),0 3px 8px rgba(10,37,64,.06);
-        padding:20px 20px 16px;border:1px solid var(--line);
+      /* ---------- Daily verse page ---------- */
+      .dv-page-card{
+        background:#fff;border-radius:var(--radius);position:relative;overflow:hidden;
+        box-shadow:0 16px 36px rgba(10,37,64,.12),0 3px 8px rgba(10,37,64,.05);
+        padding:30px 24px 26px;border:1px solid var(--line);text-align:center;
       }
-      .dv-card::after{
-        content:"\201D";position:absolute;top:2px;right:16px;font-size:64px;font-weight:800;
+      .dv-page-card::after{
+        content:"\201D";position:absolute;top:0;right:18px;font-size:84px;font-weight:800;
         color:var(--sky);line-height:1;font-family:Georgia,serif;pointer-events:none;
       }
       .dv-label{
-        display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--navy);
-        background:var(--gold-soft);padding:5px 11px;border-radius:999px;margin:0 0 12px;
+        display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:#6d1229;
+        background:#f9e8ec;padding:6px 13px;border-radius:999px;margin:0 0 20px;position:relative;z-index:1;
       }
-      .dv-text{margin:0;font-size:1.16rem;font-weight:600;line-height:1.75;color:var(--navy)}
-      .dv-ref{margin:10px 0 0;text-align:right;font-size:.95rem;font-weight:700;color:var(--blue-dark)}
+      .dv-page-text{margin:0;font-size:1.42rem;font-weight:600;line-height:1.9;color:var(--navy);position:relative;z-index:1}
+      @media(max-width:480px){.dv-page-text{font-size:1.3rem}}
+      .dv-page-ref{margin:22px 0 0;font-size:1.02rem;font-weight:800;color:#8a1f3d;position:relative;z-index:1}
+      .dv-page-error{margin:0;font-size:1.05rem;font-weight:600;line-height:1.8;color:var(--muted);position:relative;z-index:1}
 
       /* ---------- Feature cards ---------- */
       .section-label{margin:26px 2px 12px;font-size:1.05rem;font-weight:700;color:var(--navy)}
@@ -153,11 +155,15 @@
         background:linear-gradient(145deg,#3d8edd,#144fa3);box-shadow:0 9px 18px rgba(20,79,163,.32);
         display:flex;align-items:center;justify-content:center;
       }
-      .feature-grid .feature-card:nth-child(2) .f-icon{background:linear-gradient(145deg,#9d6ef5,#6d28c9);box-shadow:0 9px 18px rgba(109,40,201,.3)}
-      .feature-grid .feature-card:nth-child(3) .f-icon{background:linear-gradient(145deg,#2cb5a5,#0d7a70);box-shadow:0 9px 18px rgba(13,122,112,.3)}
-      .feature-grid .feature-card:nth-child(4) .f-icon{background:linear-gradient(145deg,#4dc26d,#1d9e4b);box-shadow:0 9px 18px rgba(29,158,75,.3)}
-      .feature-grid .feature-card:nth-child(5) .f-icon{background:linear-gradient(145deg,#f2bc42,#cf8a0e);box-shadow:0 9px 18px rgba(207,138,14,.34)}
-      .feature-grid .feature-card:nth-child(6) .f-icon{background:linear-gradient(145deg,#f26d8d,#d6336c);box-shadow:0 9px 18px rgba(214,51,108,.28)}
+      .feature-grid .feature-card:nth-child(1) .f-icon{background:linear-gradient(145deg,#9b2c4a,#6d1229);box-shadow:0 9px 18px rgba(109,18,41,.32)}
+      .feature-grid .feature-card:nth-child(2) .f-icon{background:linear-gradient(145deg,#3d8edd,#144fa3);box-shadow:0 9px 18px rgba(20,79,163,.32)}
+      .feature-grid .feature-card:nth-child(3) .f-icon{background:linear-gradient(145deg,#9d6ef5,#6d28c9);box-shadow:0 9px 18px rgba(109,40,201,.3)}
+      .feature-grid .feature-card:nth-child(4) .f-icon{background:linear-gradient(145deg,#2cb5a5,#0d7a70);box-shadow:0 9px 18px rgba(13,122,112,.3)}
+      .feature-grid .feature-card:nth-child(5) .f-icon{background:linear-gradient(145deg,#4dc26d,#1d9e4b);box-shadow:0 9px 18px rgba(29,158,75,.3)}
+      .feature-grid .feature-card:nth-child(6) .f-icon{background:linear-gradient(145deg,#f2bc42,#cf8a0e);box-shadow:0 9px 18px rgba(207,138,14,.34)}
+      .feature-grid .feature-card:nth-child(7) .f-icon{background:linear-gradient(145deg,#f26d8d,#d6336c);box-shadow:0 9px 18px rgba(214,51,108,.28)}
+      .feature-card.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
+      .f-icon.maroon{background:linear-gradient(145deg,#9b2c4a,#6d1229);box-shadow:0 9px 18px rgba(109,18,41,.32)}
       .f-icon.teal{background:linear-gradient(145deg,#2cb5a5,#0d7a70);box-shadow:0 9px 18px rgba(13,122,112,.3)}
       .f-icon.gold{background:linear-gradient(145deg,#f2bc42,#cf8a0e);box-shadow:0 9px 18px rgba(207,138,14,.34)}
       .f-icon.rose{background:linear-gradient(145deg,#f26d8d,#d6336c);box-shadow:0 9px 18px rgba(214,51,108,.28)}
@@ -499,14 +505,17 @@
           <svg class="hero-wave" viewBox="0 0 430 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C90,6 190,2 268,14 C336,24 392,34 430,26 L430,46 L0,46 Z" fill="#ffffff" opacity="0.14"/><path d="M0,38 C110,16 230,10 320,22 C366,28 404,34 430,32 L430,46 L0,46 Z" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.55"/></svg>
         </section>
 
-        <section class="dv-card rise d3" id="verse-card" style="display:none" aria-label="இன்றைய வசனம்">
-          <p class="dv-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> இன்றைய வசனம்</p>
-          <p class="dv-text" id="verse-text"></p>
-          <p class="dv-ref" id="verse-ref"></p>
-        </section>
-
-        <h2 class="section-title rise d4">ஊழியங்கள்</h2>
+        <h2 class="section-title rise d3">ஊழியங்கள்</h2>
         <div class="feature-grid">
+          <button class="feature-card rise d3" data-nav="verse">
+            <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="m5.6 5.6 2.1 2.1"/><path d="m18.4 5.6-2.1 2.1"/><path d="M3 18h18"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M4 22h16"/></svg></span>
+            <span class="f-body">
+              <span class="f-title" style="display:block">இன்றைய வசனம்</span>
+              <span class="f-desc" style="display:block">தினமும் ஒரு வசனம்</span>
+            </span>
+            <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+
           <button class="feature-card rise d4" data-nav="bible">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v7"/><path d="M9.5 8.5h5"/></svg></span>
             <span class="f-body">
@@ -552,7 +561,7 @@
             <span class="f-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </button>
 
-          <button class="feature-card rise d7" data-nav="feedback">
+          <button class="feature-card wide rise d7" data-nav="feedback">
             <span class="f-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg></span>
             <span class="f-body">
               <span class="f-title" style="display:block">உங்கள் கருத்துகள்</span>
@@ -600,6 +609,24 @@
           </div>
         </footer>
       </main>
+
+      <!-- ================= DAILY VERSE ================= -->
+      <section class="view" id="view-verse">
+        <div class="page-hero">
+          <button class="back-btn on-navy" data-nav="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> முகப்பு</button>
+          <h2 class="view-title">இன்றைய வசனம்</h2>
+          <div class="view-sub"><span id="verse-date-line">—</span></div>
+        </div>
+
+        <div class="dv-page-card" id="verse-card">
+          <p class="dv-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> இன்றைய வசனம்</p>
+          <p class="dv-page-text" id="verse-text">வசனம் ஏற்றப்படுகிறது…</p>
+          <p class="dv-page-ref" id="verse-ref"></p>
+          <p class="dv-page-error" id="verse-error" style="display:none">மன்னிக்கவும், இப்போது வசனத்தைக் காட்ட முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.</p>
+        </div>
+
+        <button class="btn ghost block" data-nav="home" type="button" style="margin-top:16px">முகப்புக்குத் திரும்பவும்</button>
+      </section>
 
       <!-- ================= OFFERING ================= -->
       <section class="view" id="view-offering">
@@ -1467,7 +1494,7 @@
     }
 
     /* ---------- Router ---------- */
-    var VIEWS = ["home","offering","bible","quiz","vision","events","feedback","admin"];
+    var VIEWS = ["home","verse","offering","bible","quiz","vision","events","feedback","admin"];
     var currentView = "home";
     function showView(name){
       if (VIEWS.indexOf(name) < 0) name = "home";
@@ -1476,7 +1503,7 @@
         $("view-" + v).classList.toggle("active", v === name);
       });
       document.querySelectorAll(".tab").forEach(function(t){
-        t.classList.toggle("on", t.getAttribute("data-nav") === name);
+        t.classList.toggle("on", t.getAttribute("data-nav") === name || (name === "verse" && t.getAttribute("data-nav") === "home"));
       });
       document.body.classList.toggle("in-admin", name === "admin");
       var moreTab = document.querySelector(".tab[data-more]");
@@ -1488,6 +1515,7 @@
       if (name === "events") renderEvents();
       if (name === "admin") renderAdminStats();
       if (name === "bible") renderResume();
+      if (name === "verse" && typeof loadDailyVerse === "function") loadDailyVerse();
     }
     document.addEventListener("click", function(e){
       var el = e.target.closest ? e.target.closest("[data-nav]") : null;
@@ -1500,6 +1528,7 @@
       var ta = fmtDateTA(now);
       var hd = $("hero-date"); if (hd) hd.textContent = ta;
       var qd = $("quiz-date-line"); if (qd) qd.textContent = ta;
+      var vd = $("verse-date-line"); if (vd) vd.textContent = ta;
     }
     </script>
 
@@ -3408,12 +3437,12 @@
 
     <script>
     "use strict";
-    /* ================= DAILY VERSE (home) =================
+    /* ================= DAILY VERSE (its own page) =================
        The verse text is fetched live from the Supabase Bible tables
        (bible_chapters -> bible_verses, the same join the reader uses)
        — it is never hardcoded. The reference rotates by day of month
-       (1–31). If the fetch fails for any reason, the card simply
-       stays hidden — no placeholder verse is ever shown. */
+       (1–31). If the fetch fails, one short polite Tamil line is
+       shown instead — no placeholder verse is ever shown. */
     var DAILY_VERSES = [
       ["Psalms",23,1],["Psalms",121,2],["Isaiah",41,10],["Jeremiah",29,11],
       ["Philippians",4,13],["John",3,16],["Proverbs",3,5],["Psalms",46,1],
@@ -3424,22 +3453,41 @@
       ["Romans",15,13],["Psalms",90,12],["Isaiah",43,2],["Micah",6,8],
       ["Psalms",118,24],["Nehemiah",8,10],["2 Timothy",1,7]
     ];
+    var dailyVerseLoaded = false;
+    var dailyVerseLoading = false;
+    function showDailyVerseError(){
+      var textEl = document.getElementById("verse-text");
+      var refEl = document.getElementById("verse-ref");
+      var errEl = document.getElementById("verse-error");
+      if (textEl) textEl.style.display = "none";
+      if (refEl) refEl.style.display = "none";
+      if (errEl) errEl.style.display = "";
+    }
     function loadDailyVerse(){
+      if (dailyVerseLoaded || dailyVerseLoading) return;
       var card = document.getElementById("verse-card");
-      if (!card || !SUPABASE_CONFIGURED) return;
+      if (!card) return;
+      if (!SUPABASE_CONFIGURED){ showDailyVerseError(); return; }
       var ref = DAILY_VERSES[(new Date().getDate() - 1) % DAILY_VERSES.length];
       var book = null;
       for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].en === ref[0]){ book = BOOKS[i]; break; }
-      if (!book) return;
+      if (!book){ showDailyVerseError(); return; }
+      dailyVerseLoading = true;
+      var textEl = document.getElementById("verse-text");
+      var refEl = document.getElementById("verse-ref");
+      var errEl = document.getElementById("verse-error");
+      if (textEl){ textEl.style.display = ""; textEl.textContent = "வசனம் ஏற்றப்படுகிறது…"; }
+      if (refEl){ refEl.style.display = ""; refEl.textContent = ""; }
+      if (errEl) errEl.style.display = "none";
       sbGet("bible_chapters?book_id=eq." + (book.idx + 1) + "&chapter=eq." + ref[1] + "&select=id").then(function(rows){
         if (!rows || !rows[0]) throw new Error("chapter missing");
         return sbGet("bible_verses?chapter_id=eq." + encodeURIComponent(rows[0].id) + "&verse=eq." + ref[2] + "&select=text_ta");
       }).then(function(vs){
-        if (!vs || !vs[0] || !vs[0].text_ta) return;
+        if (!vs || !vs[0] || !vs[0].text_ta) throw new Error("verse missing");
         document.getElementById("verse-text").textContent = vs[0].text_ta;
         document.getElementById("verse-ref").textContent = book.ta + " " + ref[1] + ":" + ref[2];
-        card.style.display = "";
-      }).catch(function(){ /* stay hidden — no placeholder verse */ });
+        dailyVerseLoaded = true;
+      }).catch(function(){ showDailyVerseError(); }).then(function(){ dailyVerseLoading = false; });
     }
 
     /* ================= MORE SHEET ================= */
