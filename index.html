@@ -372,7 +372,17 @@
       </div>
     </header>
 
-    <div class="app">
+    <!-- ================= ADMIN INVITE SETUP (shown only with #admin-invite=) ================= -->
+    <div id="invite-screen" style="display:none;max-width:560px;margin:0 auto;padding:28px 16px 60px">
+      <div class="card center" style="padding:28px 22px">
+        <div style="font-weight:800;letter-spacing:.5px;color:var(--navy);font-size:1.05rem">SHALOM AG CHURCH</div>
+        <div class="muted small" style="margin-top:2px">டிஜிட்டல் ஊழியப் போர்ட்டல்</div>
+        <h2 style="font-size:1.4rem;margin:18px 0 8px">Admin கணக்கு அமைப்பு</h2>
+        <div id="invite-zone"><p class="muted">Invite சரிபார்க்கப்படுகிறது…</p></div>
+      </div>
+    </div>
+
+    <div class="app" id="portal-app">
       <!-- ================= HOME ================= -->
       <main class="view active" id="view-home">
         <section class="hero">
@@ -700,7 +710,7 @@
 
         <div id="admin-panel" style="display:none">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
-            <span class="pill green">உள்நுழைந்துள்ளீர்கள்</span>
+            <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill green">உள்நுழைந்துள்ளீர்கள்</span><span class="pill blue" id="admin-role-pill" style="display:none"></span><span class="small muted" id="admin-email-pill"></span></span>
             <button class="mini-btn" id="btn-admin-logout" type="button">வெளியேறு</button>
           </div>
           <div class="admin-tabs" role="tablist">
@@ -968,6 +978,30 @@
        request returned rows (insert-only RLS for members). */
     var sbAccessToken = null; /* admin Auth token, memory only */
     var sbAdminUser = null;
+    var adminRole = null; /* 'owner' | 'admin' — fetched from admin_users after login */
+    var adminRow = null;
+    function sbRpc(name, params){
+      return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
+        method: "POST", headers: sbHeaders(),
+        body: JSON.stringify(params || {})
+      }).then(function(r){
+        return r.json().catch(function(){ return null; }).then(function(j){
+          if (!r.ok){ var e = new Error(name + " " + r.status); e.data = j; throw e; }
+          return j;
+        });
+      });
+    }
+    function rpcScalar(j){
+      if (j == null) return null;
+      if (typeof j === "string") return j;
+      if (Array.isArray(j)) return j.length ? rpcScalar(j[0]) : null;
+      if (typeof j === "object"){
+        var keys = Object.keys(j);
+        if (keys.length === 1) return j[keys[0]];
+        return j;
+      }
+      return j;
+    }
     var BIBLE_LIVE = false; /* true once bible_books answers from Supabase (full text in DB) */
     function getUserKey(){
       try {
@@ -2490,10 +2524,10 @@
     /* ================= ADMIN ================= */
     var adminAuthed = false;
     function renderAdminStats(){
-      $("stat-questions").textContent = Store.quizQuestions.length;
-      $("stat-feedback").textContent = Store.feedback.length;
-      $("stat-chapters").textContent = BIBLE_LIVE ? "1,189" : Object.keys(Store.bible).length;
-      $("stat-sessions").textContent = Store.sessions.length;
+      if ($("stat-questions")) $("stat-questions").textContent = Store.quizQuestions.length;
+      if ($("stat-feedback")) $("stat-feedback").textContent = Store.feedback.length;
+      if ($("stat-chapters")) $("stat-chapters").textContent = BIBLE_LIVE ? "1,189" : Object.keys(Store.bible).length;
+      if ($("stat-sessions")) $("stat-sessions").textContent = Store.sessions.length;
       var now = new Date();
       var line;
       if (now.getDay() === 0) line = "இன்று ஞாயிற்றுக்கிழமை — இன்று வினாடி வினா இல்லை.";
@@ -2501,9 +2535,9 @@
         var n = todayQuestions().length;
         line = "இன்று (" + fmtDateTA(now) + "): " + n + " / 10 கேள்விகள் தயார்." + (n < 10 ? " மீதமுள்ளவற்றை \"வினாடி வினா\" தாவலில் சேர்க்கவும்." : "");
       }
-      $("admin-quiz-today").textContent = line;
+      if ($("admin-quiz-today")) $("admin-quiz-today").textContent = line;
       var ch = Object.keys(Store.bible).length;
-      $("cfg-bible").textContent = BIBLE_LIVE
+      if ($("cfg-bible")) $("cfg-bible").textContent = BIBLE_LIVE
         ? "முழு வேதாகமம் — 66 புத்தகங்கள், 1,189 அதிகாரங்கள், 31,102 வசனங்கள்"
         : (ch > 0 ? (ch + " அதிகாரங்கள்") : "—");
       renderOffering();
@@ -2549,19 +2583,160 @@
       });
     }
     function adminTab(name){
+      /* If the requested tab was removed from the DOM for this role,
+         fall back to the first available tab. */
+      if (!$("atab-" + name)){
+        var firstBtn = document.querySelector(".admin-tabs [data-atab]");
+        if (firstBtn) name = firstBtn.getAttribute("data-atab");
+        else return;
+      }
       document.querySelectorAll(".admin-tabs [data-atab]").forEach(function(b){
         b.classList.toggle("on", b.getAttribute("data-atab") === name);
       });
-      ["overview","quiz","vision","feedback","events","offering","bible","activity"].forEach(function(t){
-        $("atab-" + t).style.display = t === name ? "" : "none";
+      ["overview","quiz","vision","feedback","events","offering","bible","activity","admins"].forEach(function(t){
+        var el = $("atab-" + t); if (el) el.style.display = t === name ? "" : "none";
       });
       if (name === "quiz"){ renderAdminQuizList(); }
-      if (name === "vision"){ renderVisionEditor(); }
+      if (name === "vision" && typeof renderVisionEditor === "function"){ renderVisionEditor(); }
       if (name === "feedback"){ renderAdminFeedback(); }
       if (name === "events"){ renderAdminAnnouncements(); }
       if (name === "bible"){ renderAdminBibleStatus(); }
       if (name === "activity"){ renderActivity(); }
       if (name === "overview"){ renderAdminStats(); }
+      if (name === "admins" && typeof loadAdminManagement === "function"){ loadAdminManagement(); }
+    }
+    /* ---------- Role-aware dashboard ----------
+       owner: every tab + the Admin Management (நிர்வாகிகள்) section.
+       admin: ONLY quiz, feedback, events (announcements), activity.
+       Forbidden sections for 'admin' are REMOVED from the DOM entirely
+       (not hidden) — no buttons, headings or hints remain. */
+    function applyRoleUI(){
+      var pill = $("admin-role-pill");
+      if (pill){
+        pill.style.display = "";
+        pill.textContent = adminRole === "owner" ? "Owner" : "Admin";
+      }
+      var ep = $("admin-email-pill");
+      if (ep && adminRow && adminRow.email) ep.textContent = adminRow.email;
+      if (adminRole === "owner"){
+        buildAdminManagementSection();
+        return;
+      }
+      /* role 'admin' (and any unknown role = limited by default) */
+      ["vision","offering","overview","bible","admins"].forEach(function(t){
+        var btn = document.querySelector('.admin-tabs [data-atab="' + t + '"]');
+        if (btn) btn.remove();
+        var panel = $("atab-" + t);
+        if (panel) panel.remove();
+      });
+    }
+    function buildAdminManagementSection(){
+      if ($("atab-admins")) return;
+      var tabs = document.querySelector(".admin-tabs");
+      if (tabs){
+        var b = document.createElement("button");
+        b.setAttribute("data-atab", "admins"); b.type = "button"; b.textContent = "நிர்வாகிகள்";
+        b.addEventListener("click", function(){ adminTab("admins"); });
+        tabs.appendChild(b);
+      }
+      var panel = document.getElementById("admin-panel");
+      if (!panel) return;
+      var div = document.createElement("div");
+      div.className = "atab"; div.id = "atab-admins"; div.style.display = "none";
+      div.innerHTML =
+        '<div class="card"><h3>நிர்வாகிகள்</h3>' +
+        '<p class="muted small" style="margin-bottom:14px">புதிய Admin ஐ அழைக்க email ஐ உள்ளிடவும். Invite link உருவாகும்.</p>' +
+        '<label class="field"><span class="flabel">Email</span><input class="input" id="am-invite-email" type="email" placeholder="name@example.com" autocomplete="off" /></label>' +
+        '<div class="ferr" id="err-am-invite" style="margin-bottom:10px"></div>' +
+        '<button class="btn primary block" id="btn-am-invite" type="button">Invite link உருவாக்கவும்</button>' +
+        '<div id="am-invite-result" style="display:none;margin-top:16px">' +
+          '<label class="field"><span class="flabel">Invite link</span><input class="input" id="am-invite-link" type="text" readonly /></label>' +
+          '<div class="btn-row"><button class="btn ghost" id="btn-am-copy" type="button">Copy</button></div>' +
+          '<p class="small muted" style="margin-top:10px">இந்த link ஐ அந்த நபருக்கு மட்டும் தனியாக அனுப்பவும். 7 நாட்களில் காலாவதியாகும்.</p>' +
+        '</div></div>' +
+        '<div class="card"><h3>தற்போதைய நிர்வாகிகள்</h3><div id="am-admins-list"><p class="muted small">ஏற்றப்படுகிறது…</p></div></div>' +
+        '<div class="card"><h3>நிலுவையில் உள்ள அழைப்புகள்</h3><div id="am-invites-list"><p class="muted small">ஏற்றப்படுகிறது…</p></div></div>';
+      panel.appendChild(div);
+      $("btn-am-invite").addEventListener("click", createAdminInvite);
+      var copyBtn = $("btn-am-copy");
+      if (copyBtn) copyBtn.addEventListener("click", function(){
+        var inp = $("am-invite-link"); if (!inp) return;
+        inp.select();
+        function ok(){ toast("Link copy செய்யப்பட்டது"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(ok).catch(function(){ try{ document.execCommand("copy"); ok(); }catch(e){} });
+        else { try{ document.execCommand("copy"); ok(); }catch(e){} }
+      });
+    }
+    function loadAdminManagement(){
+      if (adminRole !== "owner") return;
+      var list = $("am-admins-list");
+      if (list){
+        sbGet("admin_users?select=user_id,email,role,created_at&order=created_at.asc").then(function(rows){
+          if (!rows || !rows.length){ list.innerHTML = '<p class="muted small">நிர்வாகிகள் இல்லை.</p>'; return; }
+          list.innerHTML = "";
+          rows.forEach(function(r){
+            var item = document.createElement("div"); item.className = "list-item";
+            var isSelf = sbAdminUser && r.user_id === sbAdminUser.id;
+            item.innerHTML = '<div class="li-head"><div style="flex:1;min-width:0"><strong style="color:var(--navy)">' + esc(r.email || "") + '</strong> ' +
+              '<span class="pill ' + (r.role === "owner" ? "green" : "blue") + '">' + (r.role === "owner" ? "Owner" : "Admin") + '</span>' +
+              (isSelf ? ' <span class="pill grey">நீங்கள்</span>' : '') + '</div></div>';
+            if (r.role === "admin" && !isSelf){
+              var rm = document.createElement("button"); rm.className = "mini-btn danger"; rm.type = "button"; rm.textContent = "Remove"; rm.style.marginTop = "9px";
+              rm.addEventListener("click", function(){
+                rm.disabled = true; rm.textContent = "நீக்கப்படுகிறது…";
+                var filter = r.user_id ? ("user_id=eq." + encodeURIComponent(r.user_id)) : ("email=eq." + encodeURIComponent(r.email));
+                fetch(SUPABASE_URL + "/rest/v1/admin_users?" + filter, { method: "DELETE", headers: sbHeaders({ "Prefer": "return=minimal" }) })
+                .then(function(res){ if (!res.ok) throw new Error("del " + res.status); toast("Admin நீக்கப்பட்டார்"); loadAdminManagement(); })
+                .catch(function(){ rm.disabled = false; rm.textContent = "Remove"; toast("நீக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."); });
+              });
+              item.appendChild(rm);
+            }
+            list.appendChild(item);
+          });
+        }).catch(function(){ list.innerHTML = '<p class="muted small">பட்டியலை ஏற்ற முடியவில்லை.</p>'; });
+      }
+      var inv = $("am-invites-list");
+      if (inv){
+        sbGet("admin_invites?used_at=is.null&select=token,email,role,created_at,expires_at,used_at&order=created_at.desc").then(function(rows){
+          if (!rows || !rows.length){ inv.innerHTML = '<p class="muted small">நிலுவையில் அழைப்புகள் இல்லை.</p>'; return; }
+          inv.innerHTML = "";
+          rows.forEach(function(r){
+            var exp = r.expires_at ? fmtDateTA(new Date(r.expires_at)) : "";
+            var item = document.createElement("div"); item.className = "list-item";
+            item.innerHTML = '<div class="li-head"><div style="flex:1;min-width:0"><strong style="color:var(--navy)">' + esc(r.email || "") + '</strong>' +
+              (exp ? '<div class="small muted" style="margin-top:3px">காலாவதி: ' + esc(exp) + '</div>' : '') + '</div></div>';
+            var cx = document.createElement("button"); cx.className = "mini-btn danger"; cx.type = "button"; cx.textContent = "Cancel"; cx.style.marginTop = "9px";
+            cx.addEventListener("click", function(){
+              cx.disabled = true;
+              fetch(SUPABASE_URL + "/rest/v1/admin_invites?token=eq." + encodeURIComponent(r.token), { method: "DELETE", headers: sbHeaders({ "Prefer": "return=minimal" }) })
+              .then(function(res){ if (!res.ok) throw new Error("del " + res.status); toast("அழைப்பு ரத்து செய்யப்பட்டது"); loadAdminManagement(); })
+              .catch(function(){ cx.disabled = false; toast("ரத்து செய்ய முடியவில்லை."); });
+            });
+            item.appendChild(cx);
+            inv.appendChild(item);
+          });
+        }).catch(function(){ inv.innerHTML = '<p class="muted small">அழைப்புகளை ஏற்ற முடியவில்லை.</p>'; });
+      }
+    }
+    function createAdminInvite(){
+      var emailEl = $("am-invite-email"); var err = $("err-am-invite"); var btn = $("btn-am-invite");
+      var email = (emailEl.value || "").trim().toLowerCase();
+      err.classList.remove("show"); err.textContent = "";
+      if (!email || email.indexOf("@") < 1){ err.textContent = "சரியான email ஐ உள்ளிடவும்."; err.classList.add("show"); return; }
+      btn.disabled = true; btn.textContent = "உருவாக்கப்படுகிறது…";
+      sbRpc("create_admin_invite", { p_email: email, p_role: "admin" }).then(function(j){
+        var token = rpcScalar(j);
+        if (!token || typeof token !== "string") throw new Error("no token");
+        var link = "https://shalom-ag-church.github.io/#admin-invite=" + token;
+        $("am-invite-result").style.display = "";
+        $("am-invite-link").value = link;
+        btn.disabled = false; btn.textContent = "Invite link உருவாக்கவும்";
+        toast("Invite link தயார்");
+        loadAdminManagement();
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = "Invite link உருவாக்கவும்";
+        err.textContent = "Invite உருவாக்க முடியவில்லை. Owner ஆக login செய்துள்ளீர்களா எனச் சரிபார்க்கவும்."; err.classList.add("show");
+      });
     }
 
     /* ================= ADMIN: ANNOUNCEMENTS MANAGER =================
@@ -2637,8 +2812,105 @@
       var err = $("err-an"); err.classList.remove("show"); err.textContent = "";
     }
 
+    /* ================= ADMIN INVITE ACCEPTANCE ================= */
+    function inviteTokenFromHash(){
+      var h = String(location.hash || "");
+      var m = h.match(/admin-invite=([0-9a-fA-F-]{36})/);
+      if (m) return m[1];
+      var m2 = h.match(/admin-invite=([^&]+)/);
+      return m2 ? decodeURIComponent(m2[1]) : null;
+    }
+    function clearInviteHash(){
+      try { history.replaceState(null, "", location.pathname + location.search); } catch(e){ location.hash = ""; }
+    }
+    function showPortalAfterInvite(){
+      var s = $("invite-screen"); if (s) s.style.display = "none";
+      var app = $("portal-app"); if (app) app.style.display = "";
+      var tb = document.querySelector("nav.tabbar"); if (tb) tb.style.display = "";
+      var hd = document.querySelector("header.topbar"); if (hd) hd.style.display = "";
+    }
+    function initInviteScreen(){
+      var token = inviteTokenFromHash();
+      if (!token) return false;
+      var screen = $("invite-screen"); if (!screen) return false;
+      screen.style.display = "";
+      var app = $("portal-app"); if (app) app.style.display = "none";
+      var tb = document.querySelector("nav.tabbar"); if (tb) tb.style.display = "none";
+      var zone = $("invite-zone");
+      function invalid(){
+        zone.innerHTML = '<div class="notice red" style="text-align:left"><span>இந்த invite link செல்லாது அல்லது காலாவதியாகிவிட்டது. Owner ஐ தொடர்பு கொள்ளவும்.</span></div>' +
+          '<p style="margin-top:14px"><a href="#" id="invite-home-link">போர்ட்டல் முகப்புக்குச் செல்லவும்</a></p>';
+        var l = $("invite-home-link");
+        if (l) l.addEventListener("click", function(e){ e.preventDefault(); clearInviteHash(); showPortalAfterInvite(); showView("home"); });
+      }
+      function acceptWithSession(){
+        zone.innerHTML = '<p class="muted">சரிபார்க்கப்படுகிறது…</p>';
+        sbRpc("accept_admin_invite", { p_token: token }).then(function(j){
+          var data = (j && !Array.isArray(j)) ? j : (Array.isArray(j) ? (j[0] || {}) : {});
+          if (data && data.ok){
+            clearInviteHash();
+            zone.innerHTML = '<div class="notice green" style="text-align:left"><span>Admin கணக்கு தயார். இப்போது login செய்யலாம்.</span></div>' +
+              '<button class="btn navy block" id="invite-go-login" type="button" style="margin-top:12px">Admin login க்குச் செல்லவும்</button>';
+            $("invite-go-login").addEventListener("click", function(){ showPortalAfterInvite(); showView("admin"); });
+          } else { invalid(); }
+        }).catch(function(){ zone.innerHTML = '<div class="notice red" style="text-align:left"><span>ஏற்க முடியவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது Owner ஐ தொடர்பு கொள்ளவும்.</span></div>'; });
+      }
+      sbRpc("get_admin_invite", { p_token: token }).then(function(j){
+        var data = j;
+        if (Array.isArray(data)) data = data[0] || {};
+        if (!data || data.valid !== true){ invalid(); return; }
+        var email = String(data.email || "");
+        if (sbAccessToken){
+          zone.innerHTML = '<p class="muted" style="margin-bottom:14px">நீங்கள் ஏற்கனவே login செய்துள்ளீர்கள். இந்த invite ஐ ஏற்கவும்:<br /><strong style="color:var(--navy)">' + esc(email) + '</strong></p>' +
+            '<button class="btn primary block" id="invite-accept-btn" type="button">Admin access ஐ ஏற்கவும்</button>';
+          $("invite-accept-btn").addEventListener("click", acceptWithSession);
+          return;
+        }
+        zone.innerHTML =
+          '<label class="field" style="text-align:left"><span class="flabel">Email</span><input class="input" id="inv-email" type="email" readonly value="' + esc(email) + '" /></label>' +
+          '<label class="field" style="text-align:left"><span class="flabel">கடவுச்சொல்</span><input class="input" id="inv-pw" type="password" autocomplete="new-password" placeholder="குறைந்தது 6 எழுத்துகள்" /></label>' +
+          '<label class="field" style="text-align:left"><span class="flabel">கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</span><input class="input" id="inv-pw2" type="password" autocomplete="new-password" /></label>' +
+          '<div class="ferr" id="err-inv" style="margin-bottom:10px;text-align:left"></div>' +
+          '<button class="btn primary block" id="invite-create-btn" type="button">கணக்கை உருவாக்கவும்</button>' +
+          '<p class="small muted" style="margin-top:12px">ஏற்கனவே கணக்கு உள்ளதா? முதலில் <a href="#" id="invite-login-link">login</a> செய்து, பின் இந்த link ஐ மீண்டும் திறக்கவும்.</p>';
+        var ll = $("invite-login-link");
+        if (ll) ll.addEventListener("click", function(e){ e.preventDefault(); showPortalAfterInvite(); showView("admin"); });
+        $("invite-create-btn").addEventListener("click", function(){
+          var pw = $("inv-pw").value, pw2 = $("inv-pw2").value, err = $("err-inv"), btn = this;
+          err.classList.remove("show"); err.textContent = "";
+          function fail(m){ err.textContent = m; err.classList.add("show"); btn.disabled = false; btn.textContent = "கணக்கை உருவாக்கவும்"; }
+          if (pw.length < 6){ fail("கடவுச்சொல் மிகச் சிறியது — குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்."); return; }
+          if (pw !== pw2){ fail("கடவுச்சொற்கள் பொருந்தவில்லை. இரண்டையும் சரிபார்க்கவும்."); return; }
+          btn.disabled = true; btn.textContent = "உருவாக்கப்படுகிறது…";
+          fetch(SUPABASE_URL + "/auth/v1/signup", {
+            method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, password: pw })
+          }).then(function(res){ return res.json().then(function(jj){ return { ok: res.ok, j: jj }; }); }).then(function(out){
+            if (!out.ok){
+              var msg = String((out.j && (out.j.msg || out.j.message || out.j.error_description || out.j.error)) || "");
+              if (/already|registered|exists/i.test(msg)){ fail("இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. முதலில் login செய்து, பின் இந்த invite link ஐ மீண்டும் திறக்கவும்."); return; }
+              if (/password/i.test(msg)){ fail("கடவுச்சொல் மிகச் சிறியது — குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்."); return; }
+              fail("கணக்கை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."); return;
+            }
+            /* Auth may return identities:[] for an already-registered email */
+            if (out.j && Array.isArray(out.j.identities) && out.j.identities.length === 0){ fail("இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. முதலில் login செய்து, பின் இந்த invite link ஐ மீண்டும் திறக்கவும்."); return; }
+            if (out.j && out.j.access_token){
+              sbAccessToken = out.j.access_token; sbAdminUser = out.j.user || null;
+              acceptWithSession();
+            } else {
+              zone.innerHTML = '<div class="notice blue" style="text-align:left"><span>கணக்கு உருவாக்கப்பட்டது. இப்போது login செய்து, பின் இந்த invite link ஐ மீண்டும் திறக்கவும்.</span></div>' +
+                '<button class="btn navy block" id="invite-go-login2" type="button" style="margin-top:12px">Admin login க்குச் செல்லவும்</button>';
+              $("invite-go-login2").addEventListener("click", function(){ showPortalAfterInvite(); showView("admin"); });
+            }
+          }).catch(function(){ fail("இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."); });
+        });
+      }).catch(function(){ invalid(); });
+      return true;
+    }
+
     /* ================= WIRING ================= */
     function init(){
+      initInviteScreen();
       renderDates();
       /* Bible */
       renderBooks(); renderBookmarks(); renderResume(); renderTimerSessions();
@@ -2781,9 +3053,13 @@
           }).then(function(rows){
             if (rows && rows[0]){
               adminAuthed = true;
+              adminRow = rows[0];
+              adminRole = (rows[0].role === "owner") ? "owner" : "admin";
+              applyRoleUI();
               $("admin-login").style.display = "none";
               $("admin-panel").style.display = "";
-              adminTab("overview"); renderAdminStats();
+              adminTab(adminRole === "owner" ? "overview" : "activity");
+              if (adminRole === "owner") renderAdminStats();
               sbLoadAdminData();
               toast("நிர்வாகி உள்நுழைவு வெற்றி");
               logActivity("Admin உள்நுழைவு: " + authEmail);
@@ -2810,19 +3086,19 @@
       });
       $("btn-admin-logout").addEventListener("click", function(){
         /* End the real Supabase Auth session first (best effort), then
-           clear the local admin state either way. */
+           clear the local admin state either way. The page reloads so
+           any role-removed DOM sections are restored for the next login. */
         var token = sbAccessToken;
-        adminAuthed = false; sbAccessToken = null; sbAdminUser = null;
+        adminAuthed = false; sbAccessToken = null; sbAdminUser = null; adminRole = null; adminRow = null;
         if (token){
           fetch(SUPABASE_URL + "/auth/v1/logout", {
             method: "POST",
             headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + token }
-          }).catch(function(){});
+          }).catch(function(){}).finally(function(){ location.reload(); });
+          setTimeout(function(){ location.reload(); }, 900);
+        } else {
+          location.reload();
         }
-        $("admin-panel").style.display = "none";
-        $("admin-login").style.display = "";
-        $("admin-password").value = "";
-        toast("வெளியேறிவிட்டீர்கள்");
       });
       document.querySelectorAll(".admin-tabs [data-atab]").forEach(function(b){
         b.addEventListener("click", function(){ adminTab(b.getAttribute("data-atab")); });
