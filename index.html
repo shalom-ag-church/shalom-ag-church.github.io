@@ -114,6 +114,9 @@
       .church-sub{margin:3px 0 0;font-size:.95rem;font-weight:500;color:#cfe2f5}
       .hero-heading{margin:24px 0 6px;font-size:1.65rem;font-weight:700;line-height:1.4;color:#fff}
       .hero-desc{margin:0;font-size:1rem;color:#bcd4ee;line-height:1.6}
+      .family-chip-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;position:relative;z-index:1}
+      .family-greet{display:inline-flex;align-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);color:#fff;font-weight:700;font-size:.98rem;padding:8px 15px;border-radius:999px}
+      .family-points{display:inline-flex;align-items:center;background:linear-gradient(160deg,#e8c85a,var(--gold));color:#3d2f00;font-weight:800;font-size:.98rem;padding:8px 15px;border-radius:999px;box-shadow:0 6px 16px rgba(201,162,39,.35)}
 
       /* ---------- Daily verse page ---------- */
       .dv-page-card{
@@ -406,6 +409,15 @@
       .mini-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;font-weight:700;font-size:.82rem;color:var(--navy);min-height:2.3rem}
       .mini-btn.danger{color:var(--red);border-color:#f2c7c3}
       .mini-btn.on{background:var(--green-bg);color:var(--green);border-color:#bfe6cf}
+      .fam-item{padding:15px 16px}
+      .fam-month{text-align:right;flex:0 0 auto}
+      .fam-month-v{font-size:1.25rem;font-weight:800;color:var(--navy);line-height:1.15}
+      .fam-month-l{font-size:.74rem;color:var(--muted);font-weight:600}
+      .fam-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+      @media(max-width:520px){.fam-stats{grid-template-columns:repeat(2,1fr)}}
+      .fam-stat{background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+      .fam-stat-v{font-weight:800;color:var(--navy);font-size:.95rem}
+      .fam-stat-l{font-size:.74rem;color:var(--muted);font-weight:600;margin-top:1px}
       table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
       table.tbl th{text-align:left;color:var(--muted);font-size:.78rem;letter-spacing:.4px;padding:8px 10px;border-bottom:2px solid var(--line)}
       table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -501,6 +513,7 @@
             <p class="church-sub rise d1">டிஜிட்டல் ஊழியப் போர்ட்டல்</p>
             <h1 class="hero-heading rise d2">அன்புடன் வரவேற்கிறோம்</h1>
             <p class="hero-desc rise d2">ஜெபம், ஆராதனை மற்றும் ஐக்கியத்தில் இணைவோம்.</p>
+            <div class="family-chip-row" id="family-chip-row" style="display:none"></div>
           </div>
           <svg class="hero-wave" viewBox="0 0 430 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C90,6 190,2 268,14 C336,24 392,34 430,26 L430,46 L0,46 Z" fill="#ffffff" opacity="0.14"/><path d="M0,38 C110,16 230,10 320,22 C366,28 404,34 430,32 L430,46 L0,46 Z" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.55"/></svg>
         </section>
@@ -886,6 +899,7 @@
             <button data-atab="offering">காணிக்கை</button>
             <button data-atab="bible">வேதாகமம்</button>
             <button data-atab="activity">செயல்பாடு</button>
+            <button data-atab="families">குடும்பங்கள்</button>
           </div>
 
           <div class="atab" id="atab-overview">
@@ -1024,6 +1038,10 @@
               <h3>செயல்பாடு</h3>
               <div id="admin-activity-list"><p class="muted small">இன்னும் செயல்பாடுகள் இல்லை.</p></div>
             </div>
+          </div>
+
+          <div class="atab" id="atab-families" style="display:none">
+            <div id="families-zone"><div class="card"><p class="muted small">ஏற்றப்படுகிறது…</p></div></div>
           </div>
         </div>
       </section>
@@ -1863,6 +1881,7 @@
         toast("வாசிப்பு அமர்வு நிறைவடைந்தது — நன்றி!");
         Store.sessions.unshift({ minutes: timer.durationMin, at: new Date() });
         sbSaveSession(timer.durationMin);
+        if (typeof familyRecord === "function") familyRecord("bible", timer.durationMin, 0);
         logActivity("வாசிப்பு அமர்வு நிறைவு: " + timer.durationMin + " நிமிடங்கள்");
         renderTimerSessions(); renderAdminStats();
       }
@@ -2374,6 +2393,7 @@
           Store.quizAttempts.push({ date: dateKey(new Date()), score: sc, total: r.questions.length, at: new Date() });
           logActivity("வினாடி வினா சமர்ப்பிப்பு: " + sc + " / " + r.questions.length);
           renderLiveQuizResult(sc);
+          if (typeof familyRecord === "function") familyRecord("quiz", 0, sc);
         }).catch(function(){
           zoneL.innerHTML = '<div class="card center"><h3>சமர்ப்பிக்க முடியவில்லை</h3><p class="muted">இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</p><button class="btn primary" id="q-retry-submit" type="button">மீண்டும் முயற்சிக்கவும்</button></div>';
           var rb = $("q-retry-submit");
@@ -2418,6 +2438,7 @@
       var rt = $("q-retake");
       if (rt) rt.addEventListener("click", startQuiz);
       $("q-home").addEventListener("click", function(){ showView("home"); });
+      if (typeof familyRecord === "function") familyRecord("quiz", 0, score);
       window.scrollTo({ top:0 });
     }
 
@@ -2790,7 +2811,7 @@
       document.querySelectorAll(".admin-tabs [data-atab]").forEach(function(b){
         b.classList.toggle("on", b.getAttribute("data-atab") === name);
       });
-      ["overview","quiz","vision","feedback","events","offering","bible","activity","admins"].forEach(function(t){
+      ["overview","quiz","vision","feedback","events","offering","bible","activity","families","admins"].forEach(function(t){
         var el = $("atab-" + t); if (el) el.style.display = t === name ? "" : "none";
       });
       if (name === "quiz"){ renderAdminQuizList(); }
@@ -2800,6 +2821,7 @@
       if (name === "bible"){ renderAdminBibleStatus(); }
       if (name === "activity"){ renderActivity(); }
       if (name === "overview"){ renderAdminStats(); }
+      if (name === "families" && typeof loadFamilies === "function"){ loadFamilies(); }
       if (name === "admins" && typeof loadAdminManagement === "function"){ loadAdminManagement(); }
     }
     /* ---------- Role-aware dashboard ----------
@@ -3513,6 +3535,258 @@
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initHomeExtras);
     else initHomeExtras();
+    </script>
+
+    <script>
+    "use strict";
+    /* ================= FAMILY QR + POINTS =================
+       Each family card QR opens the portal with ?m=<slug>. The slug is
+       saved on the device and the URL is cleaned, so later visits (no
+       QR needed) still greet the family by its Tamil name and show this
+       month's points in the home hero. Visitors without a QR see the
+       home exactly as before — no chip, no login, nothing blocked.
+       Points are awarded server-side (visit 5/day, Bible reading
+       1/minute up to 30/day, quiz 10 + correct up to 20/day); every
+       call here is silent and failures are ignored so the member UI is
+       never slowed or interrupted. The admin குடும்பங்கள் tab is
+       visible to owner + admin; adding a family and the
+       activate/deactivate toggle are built only for the owner, so they
+       never exist in an admin's page. */
+    var FAMILY_SLUG_KEY = "shalom_family_slug";
+    var FAMILY_VISIT_KEY = "shalom_family_last_visit";
+    var familyInfo = null; /* {slug, name_ta, month_points, total_points} once verified */
+
+    function familySlug(){
+      try { return localStorage.getItem(FAMILY_SLUG_KEY) || ""; } catch(e){ return ""; }
+    }
+    function captureFamilyTag(){
+      try {
+        var params = new URLSearchParams(location.search);
+        if (!params.has("m")) return;
+        var m = String(params.get("m") || "").trim().toLowerCase();
+        if (m){ try { localStorage.setItem(FAMILY_SLUG_KEY, m); } catch(e){} }
+        params.delete("m");
+        var qs = params.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+      } catch(e){}
+    }
+    function unwrapFamilyRpc(j, name){
+      if (Array.isArray(j)) j = j.length ? j[0] : null;
+      if (j && typeof j === "object" && j[name] && typeof j[name] === "object") j = j[name];
+      return j;
+    }
+    function renderFamilyChip(){
+      var row = document.getElementById("family-chip-row");
+      if (!row) return;
+      if (!familyInfo || !familyInfo.name_ta){
+        row.style.display = "none"; row.innerHTML = ""; return;
+      }
+      row.innerHTML =
+        '<span class="family-greet">வணக்கம், ' + esc(familyInfo.name_ta) + ' குடும்பத்திற்கு 🙏</span>' +
+        '<span class="family-points">⭐ ' + (familyInfo.month_points || 0) + ' புள்ளிகள்</span>';
+      row.style.display = "";
+    }
+    function refreshFamily(recordVisit){
+      var slug = familySlug();
+      if (!slug || !SUPABASE_CONFIGURED) return Promise.resolve();
+      return sbRpc("get_family", { p_slug: slug }).then(function(j){
+        var f = unwrapFamilyRpc(j, "get_family");
+        if (f && f.found && f.name_ta){
+          familyInfo = f;
+          renderFamilyChip();
+          if (recordVisit) maybeRecordFamilyVisit();
+        } else {
+          familyInfo = null;
+          renderFamilyChip();
+        }
+      }).catch(function(){ /* silent — never show a guessed name */ });
+    }
+    function maybeRecordFamilyVisit(){
+      var today = dateKey(new Date());
+      var last = "";
+      try { last = localStorage.getItem(FAMILY_VISIT_KEY) || ""; } catch(e){}
+      if (last === today) return;
+      familyRecord("visit", 0, 0).then(function(ok){
+        if (ok){ try { localStorage.setItem(FAMILY_VISIT_KEY, today); } catch(e){} }
+      });
+    }
+    function familyRecord(event, minutes, correct){
+      var slug = familySlug();
+      if (!slug || !SUPABASE_CONFIGURED) return Promise.resolve(false);
+      return sbRpc("record_family_activity", {
+        p_slug: slug, p_event: event,
+        p_minutes: minutes | 0, p_correct: correct | 0
+      }).then(function(){
+        refreshFamily(false); /* keep the points chip current */
+        return true;
+      }).catch(function(){ return false; });
+    }
+
+    /* ---------- Admin: குடும்பங்கள் ---------- */
+    function sbGetAll(path){
+      /* Page through every row (Range) so totals stay exact as the
+         activity history grows past one response page. */
+      var rows = [], page = 1000;
+      function next(from){
+        var h = sbHeaders({ "Range-Unit": "items", "Range": from + "-" + (from + page - 1) });
+        return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: h }).then(function(r){
+          if (!r.ok && r.status !== 206) throw new Error("GET " + path + " " + r.status);
+          return r.json();
+        }).then(function(batch){
+          rows = rows.concat(batch || []);
+          if (batch && batch.length === page) return next(from + page);
+          return rows;
+        });
+      }
+      return next(0);
+    }
+    function loadFamilies(){
+      var zone = document.getElementById("families-zone");
+      if (!zone) return;
+      zone.innerHTML = '<div class="card"><p class="muted small">ஏற்றப்படுகிறது…</p></div>';
+      Promise.all([
+        sbGet("families?select=id,slug,name_ta,name_en,is_active,created_at&order=created_at.asc"),
+        sbGetAll("family_activity?select=id,family_id,event_type,minutes,correct,points,event_date&order=id.desc")
+      ]).then(function(out){
+        renderFamilies(out[0] || [], out[1] || []);
+      }).catch(function(){
+        zone.innerHTML = '<div class="card"><p class="muted small" style="margin-bottom:12px">குடும்பங்கள் பட்டியலை ஏற்ற முடியவில்லை.</p>' +
+          '<button class="btn ghost" type="button" id="fam-retry">மீண்டும் முயற்சிக்கவும்</button></div>';
+        var rb = document.getElementById("fam-retry");
+        if (rb) rb.addEventListener("click", loadFamilies);
+      });
+    }
+    function famDateTA(dateStr){
+      try {
+        return new Intl.DateTimeFormat("ta-IN", { day:"numeric", month:"long", year:"numeric" })
+          .format(new Date(dateStr + "T12:00:00"));
+      } catch(e){ return dateStr; }
+    }
+    function famStat(label, value){
+      return '<div class="fam-stat"><div class="fam-stat-v">' + esc(value) + '</div>' +
+        '<div class="fam-stat-l">' + esc(label) + '</div></div>';
+    }
+    function renderFamilies(families, activity){
+      var zone = document.getElementById("families-zone");
+      if (!zone) return;
+      var today = dateKey(new Date());
+      var monthPrefix = today.slice(0, 7);
+      var byId = {};
+      families.forEach(function(f){
+        byId[f.id] = { f:f, today:0, month:0, total:0, visits:0, quiz:0, bibleMin:0, last:"" };
+      });
+      activity.forEach(function(a){
+        var s = byId[a.family_id];
+        if (!s) return;
+        var pts = a.points || 0;
+        var d = String(a.event_date || "").slice(0, 10);
+        s.total += pts;
+        if (d === today) s.today += pts;
+        if (d.slice(0, 7) === monthPrefix) s.month += pts;
+        if (d && d > s.last) s.last = d;
+        if (a.event_type === "visit") s.visits++;
+        else if (a.event_type === "quiz") s.quiz++;
+        else if (a.event_type === "bible") s.bibleMin += (a.minutes || 0);
+      });
+      var list = families.map(function(f){ return byId[f.id]; })
+        .sort(function(a, b){ return (b.month - a.month) || (b.total - a.total); });
+      var isOwner = adminRole === "owner";
+      var html = "";
+      if (isOwner){
+        html += '<div class="card"><h3>புதிய குடும்பம் சேர்க்கவும்</h3>' +
+          '<p class="muted small" style="margin-bottom:14px">குடும்பப் பெயரைத் தமிழிலும், QR அட்டைக்கான ஆங்கிலப் பெயரையும் உள்ளிடவும்.</p>' +
+          '<label class="field"><span class="flabel">குடும்பப் பெயர் (தமிழ்)</span>' +
+          '<input class="input" id="fam-name-ta" type="text" maxlength="80" placeholder="எ.கா. மாதவன்" /></label>' +
+          '<label class="field"><span class="flabel">QR பெயர் (ஆங்கிலம்)</span>' +
+          '<input class="input" id="fam-slug" type="text" maxlength="60" placeholder="எ.கா. madhavan" autocomplete="off" /></label>' +
+          '<div class="ferr" id="err-fam" style="margin-bottom:10px"></div>' +
+          '<button class="btn primary block" id="btn-fam-add" type="button">குடும்பத்தைச் சேர்க்கவும்</button></div>';
+      }
+      html += '<div class="card"><h3>குடும்பங்கள்</h3>';
+      if (!list.length){
+        html += '<p class="muted small">இன்னும் குடும்பங்கள் இல்லை.</p>';
+      } else {
+        list.forEach(function(s){
+          var f = s.f;
+          var active = f.is_active !== false;
+          html += '<div class="list-item fam-item">' +
+            '<div class="li-head"><div style="flex:1;min-width:0">' +
+              '<strong style="color:var(--navy);font-size:1.05rem">' + esc(f.name_ta || "") + ' குடும்பம்</strong> ' +
+              (active ? '<span class="pill green">செயலில்</span>' : '<span class="pill grey">செயலில் இல்லை</span>') +
+              '<div class="small muted">QR: ' + esc(f.slug || "") +
+                (f.name_en && f.name_en !== f.slug ? ' · ' + esc(f.name_en) : '') + '</div>' +
+            '</div>' +
+            '<div class="fam-month"><div class="fam-month-v">⭐ ' + s.month + '</div>' +
+            '<div class="fam-month-l">இந்த மாதப் புள்ளிகள்</div></div></div>' +
+            '<div class="fam-stats">' +
+              famStat("இன்றைய புள்ளிகள்", s.today) +
+              famStat("மொத்தப் புள்ளிகள்", s.total) +
+              famStat("கடைசியாக வந்த நாள்", s.last ? famDateTA(s.last) : "—") +
+              famStat("வருகைகள்", s.visits) +
+              famStat("வினாடி வினா", s.quiz + " முறை") +
+              famStat("வேதாகம வாசிப்பு", s.bibleMin + " நிமிடங்கள்") +
+            '</div>' +
+            (isOwner
+              ? '<button class="mini-btn ' + (active ? "danger" : "on") + ' fam-toggle" type="button" data-fam-id="' +
+                esc(f.id) + '" data-fam-active="' + (active ? "1" : "0") + '" style="margin-top:11px">' +
+                (active ? "செயலிழக்கச் செய்யவும்" : "மீண்டும் செயல்படுத்தவும்") + '</button>'
+              : '') +
+          '</div>';
+        });
+      }
+      html += '</div>';
+      zone.innerHTML = html;
+      if (isOwner){
+        var addBtn = document.getElementById("btn-fam-add");
+        if (addBtn) addBtn.addEventListener("click", addFamily);
+        zone.querySelectorAll(".fam-toggle").forEach(function(b){
+          b.addEventListener("click", function(){ toggleFamily(b); });
+        });
+      }
+    }
+    function addFamily(){
+      if (adminRole !== "owner") return;
+      var nameTa = (document.getElementById("fam-name-ta").value || "").trim();
+      var slugRaw = (document.getElementById("fam-slug").value || "").trim().toLowerCase();
+      var slug = slugRaw.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      var err = document.getElementById("err-fam");
+      function fail(msg){ if (err){ err.textContent = msg; err.classList.add("show"); } }
+      if (err) err.classList.remove("show");
+      if (!nameTa){ fail("குடும்பப் பெயரைத் தமிழில் உள்ளிடவும்."); return; }
+      if (!slug){ fail("QR பெயரை ஆங்கில எழுத்துகளில் உள்ளிடவும்."); return; }
+      var btn = document.getElementById("btn-fam-add");
+      btn.disabled = true; btn.textContent = "சேர்க்கப்படுகிறது…";
+      sbInsert("families", { slug: slug, name_ta: nameTa, name_en: slugRaw, is_active: true })
+        .then(function(){ toast("குடும்பம் சேர்க்கப்பட்டது"); loadFamilies(); })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "குடும்பத்தைச் சேர்க்கவும்";
+          fail("சேர்க்க முடியவில்லை. இந்த QR பெயர் ஏற்கனவே இருக்கலாம் — வேறு பெயரை முயற்சிக்கவும்.");
+        });
+    }
+    function toggleFamily(btn){
+      if (adminRole !== "owner") return;
+      var id = btn.getAttribute("data-fam-id");
+      var nowActive = btn.getAttribute("data-fam-active") === "1";
+      btn.disabled = true; btn.textContent = "சேமிக்கப்படுகிறது…";
+      fetch(SUPABASE_URL + "/rest/v1/families?id=eq." + encodeURIComponent(id), {
+        method: "PATCH", headers: sbHeaders({ "Prefer": "return=minimal" }),
+        body: JSON.stringify({ is_active: !nowActive })
+      }).then(function(r){
+        if (!r.ok) throw new Error("families patch " + r.status);
+        toast(nowActive ? "குடும்பம் செயலிழக்கச் செய்யப்பட்டது" : "குடும்பம் மீண்டும் செயல்படுத்தப்பட்டது");
+        loadFamilies();
+      }).catch(function(){
+        toast("சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.");
+        loadFamilies();
+      });
+    }
+
+    function initFamily(){
+      captureFamilyTag();
+      refreshFamily(true);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initFamily);
+    else initFamily();
     </script>
   </body>
 </html>
