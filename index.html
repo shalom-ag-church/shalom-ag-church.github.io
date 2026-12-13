@@ -400,7 +400,6 @@
       .ev-next-title{font-size:1.45rem;font-weight:800;line-height:1.45;margin:12px 0 4px;position:relative;z-index:1}
       .ev-next-when{font-size:1.02rem;font-weight:600;color:#cfe2f7;line-height:1.6;position:relative;z-index:1}
       .ev-next-time{font-size:1.9rem;font-weight:800;line-height:1.25;margin-top:8px;font-variant-numeric:tabular-nums;position:relative;z-index:1}
-      .ev-share{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:#25d366;color:#fff;font-weight:800;font-size:.92rem;border-radius:999px;padding:10px 18px;text-decoration:none;position:relative;z-index:1}
       .ev-day-head{display:flex;align-items:center;gap:10px;margin:18px 2px 10px}
       .ev-day-name{font-size:1.08rem;font-weight:800;color:var(--navy)}
       .ev-today-badge{font-size:.76rem;font-weight:800;color:#fff;background:var(--green);border-radius:999px;padding:3px 11px}
@@ -1492,11 +1491,6 @@
       return '<div class="ev-icon" style="background:' + bg + '">' +
         '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg></div>';
     }
-    function evShareLink(x, whenText){
-      var msg = "SHALOM AG CHURCH\n" + x.title + "\n" + whenText +
-        "\nhttps://shalom-ag-church.github.io/";
-      return "https://wa.me/?text=" + encodeURIComponent(msg);
-    }
     function renderEvents(){
       var zone = $("events-zone");
       if (!zone) return;
@@ -1539,14 +1533,11 @@
         var dayDiff = Math.round((new Date(nx.at.getFullYear(), nx.at.getMonth(), nx.at.getDate()) -
           new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
         var rel = dayDiff === 0 ? "இன்று" : (dayDiff === 1 ? "நாளை" : dayDiff + " நாட்களில்");
-        var whenText = rel + " · " + EV_DAY_ORDER[nx.at.getDay()] + "க்கிழமை · " + nx.x.time;
         html += '<div class="ev-next"><span class="ev-next-label">அடுத்த நிகழ்ச்சி · ' + esc(rel) + '</span>' +
           '<div class="ev-next-title">' + esc(nx.x.title) + '</div>' +
           '<div class="ev-next-when">' + esc(EV_DAY_ORDER[nx.at.getDay()]) + 'க்கிழமை</div>' +
           '<div class="ev-next-time">' + esc(nx.x.time) + '</div>' +
-          '<a class="ev-share" href="' + evShareLink(nx.x, whenText) + '" target="_blank" rel="noopener">' +
-          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="m8.3 10.8 7.4-3.6M8.3 13.2l7.4 3.6"/></svg>' +
-          'WhatsApp-இல் பகிரவும்</a></div>';
+          '</div>';
       }
       /* Weekly schedule grouped by day, today highlighted */
       if (weekly.length){
