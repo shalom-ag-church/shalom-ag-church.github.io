@@ -394,6 +394,26 @@
       .ev-title{font-weight:700;color:var(--navy);line-height:1.5;font-size:1.02rem}
       .ev-details{color:var(--muted);font-size:.92rem;margin-top:3px;line-height:1.65;white-space:pre-wrap}
       .ev-date{display:inline-block;font-weight:800;color:var(--blue-dark);background:var(--sky);border-radius:8px;padding:2px 10px;font-size:.85rem;margin-bottom:6px}
+      .ev-next{background:linear-gradient(150deg,#123c6b,var(--navy-deep) 70%);color:#fff;border-radius:20px;padding:20px;box-shadow:0 14px 30px rgba(10,37,64,.22);margin-bottom:18px;position:relative;overflow:hidden}
+      .ev-next::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:rgba(212,175,55,.18)}
+      .ev-next-label{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.4px;color:#0d2f52;background:linear-gradient(160deg,#f3d97e,#d4af37);border-radius:999px;padding:4px 12px}
+      .ev-next-title{font-size:1.45rem;font-weight:800;line-height:1.45;margin:12px 0 4px;position:relative;z-index:1}
+      .ev-next-when{font-size:1.02rem;font-weight:600;color:#cfe2f7;line-height:1.6;position:relative;z-index:1}
+      .ev-next-time{font-size:1.9rem;font-weight:800;line-height:1.25;margin-top:8px;font-variant-numeric:tabular-nums;position:relative;z-index:1}
+      .ev-share{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:#25d366;color:#fff;font-weight:800;font-size:.92rem;border-radius:999px;padding:10px 18px;text-decoration:none;position:relative;z-index:1}
+      .ev-day-head{display:flex;align-items:center;gap:10px;margin:18px 2px 10px}
+      .ev-day-name{font-size:1.08rem;font-weight:800;color:var(--navy)}
+      .ev-today-badge{font-size:.76rem;font-weight:800;color:#fff;background:var(--green);border-radius:999px;padding:3px 11px}
+      .ev-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow-sm);margin-bottom:11px}
+      .ev-card.is-today{border-color:#9fd8b6;box-shadow:0 8px 22px rgba(23,138,76,.13)}
+      .ev-icon{flex:0 0 52px;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff}
+      .ev-card-body{flex:1;min-width:0}
+      .ev-card-title{font-weight:800;color:var(--navy);font-size:1.06rem;line-height:1.5}
+      .ev-card-details{color:var(--muted);font-size:.9rem;margin-top:2px;line-height:1.6;white-space:pre-wrap}
+      .ev-time-pill{flex:0 0 auto;text-align:center;background:var(--sky);color:var(--navy);font-weight:800;border-radius:14px;padding:9px 12px;font-size:.95rem;line-height:1.4;font-variant-numeric:tabular-nums}
+      .ev-special{background:linear-gradient(150deg,#fff7e0,#ffedb8);border:1px solid #ecd28a;border-radius:18px;padding:17px 18px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+      .ev-special-label{font-size:.78rem;font-weight:800;letter-spacing:.4px;color:#8a6d1a}
+      .ev-note{text-align:center;color:var(--muted);font-size:.88rem;line-height:1.7;margin:16px 8px 4px}
 
       /* ---------- Admin ---------- */
       .admin-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
@@ -1426,16 +1446,73 @@
       if (!m) return "";
       return m[3] + "." + m[2] + "." + m[1]; /* dd.mm.yyyy */
     }
+    var EV_DAY_ORDER = ["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"];
+    var EV_DAY_FULL = ["ஞாயிற்றுக்கிழமை","திங்கட்கிழமை","செவ்வாய்க்கிழமை","புதன்கிழமை","வியாழக்கிழமை","வெள்ளிக்கிழமை","சனிக்கிழமை"];
+    function evDayIndex(day){
+      var d = String(day || "");
+      for (var i = 0; i < EV_DAY_ORDER.length; i++){
+        if (d.indexOf(EV_DAY_ORDER[i]) === 0) return i;
+      }
+      return -1;
+    }
+    function evMinutes(time){
+      var t = String(time || "");
+      var m = t.match(/(\d{1,2})[:.](\d{2})/);
+      if (!m) return -1;
+      var h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+      if (/மாலை|இரவு/.test(t) && h < 12) h += 12;
+      if (/மதியம்/.test(t) && h < 12) h += 12;
+      if (/காலை/.test(t) && h === 12) h = 0;
+      return h * 60 + min;
+    }
+    function evNextOccurrence(x, now){
+      var di = evDayIndex(x.day), mins = evMinutes(x.time);
+      if (di < 0 || mins < 0) return null;
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(),
+        Math.floor(mins / 60), mins % 60, 0, 0);
+      var add = (di - now.getDay() + 7) % 7;
+      d.setDate(d.getDate() + add);
+      if (d.getTime() <= now.getTime()) d.setDate(d.getDate() + 7);
+      return d;
+    }
+    function evIcon(x){
+      var t = String(x.title || "");
+      var bg = "linear-gradient(150deg,#2f7fd0,#175a9e)";
+      var path = '<path d="M12 3v18M7 8h10"/>'; /* cross */
+      if (t.indexOf("பெண்கள்") >= 0){
+        bg = "linear-gradient(150deg,#e0659a,#b83a72)";
+        path = '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15.2c2.3.2 4 1.8 4.5 4.3"/>';
+      } else if (t.indexOf("உபவாச") >= 0){
+        bg = "linear-gradient(150deg,#7b61c9,#54389e)";
+        path = '<path d="M12 21c-4 0-7-2.6-7-6.2C5 11 8 8.6 12 3c4 5.6 7 8 7 11.8C19 18.4 16 21 12 21Z"/>';
+      } else if (t.indexOf("குடும்ப") >= 0){
+        bg = "linear-gradient(150deg,#e8a13a,#c46a12)";
+        path = '<path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M12 17.2s-2.6-1.6-2.6-3.3c0-1 .8-1.7 1.6-1.7.4 0 .8.2 1 .5.2-.3.6-.5 1-.5.8 0 1.6.7 1.6 1.7 0 1.7-2.6 3.3-2.6 3.3Z"/>';
+      }
+      return '<div class="ev-icon" style="background:' + bg + '">' +
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg></div>';
+    }
+    function evShareLink(x, whenText){
+      var msg = "SHALOM AG CHURCH\n" + x.title + "\n" + whenText +
+        "\nhttps://shalom-ag-church.github.io/";
+      return "https://wa.me/?text=" + encodeURIComponent(msg);
+    }
     function renderEvents(){
       var zone = $("events-zone");
       if (!zone) return;
+      var now = new Date();
+      var todayKey = dateKey(now);
       var items = Store.announcements
         .map(function(x, i){ return { x:x, i:i }; })
         .filter(function(w){ return w.x.active; })
         .sort(function(a, b){ return (a.x.sort - b.x.sort) || (a.i - b.i); })
         .map(function(w){ return w.x; });
       var weekly = items.filter(function(x){ return x.kind === "service" || x.kind === "meeting"; });
-      var news = items.filter(function(x){ return x.kind === "news"; });
+      var news = items.filter(function(x){
+        if (x.kind !== "news") return false;
+        var d = String(x.date || "").slice(0, 10);
+        return !d || d >= todayKey; /* past special announcements hide themselves */
+      });
       if (!items.length){
         zone.innerHTML = '<div class="card"><div class="empty-state">' +
           '<div class="es-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg></div>' +
@@ -1443,27 +1520,63 @@
         return;
       }
       var html = "";
+      /* Special announcements first */
+      news.forEach(function(x){
+        var d = fmtEventDate(x.date);
+        html += '<div class="ev-special"><div class="ev-special-label">சிறப்பு அறிவிப்பு</div>' +
+          (d ? '<div style="margin-top:8px"><span class="ev-date">' + esc(d) + '</span></div>' : '') +
+          '<div class="ev-title" style="font-size:1.15rem">' + esc(x.title) + '</div>' +
+          (x.details ? '<div class="ev-details">' + esc(x.details) + '</div>' : '') +
+          '</div>';
+      });
+      /* Next weekly event, worked out from the day + time */
+      var upcoming = weekly.map(function(x){
+        return { x:x, at:evNextOccurrence(x, now) };
+      }).filter(function(w){ return w.at; })
+        .sort(function(a, b){ return a.at - b.at; });
+      if (upcoming.length){
+        var nx = upcoming[0];
+        var dayDiff = Math.round((new Date(nx.at.getFullYear(), nx.at.getMonth(), nx.at.getDate()) -
+          new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+        var rel = dayDiff === 0 ? "இன்று" : (dayDiff === 1 ? "நாளை" : dayDiff + " நாட்களில்");
+        var whenText = rel + " · " + EV_DAY_ORDER[nx.at.getDay()] + "க்கிழமை · " + nx.x.time;
+        html += '<div class="ev-next"><span class="ev-next-label">அடுத்த நிகழ்ச்சி · ' + esc(rel) + '</span>' +
+          '<div class="ev-next-title">' + esc(nx.x.title) + '</div>' +
+          '<div class="ev-next-when">' + esc(EV_DAY_ORDER[nx.at.getDay()]) + 'க்கிழமை</div>' +
+          '<div class="ev-next-time">' + esc(nx.x.time) + '</div>' +
+          '<a class="ev-share" href="' + evShareLink(nx.x, whenText) + '" target="_blank" rel="noopener">' +
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="m8.3 10.8 7.4-3.6M8.3 13.2l7.4 3.6"/></svg>' +
+          'WhatsApp-இல் பகிரவும்</a></div>';
+      }
+      /* Weekly schedule grouped by day, today highlighted */
       if (weekly.length){
         html += '<div class="section-label" style="margin-top:4px">வாராந்திர ஆராதனைகள் &amp; கூட்டங்கள்</div>';
-        weekly.forEach(function(x){
-          html += '<div class="card" style="padding:16px 18px"><div class="ev-item">' +
-            '<div class="ev-when"><div class="ev-day">' + esc(x.day || "—") + '</div>' +
-            (x.time ? '<div class="ev-time">' + esc(x.time) + '</div>' : '') + '</div>' +
-            '<div class="ev-body"><div class="ev-title">' + esc(x.title) + '</div>' +
-            (x.details ? '<div class="ev-details">' + esc(x.details) + '</div>' : '') +
-            '</div></div></div>';
+        EV_DAY_ORDER.forEach(function(dayName, di){
+          var dayItems = weekly.filter(function(x){ return evDayIndex(x.day) === di; })
+            .sort(function(a, b){ return evMinutes(a.time) - evMinutes(b.time); });
+          if (!dayItems.length) return;
+          var isToday = di === now.getDay();
+          html += '<div class="ev-day-head"><span class="ev-day-name">' + esc(dayName) + 'க்கிழமை</span>' +
+            (isToday ? '<span class="ev-today-badge">இன்று</span>' : '') + '</div>';
+          dayItems.forEach(function(x){
+            html += '<div class="ev-card' + (isToday ? ' is-today' : '') + '">' + evIcon(x) +
+              '<div class="ev-card-body"><div class="ev-card-title">' + esc(x.title) + '</div>' +
+              (x.details ? '<div class="ev-card-details">' + esc(x.details) + '</div>' : '') +
+              '</div>' +
+              (x.time ? '<div class="ev-time-pill">' + esc(x.time) + '</div>' : '') +
+              '</div>';
+          });
         });
-      }
-      if (news.length){
-        html += '<div class="section-label">சிறப்பு அறிவிப்புகள்</div>';
-        news.forEach(function(x){
-          var d = fmtEventDate(x.date);
-          html += '<div class="card" style="padding:16px 18px"><div class="ev-body">' +
-            (d ? '<span class="ev-date">' + esc(d) + '</span>' : '') +
-            '<div class="ev-title">' + esc(x.title) + '</div>' +
-            (x.details ? '<div class="ev-details">' + esc(x.details) + '</div>' : '') +
-            '</div></div>';
+        /* Any weekly item whose day text we cannot place still shows */
+        weekly.filter(function(x){ return evDayIndex(x.day) < 0; }).forEach(function(x){
+          html += '<div class="ev-card">' + evIcon(x) +
+            '<div class="ev-card-body"><div class="ev-card-title">' + esc(x.title) + '</div>' +
+            (x.details ? '<div class="ev-card-details">' + esc(x.details) + '</div>' : '') +
+            '</div>' +
+            (x.time ? '<div class="ev-time-pill">' + esc(x.time) + '</div>' : '') +
+            '</div>';
         });
+        html += '<p class="ev-note">சிறப்பு கூட்டங்கள் நடைபெறும் நாட்களில் இங்கே அறிவிக்கப்படும்.</p>';
       }
       zone.innerHTML = html;
     }
