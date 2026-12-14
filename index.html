@@ -509,6 +509,18 @@
         max-width:min(92vw,480px);text-align:center;
       }
       #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+      /* ---------- Congratulations celebration ---------- */
+      #celebrate{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,26,48,.55);backdrop-filter:blur(3px)}
+      #celebrate.show{display:flex}
+      #celebrate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+      .cel-card{position:relative;background:#fff;border-radius:24px;padding:34px 28px 28px;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(6,26,48,.4);animation:celPop .45s cubic-bezier(.2,1.6,.4,1)}
+      @keyframes celPop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+      .cel-emoji{font-size:3.4rem;line-height:1.15;animation:celBounce .7s ease infinite alternate}
+      @keyframes celBounce{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-9px) rotate(4deg)}}
+      .cel-title{font-size:1.7rem;font-weight:800;color:var(--navy);margin:10px 0 6px;line-height:1.4}
+      .cel-msg{color:var(--muted);font-size:1.02rem;line-height:1.7;font-weight:600}
+      .cel-btn{margin-top:20px}
     </style>
   </head>
   <body>
@@ -1606,6 +1618,64 @@
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3400);
     }
+
+    /* ---------- Congratulations celebration (quiz + Bible timer) ---------- */
+    var celTimer = null;
+    function celebrate(title, msg){
+      var old = document.getElementById("celebrate");
+      if (old) old.parentNode.removeChild(old);
+      var wrap = document.createElement("div");
+      wrap.id = "celebrate";
+      wrap.innerHTML = '<canvas></canvas><div class="cel-card">' +
+        '<div class="cel-emoji">🎊</div>' +
+        '<div class="cel-title"></div><div class="cel-msg"></div>' +
+        '<button class="btn primary block cel-btn" type="button">நன்றி 🙏</button></div>';
+      wrap.querySelector(".cel-title").textContent = title;
+      wrap.querySelector(".cel-msg").textContent = msg;
+      document.body.appendChild(wrap);
+      requestAnimationFrame(function(){ wrap.classList.add("show"); });
+      function close(){
+        wrap.classList.remove("show");
+        setTimeout(function(){ if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 250);
+        if (celTimer){ clearTimeout(celTimer); celTimer = null; }
+      }
+      wrap.querySelector(".cel-btn").addEventListener("click", close);
+      wrap.addEventListener("click", function(e){ if (e.target === wrap) close(); });
+      if (celTimer) clearTimeout(celTimer);
+      celTimer = setTimeout(close, 7000);
+      /* Confetti burst, drawn locally — no library, works offline */
+      var cv = wrap.querySelector("canvas"), ctx = cv.getContext("2d");
+      var W = cv.width = window.innerWidth, H = cv.height = window.innerHeight;
+      var colors = ["#d4af37","#2f7fd0","#e0659a","#2ea36b","#7b61c9","#e8a13a","#ffffff"];
+      var parts = [];
+      for (var i = 0; i < 160; i++){
+        parts.push({
+          x: Math.random() * W, y: -30 - Math.random() * H * 0.45,
+          w: 6 + Math.random() * 7, h: 9 + Math.random() * 9,
+          vy: 2.2 + Math.random() * 3.4, vx: -1.4 + Math.random() * 2.8,
+          rot: Math.random() * Math.PI, vr: -0.12 + Math.random() * 0.24,
+          c: colors[i % colors.length], circle: Math.random() < 0.35
+        });
+      }
+      var start = Date.now();
+      (function frame(){
+        if (!document.body.contains(wrap)) return;
+        ctx.clearRect(0, 0, W, H);
+        var alive = false;
+        parts.forEach(function(pt){
+          pt.y += pt.vy; pt.x += pt.vx + Math.sin((pt.y + pt.rot * 40) / 28) * 0.9; pt.rot += pt.vr;
+          if (pt.y < H + 40) alive = true;
+          ctx.save(); ctx.translate(pt.x, pt.y); ctx.rotate(pt.rot);
+          ctx.fillStyle = pt.c;
+          if (pt.circle){ ctx.beginPath(); ctx.arc(0, 0, pt.w / 2, 0, 7); ctx.fill(); }
+          else ctx.fillRect(-pt.w / 2, -pt.h / 2, pt.w, pt.h);
+          ctx.restore();
+        });
+        if (alive && Date.now() - start < 6500) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, W, H);
+      })();
+      if (navigator.vibrate) { try { navigator.vibrate([90, 60, 90]); } catch(e){} }
+    }
     function downloadFile(name, content, type){
       var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
       var url = URL.createObjectURL(blob);
@@ -1982,7 +2052,8 @@
         $("timer-start").textContent = "மீண்டும் தொடங்கு";
         $("timer-reset").disabled = false;
         timerSetStatus("வாழ்த்துகள்! " + timer.durationMin + " நிமிட வாசிப்பு அமர்வு நிறைவடைந்தது");
-        toast("வாசிப்பு அமர்வு நிறைவடைந்தது — நன்றி!");
+        if (typeof celebrate === "function") celebrate("வாழ்த்துகள்! 🎊",
+          timer.durationMin + " நிமிடங்கள் வேதாகமம் வாசித்து முடித்தீர்கள். தேவன் உங்களை ஆசீர்வதிப்பாராக!");
         Store.sessions.unshift({ minutes: timer.durationMin, at: new Date() });
         sbSaveSession(timer.durationMin);
         if (typeof familyRecord === "function") familyRecord("bible", timer.durationMin, 0);
@@ -2442,6 +2513,10 @@
       zone.innerHTML = html;
       var hb = $("q-home2"); if (hb) hb.addEventListener("click", function(){ showView("home"); });
       window.scrollTo({ top:0 });
+      if (typeof celebrate === "function") celebrate("வாழ்த்துகள்! 🎊",
+        pct >= 80 ? "அருமை! " + total + " கேள்விகளில் " + score + " சரியான பதில்கள்!"
+        : pct >= 50 ? "நன்றாகச் செய்தீர்கள்! " + total + " கேள்விகளில் " + score + " சரியான பதில்கள்!"
+        : "வினாடி வினாவை முடித்தீர்கள்! " + total + " கேள்விகளில் " + score + " சரியான பதில்கள். தொடர்ந்து வாசியுங்கள்!");
     }
     function submitQuiz(){
       var r = quizRun; r.submitted = true;
@@ -2544,6 +2619,10 @@
       $("q-home").addEventListener("click", function(){ showView("home"); });
       if (typeof familyRecord === "function") familyRecord("quiz", 0, score);
       window.scrollTo({ top:0 });
+      if (typeof celebrate === "function") celebrate("வாழ்த்துகள்! 🎊",
+        pct >= 80 ? "அருமை! " + total + " கேள்விகளில் " + score + " சரியான பதில்கள்!"
+        : pct >= 50 ? "நன்றாகச் செய்தீர்கள்! " + total + " கேள்விகளில் " + score + " சரியான பதில்கள்!"
+        : "வினாடி வினாவை முடித்தீர்கள்! " + total + " கேள்விகளில் " + score + " சரியான பதில்கள். தொடர்ந்து வாசியுங்கள்!");
     }
 
     /* ---------- Admin: quiz management ---------- */
